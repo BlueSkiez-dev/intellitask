@@ -7,10 +7,11 @@ import { StatusRing, Avatar, formatShortDate, STATUS_LABEL, type TaskStatus } fr
 import { StatusMenu } from "@/components/status-menu";
 import { TaskOwner } from "./task-owner";
 import { CommentComposer } from "./comment-composer";
+import { TaskCollaborators, CollaboratorStack } from "./task-collaborators";
 import { setTaskStatus, setTaskFields, getTaskDetail, deleteComment, type TaskDetail } from "./actions";
 
 type Member = { id: string; name: string };
-type Task = { id: string; title: string; status: TaskStatus; owner_id: string | null; due_date: string | null; start_date: string | null; is_milestone: boolean; workstream_id: string | null; status_reason: string | null };
+type Task = { id: string; title: string; status: TaskStatus; owner_id: string | null; due_date: string | null; start_date: string | null; is_milestone: boolean; workstream_id: string | null; status_reason: string | null; collaborator_ids: string[] };
 type Workstream = { id: string; name: string };
 
 const icon = { size: 14, strokeWidth: 1.5, "aria-hidden": true } as const;
@@ -89,6 +90,7 @@ export function ProjectTasks(props: {
                           {t.status_reason}
                         </span>
                       )}
+                      <CollaboratorStack ids={t.collaborator_ids} members={members} />
                       <TaskOwner projectId={projectId} taskId={t.id} ownerId={t.owner_id} members={members} canEdit={canEdit} />
                       <span className={`it-row__date${overdue ? " it-row__date--overdue" : ""}`}>
                         {overdue && <span aria-hidden="true">● </span>}
@@ -250,6 +252,12 @@ function TaskPanel(props: {
           <dt>Owner</dt>
           <dd>
             <TaskOwner projectId={projectId} taskId={task.id} ownerId={task.owner_id} members={members} canEdit={canEdit} />
+          </dd>
+        </div>
+        <div>
+          <dt>Collaborators</dt>
+          <dd>
+            <TaskCollaborators projectId={projectId} taskId={task.id} ownerId={task.owner_id} ids={task.collaborator_ids} members={members} canEdit={canEdit} onChanged={onChanged} />
           </dd>
         </div>
         <div>
@@ -426,7 +434,7 @@ function TaskPanel(props: {
 }
 
 function eventIcon(type: string) {
-  if (type === "task_assigned") return <UserRound {...icon} />;
+  if (type === "task_assigned" || type.startsWith("task_collaborator_")) return <UserRound {...icon} />;
   if (type === "task_due_changed" || type === "task_start_changed" || type === "task_milestone_changed") return <CalendarClock {...icon} />;
   if (type === "task_status_changed") return <ArrowRightLeft {...icon} />;
   return <Sparkles {...icon} />;
@@ -437,6 +445,10 @@ function describeEvent(type: string, p: Record<string, unknown>, nameOf: (id: st
   switch (type) {
     case "task_assigned":
       return p.to ? `assigned ${nameOf(p.to as string)}` : "removed the owner";
+    case "task_collaborator_added":
+      return `added ${nameOf(p.user_id as string)} as a collaborator`;
+    case "task_collaborator_removed":
+      return `removed ${nameOf(p.user_id as string)} as a collaborator`;
     case "task_status_changed":
       return `moved it to ${statusName(p.to)}${p.reason ? `: ${p.reason}` : ""}`;
     case "task_due_changed":

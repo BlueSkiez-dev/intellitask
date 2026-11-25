@@ -34,6 +34,10 @@ export function describeEvent(type: string, p: Record<string, unknown>, nameOf: 
       return `moved ${t} to ${STATUS[String(p.to)] ?? p.to}${p.reason ? `: ${p.reason}` : ""}`;
     case "task_assigned":
       return p.to ? `assigned ${t} to ${nameOf(p.to as string)}` : `removed the owner of ${t}`;
+    case "task_collaborator_added":
+      return `added ${nameOf(p.user_id as string)} as a collaborator on ${t}`;
+    case "task_collaborator_removed":
+      return `removed ${nameOf(p.user_id as string)} as a collaborator on ${t}`;
     case "task_due_changed":
       return p.to ? `set ${t} due ${shortDate(String(p.to))}` : `cleared the due date of ${t}`;
     case "task_start_changed":

@@ -1,6 +1,6 @@
 # Intellitask design system
 
-**Status:** v1.10.0 (1.1.0 attention band cap; 1.2.0 one-click owner; 1.3.0 status menu, comments, notifications, invites; 1.4.0 project members, Team Pulse, filter bar, source list; 1.5.0 change review, Ask panel; 1.6.0 Timeline and milestones; 1.7.0 workspace switcher, comment edit and delete; 1.8.0 email settings and email layout; 1.9.0 Continue with Google; 1.10.0 member roles and removal).
+**Status:** v1.11.0 (1.1.0 attention band cap; 1.2.0 one-click owner; 1.3.0 status menu, comments, notifications, invites; 1.4.0 project members, Team Pulse, filter bar, source list; 1.5.0 change review, Ask panel; 1.6.0 Timeline and milestones; 1.7.0 workspace switcher, comment edit and delete; 1.8.0 email settings and email layout; 1.9.0 Continue with Google; 1.10.0 member roles and removal; 1.11.0 task collaborators).
 
 | File | Role |
 |---|---|

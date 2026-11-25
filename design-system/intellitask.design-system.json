@@ -3,8 +3,8 @@
   "$description": "Intellitask design system: the single source of truth for all design and implementation work. Token values use the W3C Design Tokens (DTCG) format; aliases use {path.to.token}. CSS and framework tokens are generated from this file (see build-css.mjs). Do not edit the generated files.",
   "meta": {
     "name": "Intellitask Design System",
-    "version": "1.10.0",
-    "status": "Approved 2026-11-25 (v1.10.0: workspace member roles and removal)",
+    "version": "1.11.0",
+    "status": "Approved 2026-11-25 (v1.11.0: task collaborators)",
     "updated": "2026-11-24",
     "direction": "Quiet ledger, refined (approved 2026-11-24)",
     "themes": [
@@ -1204,7 +1204,8 @@
         "ai": "Picking an owner for an AI suggestion makes it explicit and resolves the matching owner question.",
         "accessibility": "aria-haspopup menu, menuitemradio items, Esc closes, focus moves to the first item. Hit area 28px.",
         "approved": "2026-11-25 (user request)"
-      }
+      },
+      "collaborators": "Before the owner slot, up to two 20px collaborator avatars overlap by 6px with a canvas ring, then '+N' in muted caption. Hidden when there are none. The owner slot (one-click) is unchanged and stays the single accountable person."
     },
     "checkboxAndStatus": {
       "$description": "One 18px circle carries both the draft check state and the 7 execution statuses (PRD 9.3). Glyph + colour, never colour alone; every status also has a text label in tooltips and in task detail.",
@@ -1659,7 +1660,8 @@
     "people": {
       "memberControls": "On the People page, owners and admins see a compact role select (Owner, Admin, Member; admins don't see Owner) and a ghost danger 'Remove' on each row they may manage; others see a neutral role tag. Remove opens an inline danger-tint confirmation that says what happens (access lost at once, open tasks unassigned, completed work keeps the name) with Cancel and a solid danger Remove. 'Leave workspace' sits below the list behind the same confirmation, disabled with an explanation for the only owner.",
       "approvedMembers": "2026-11-25"
-    }
+    },
+    "taskPanelCollaborators": "Task panel 'Collaborators' row: the collaborators' avatars plus a ghost xs 'Add' (or 'Edit') button that opens a menu of workspace members (the owner excluded) as menuitemcheckbox rows with a check on selected people. The caption reads 'Collaborators help; the owner stays accountable.' Changes save immediately. My Focus lists collaborations in a separate 'Collaborating on' group. Approved 2026-11-25."
   },
   "principles": {
     "color": [

@@ -22,6 +22,30 @@ export async function assignTaskOwner(projectId: string, taskId: string, ownerId
   return { ok: true };
 }
 
+/** Adds a collaborator (PRD TSK-02). Like owners, they must be in the project; leads can add workspace members to it. */
+export async function addCollaborator(projectId: string, taskId: string, userId: string): Promise<{ ok: boolean; error?: string }> {
+  const supabase = await createClient();
+  const { data: isMember } = await supabase.from("project_members").select("user_id").eq("project_id", projectId).eq("user_id", userId).maybeSingle();
+  if (!isMember) {
+    const { error } = await supabase.from("project_members").insert({ project_id: projectId, user_id: userId, role: "member" });
+    if (error) return { ok: false, error: "Only a project lead can add someone who isn't in this project yet." };
+  }
+  const { error } = await supabase.from("task_collaborators").insert({ task_id: taskId, project_id: projectId, user_id: userId });
+  if (error && error.code !== "23505") return { ok: false, error: "Couldn't add the collaborator. You may not have edit access." };
+  revalidatePath(`/projects/${projectId}`);
+  revalidatePath("/focus");
+  return { ok: true };
+}
+
+export async function removeCollaborator(projectId: string, taskId: string, userId: string): Promise<{ ok: boolean; error?: string }> {
+  const supabase = await createClient();
+  const { error } = await supabase.from("task_collaborators").delete().eq("task_id", taskId).eq("user_id", userId);
+  if (error) return { ok: false, error: "Couldn't remove the collaborator." };
+  revalidatePath(`/projects/${projectId}`);
+  revalidatePath("/focus");
+  return { ok: true };
+}
+
 const STATUSES = ["ready", "in_motion", "waiting", "blocked", "in_review", "completed", "cancelled"] as const;
 type Status = (typeof STATUSES)[number];
 

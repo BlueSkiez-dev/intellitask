@@ -18,12 +18,25 @@ export default async function FocusPage() {
     .in("project_id", projectIds.length ? projectIds : ["00000000-0000-0000-0000-000000000000"])
     .order("due_date", { ascending: true, nullsFirst: false });
 
+  // Tasks where I'm only a collaborator are listed separately from the ones I own (PRD FOC-01, TSK-02).
+  const { data: collabRows } = await supabase
+    .from("task_collaborators")
+    .select("tasks(id, title, status, due_date, status_reason, project_id, completed_at, projects(name, color))")
+    .eq("user_id", user.id)
+    .in("project_id", projectIds.length ? projectIds : ["00000000-0000-0000-0000-000000000000"]);
+
   const { today, weekOut, weekAgo } = focusWindow();
 
   const tasks: FocusTask[] = (data ?? []).map((t) => {
     const p = t.projects as unknown as { name: string; color: string } | null;
     return { id: t.id, title: t.title, status: t.status as TaskStatus, due_date: t.due_date, status_reason: t.status_reason, project_id: t.project_id, project_name: p?.name ?? "", project_color: p?.color ?? "clay", completed_at: t.completed_at };
   });
+
+  const collaborating: FocusTask[] = (collabRows ?? [])
+    .map((c) => c.tasks as unknown as { id: string; title: string; status: string; due_date: string | null; status_reason: string | null; project_id: string; completed_at: string | null; projects: { name: string; color: string } | null } | null)
+    .filter((t): t is NonNullable<typeof t> => !!t && t.status !== "completed" && t.status !== "cancelled")
+    .sort((a, b) => (a.due_date ?? "9999").localeCompare(b.due_date ?? "9999"))
+    .map((t) => ({ id: t.id, title: t.title, status: t.status as TaskStatus, due_date: t.due_date, status_reason: t.status_reason, project_id: t.project_id, project_name: t.projects?.name ?? "", project_color: t.projects?.color ?? "clay", completed_at: t.completed_at }));
 
   const open = tasks.filter((t) => t.status !== "completed" && t.status !== "cancelled");
   // Each task appears once, in the most urgent group it qualifies for (PRD FOC-01).
@@ -41,6 +54,7 @@ export default async function FocusPage() {
     { key: "stuck", title: "Waiting and blocked", tasks: stuck },
     { key: "motion", title: "In motion", tasks: inMotion },
     { key: "later", title: "Later", tasks: later },
+    { key: "collab", title: "Collaborating on", tasks: collaborating },
     // Recently completed stays visible so finishing a task is seen, not vanished.
     { key: "done", title: "Completed this week", tasks: doneRecently },
   ].filter((g) => g.tasks.length > 0);

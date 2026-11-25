@@ -21,6 +21,8 @@ export default async function ProjectPage({ params, searchParams }: { params: Pr
     supabase.from("ai_proposals").select("id, kind, status, created_at").eq("project_id", id).in("status", ["draft", "generating"]).order("created_at", { ascending: false }),
     getWorkspaceMembers(workspace.id),
   ]);
+  const { data: collabRows } = await supabase.from("task_collaborators").select("task_id, user_id").eq("project_id", id);
+  const collaboratorsOf = (taskId: string) => (collabRows ?? []).filter((c) => c.task_id === taskId).map((c) => c.user_id);
   const [{ data: canEdit }, { data: pm }, { data: isLead }] = await Promise.all([
     supabase.rpc("can_edit_project", { p: id }),
     supabase.from("project_members").select("user_id, role").eq("project_id", id).order("created_at"),
@@ -101,7 +103,7 @@ export default async function ProjectPage({ params, searchParams }: { params: Pr
       <ProjectTasks
         projectId={id}
         workstreams={(workstreams ?? []).map((w) => ({ id: w.id, name: w.name }))}
-        tasks={(tasks ?? []).map((t) => ({ id: t.id, title: t.title, status: t.status as TaskStatus, owner_id: t.owner_id, due_date: t.due_date, start_date: t.start_date, is_milestone: t.is_milestone, workstream_id: t.workstream_id, status_reason: t.status_reason }))}
+        tasks={(tasks ?? []).map((t) => ({ id: t.id, title: t.title, status: t.status as TaskStatus, owner_id: t.owner_id, due_date: t.due_date, start_date: t.start_date, is_milestone: t.is_milestone, collaborator_ids: collaboratorsOf(t.id), workstream_id: t.workstream_id, status_reason: t.status_reason }))}
         members={memberList}
         projectMemberIds={(pm ?? []).map((m) => m.user_id)}
         canEdit={!!canEdit}

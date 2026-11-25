@@ -200,6 +200,15 @@ _(All Phase 2 questions are resolved; see the sections above.)_
 - **Tightened:** the old "Admins manage membership" policy let admins write membership rows directly (for example, removing an owner). It's gone; all changes go through the two functions.
 - **Verified:** role changes in the browser (database and history checked), the remove confirmation, and the rules by running as both test accounts in a rolled-back transaction. A member is refused, the last owner is blocked, and removal unassigned 3 open tasks, left no project without a lead and was logged.
 
+### Task collaborators (25 Nov 2026, PRD TSK-02)
+- **Asked for by the product owner:** assign multiple people to a task. Per the PRD, a task keeps one accountable owner; extra people are collaborators, who don't become owners.
+- **Data** (migration `0012`): `task_collaborators`. Collaborators must be project members (leads can add workspace members to the project, as with owners). Adding someone notifies them ("added you as a collaborator on ...", which follows their assignment email setting) and is logged; removing them is logged too. The owner can't also be a collaborator: becoming owner drops the collaboration. Leaving a project, or being removed from the workspace, ends that person's collaborations there.
+- **UI:** a collaborator avatar stack in task rows, a Collaborators row with an Add/Edit menu in the task panel, and a separate "Collaborating on" group in My Focus.
+- **Verified:**
+  - In the browser: add (row, panel, history and My Focus checked) and remove.
+  - In the database, in a rolled-back trial: the owner can't be added as a collaborator, becoming owner drops the collaboration, and leaving the project drops it.
+- **Not yet:** collaborators aren't shown on the Timeline or All tasks, and aren't used in AI plans or Ask.
+
 ### Known gaps and follow-ups
 - Audio transcription, XLSX and PPTX need a speech-to-text provider or parser decision (PRD SRC-01 and SRC-04 MUST items). The Record tab says so honestly.
 - The composer doesn't yet list sources added in an earlier visit.

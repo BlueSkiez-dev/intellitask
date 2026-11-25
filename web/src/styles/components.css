@@ -483,3 +483,12 @@ button.it-ws:hover, button.it-ws[aria-expanded="true"] { background: var(--it-se
 .it-member__leave .it-member__confirm { flex: 1; margin: 0; }
 .it-btn--danger-solid { background: var(--it-semantic-feedback-danger-fg); color: var(--it-semantic-text-inverse); }
 .it-btn--danger-solid:hover { filter: brightness(0.92); }
+
+/* ---------- Task collaborators (design system: taskRow.collaborators) ---------- */
+.it-collab-stack { display: inline-flex; align-items: center; flex: none; }
+.it-collab-stack .it-avatar { width: 20px; height: 20px; font-size: 9px; box-shadow: 0 0 0 2px var(--it-semantic-bg-canvas); }
+.it-collab-stack .it-avatar + .it-avatar { margin-left: -6px; }
+.it-collab-stack__more { margin-left: var(--it-space-1); font: var(--it-typography-style-caption); color: var(--it-semantic-text-muted); }
+.it-collab { display: inline-flex; flex-direction: column; align-items: flex-end; }
+.it-collab__people { display: inline-flex; align-items: center; gap: var(--it-space-1); flex-wrap: wrap; justify-content: flex-end; }
+.it-collab .it-menu { min-width: 240px; }
