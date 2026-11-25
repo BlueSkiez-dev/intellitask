@@ -146,6 +146,15 @@ _(All Phase 2 questions are resolved; see the sections above.)_
 - **Design system v1.5.0** documents the change review and the Ask panel. Type check, lint and production build pass.
 - Performance note: the change analysis took about 110 seconds with effort "medium". It may need streaming progress or a lower effort later.
 
+### Hosting (25 Nov 2026)
+- ✅ Code on GitHub: https://github.com/BlueSkiez-dev/intellitask (**public**, the user's choice). I scanned for secrets before the first commit; `.env.local` and the test-credentials file are git-ignored. Commits use the GitHub no-reply address.
+- ✅ Vercel project `intellitask` (root `web`, Next.js), deployed to production: https://intellitask-two.vercel.app. Public Supabase settings were added for all environments. The build falls back to the committed tokens if `design-system/` is unavailable.
+- **Owner actions pending:**
+  1. Add `ANTHROPIC_API_KEY` on Vercel and redeploy.
+  2. Supabase Auth URL configuration for the Vercel domain.
+  3. Grant the Vercel GitHub app access to the repo for auto-deploys (`vercel git connect` failed without it).
+- ⚠️ The deployed app uses the same Supabase project as local development, including the two test accounts. Before real users: create a separate production Supabase project, or delete the test accounts.
+
 ### Known gaps and follow-ups
 - Audio transcription, XLSX and PPTX need a speech-to-text provider or parser decision (PRD SRC-01 and SRC-04 MUST items). The Record tab says so honestly.
 - The composer doesn't yet list sources added in an earlier visit.

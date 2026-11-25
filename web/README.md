@@ -28,3 +28,11 @@ npm run dev        # syncs design tokens, then starts http://localhost:3000
 ## Notes
 - All authorisation is enforced by row-level security in Postgres; `src/proxy.ts` only redirects signed-out visitors.
 - Signed-in pages use `export const instant = false` (they render per request). Streaming them behind `<Suspense>` is a later performance task.
+
+## Hosting
+
+- **Code:** https://github.com/BlueSkiez-dev/intellitask (public). Secrets stay local: `.env.local` and `*.local.md` are git-ignored.
+- **App:** Vercel project `intellitask`, root directory `web`, framework Next.js. Production: https://intellitask-two.vercel.app
+- **Environment variables on Vercel:** `NEXT_PUBLIC_SUPABASE_URL` and `NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY` are set for all environments. `ANTHROPIC_API_KEY` must be added by the owner (Production, and Preview if wanted), followed by a redeploy.
+- **Supabase Auth URLs:** add `https://intellitask-two.vercel.app` as the Site URL and `https://intellitask-two.vercel.app/**` to the redirect allow list, so confirmation and invite links return to the live app.
+- **Deploys:** `npx vercel deploy --prod` from the repo root. Automatic deploys on push need the Vercel GitHub app to have access to the repository, then `npx vercel git connect`.
