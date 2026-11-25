@@ -1,0 +1,235 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Intellitask — Phase 2 style explorations</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Literata:opsz,wght@7..72,400;7..72,500;7..72,600&family=Inter:wght@400;500;600&family=Geist:wght@400;500;600&family=Instrument+Sans:wght@400;500;600&family=Manrope:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root { --ink:#1B1B1F; --mute:#6B6A70; --line:#E6E3DD; --paper:#F7F6F3; }
+  * { box-sizing: border-box; }
+  body { margin:0; background:#FFFFFF; color:var(--ink); font-family:Inter, system-ui, sans-serif; font-size:14px; line-height:1.5; }
+  main { max-width:1180px; margin:0 auto; padding:56px 40px 96px; }
+  h1 { font-family:Literata, serif; font-weight:500; font-size:34px; letter-spacing:-0.01em; margin:0 0 6px; }
+  .lede { color:var(--mute); margin:0 0 56px; max-width:680px; }
+  section { padding:40px 0; border-top:1px solid var(--line); }
+  .q { font-size:12px; letter-spacing:.06em; text-transform:uppercase; color:var(--mute); margin:0 0 6px; }
+  h2 { font-family:Literata, serif; font-weight:500; font-size:24px; margin:0 0 8px; }
+  .note { color:var(--mute); margin:0 0 24px; max-width:760px; }
+  .grid { display:grid; gap:20px; }
+  .g2 { grid-template-columns:repeat(2,minmax(0,1fr)); }
+  .g3 { grid-template-columns:repeat(3,minmax(0,1fr)); }
+  .g4 { grid-template-columns:repeat(4,minmax(0,1fr)); }
+  .opt { border:1px solid var(--line); border-radius:12px; padding:16px; background:#fff; }
+  .tag { display:inline-block; font-size:12px; font-weight:600; margin-bottom:10px; }
+  .rec { font-size:11px; font-weight:600; color:#0F6E56; background:#E1F5EE; border-radius:99px; padding:2px 8px; margin-left:6px; vertical-align:1px; }
+  .cap { color:var(--mute); font-size:12.5px; margin:12px 0 0; }
+  .dusk { background: radial-gradient(120% 90% at 85% 100%, #F2C6B4 0%, rgba(242,198,180,0) 45%), linear-gradient(170deg, #6E5A9A 0%, #9C7BA6 40%, #D7A4A0 75%, #E9C1AA 100%); }
+  .frame { height:210px; border-radius:10px; overflow:hidden; position:relative; }
+  .sk { background:rgba(255,255,255,.75); border-radius:4px; height:7px; margin:6px 0; }
+  .skd { background:#E4E1DB; border-radius:4px; height:7px; margin:7px 0; }
+</style>
+</head>
+<body>
+<main>
+  <h1>Style explorations</h1>
+  <p class="lede">These are specimens for comparison, not designs for Intellitask. Each section matches one question in the chat. Pick an option, mix options, or reject them all.</p>
+
+  <!-- 1. SUPERLIST LAYOUT -->
+  <section>
+    <p class="q">Question 1</p>
+    <h2>How Superlist's layout could carry into the working app</h2>
+    <p class="note">What makes Superlist feel the way it does is a <b>floating card over an atmospheric backdrop</b>. Here are three ways to bring that into a daily work tool, from most to least immersive.</p>
+    <div class="grid g3">
+      <div class="opt">
+        <span class="tag">A. Floating workspace</span>
+        <div class="frame dusk" style="padding:10px; display:flex; gap:10px;">
+          <div style="width:22%; padding:6px 2px;"><div class="sk" style="width:70%"></div><div class="sk"></div><div class="sk" style="width:80%"></div><div class="sk" style="width:60%"></div></div>
+          <div style="flex:1; background:#FBFAF8; border-radius:10px; padding:14px;">
+            <div class="skd" style="width:40%; height:10px"></div><div class="skd"></div><div class="skd"></div><div class="skd" style="width:85%"></div><div class="skd"></div><div class="skd" style="width:70%"></div>
+          </div>
+        </div>
+        <p class="cap">The sidebar sits directly on the backdrop and all work happens on one large floating panel. The atmosphere is always visible as a frame. It's the most distinctive option, but it adds visual noise during long working sessions.</p>
+      </div>
+      <div class="opt">
+        <span class="tag">B. Focus moments <span class="rec">Recommended</span></span>
+        <div class="frame" style="background:#F4F2EE; display:flex;">
+          <div style="width:22%; border-right:1px solid #E4E1DB; padding:12px 8px;"><div class="skd" style="width:70%"></div><div class="skd"></div><div class="skd" style="width:80%"></div></div>
+          <div style="flex:1; position:relative;">
+            <div class="dusk" style="position:absolute; inset:0; opacity:.95;"></div>
+            <div style="position:absolute; left:50%; top:50%; transform:translate(-50%,-50%); width:62%; background:rgba(40,32,52,.72); border-radius:16px; padding:16px; color:#fff;">
+              <div style="height:9px; width:60%; background:rgba(255,255,255,.85); border-radius:4px; margin:0 auto 10px"></div>
+              <div style="height:6px; width:80%; background:rgba(255,255,255,.4); border-radius:4px; margin:0 auto 14px"></div>
+              <div style="height:22px; border-radius:99px; border:1px solid rgba(255,255,255,.35)"></div>
+            </div>
+          </div>
+        </div>
+        <p class="cap">The everyday app stays calm and flat. Key moments (onboarding, "Create with Intelligence", publishing a plan, empty states) open as a centred card over the atmosphere. It gives a strong sense of occasion without tiring people out.</p>
+      </div>
+      <div class="opt">
+        <span class="tag">C. Ambient header</span>
+        <div class="frame" style="background:#FBFAF8; display:flex;">
+          <div style="width:22%; border-right:1px solid #E4E1DB; padding:12px 8px;"><div class="skd" style="width:70%"></div><div class="skd"></div><div class="skd" style="width:80%"></div></div>
+          <div style="flex:1;">
+            <div class="dusk" style="height:70px; padding:18px 16px;"><div style="height:10px; width:35%; background:rgba(255,255,255,.9); border-radius:4px"></div></div>
+            <div style="padding:12px 16px;"><div class="skd"></div><div class="skd" style="width:85%"></div><div class="skd"></div><div class="skd" style="width:70%"></div></div>
+          </div>
+        </div>
+        <p class="cap">The atmosphere appears only as a band behind page titles such as My Focus or project headers. It's the most subtle option and works well with dense lists below, but it's the least like Superlist.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- 2. DENSITY -->
+  <section>
+    <p class="q">Question 2</p>
+    <h2>Density</h2>
+    <p class="note">Your top three references disagree here: Linear is compact, while Manus and Superlist are spacious. Here's the same task row at three densities.</p>
+    <div class="grid g3">
+      <div class="opt"><span class="tag">Compact (32px rows), like Linear</span>
+        <div style="font-size:13px;">
+          <div style="display:flex;gap:10px;align-items:center;height:32px;border-bottom:1px solid var(--line)"><span style="width:10px;height:10px;border:1.5px solid #888;border-radius:50%"></span>Draft launch brief<span style="margin-left:auto;color:var(--mute)">Fri</span></div>
+          <div style="display:flex;gap:10px;align-items:center;height:32px;border-bottom:1px solid var(--line)"><span style="width:10px;height:10px;border:1.5px solid #888;border-radius:50%"></span>Confirm venue budget<span style="margin-left:auto;color:var(--mute)">Mon</span></div>
+          <div style="display:flex;gap:10px;align-items:center;height:32px;border-bottom:1px solid var(--line)"><span style="width:10px;height:10px;border:1.5px solid #888;border-radius:50%"></span>Review vendor shortlist<span style="margin-left:auto;color:var(--mute)">Tue</span></div>
+        </div>
+        <p class="cap">You see the most work at once, which power users like. It can feel cold.</p></div>
+      <div class="opt"><span class="tag">Comfortable (44px rows)</span>
+        <div style="font-size:14px;">
+          <div style="display:flex;gap:12px;align-items:center;height:44px;border-bottom:1px solid var(--line)"><span style="width:12px;height:12px;border:1.5px solid #888;border-radius:50%"></span>Draft launch brief<span style="margin-left:auto;color:var(--mute)">Fri</span></div>
+          <div style="display:flex;gap:12px;align-items:center;height:44px;border-bottom:1px solid var(--line)"><span style="width:12px;height:12px;border:1.5px solid #888;border-radius:50%"></span>Confirm venue budget<span style="margin-left:auto;color:var(--mute)">Mon</span></div>
+          <div style="display:flex;gap:12px;align-items:center;height:44px;border-bottom:1px solid var(--line)"><span style="width:12px;height:12px;border:1.5px solid #888;border-radius:50%"></span>Review vendor shortlist<span style="margin-left:auto;color:var(--mute)">Tue</span></div>
+        </div>
+        <p class="cap">Easier to scan and better on touch screens. You see fewer items.</p></div>
+      <div class="opt"><span class="tag">Spacious cards, like Manus</span>
+        <div style="display:grid;gap:8px;font-size:14px;">
+          <div style="border:1px solid var(--line);border-radius:12px;padding:12px 14px">Draft launch brief<div style="color:var(--mute);font-size:12.5px">Launch · due Fri</div></div>
+          <div style="border:1px solid var(--line);border-radius:12px;padding:12px 14px">Confirm venue budget<div style="color:var(--mute);font-size:12.5px">Events · due Mon</div></div>
+        </div>
+        <p class="cap">Warm and calm, but it falls apart at 40+ tasks.</p></div>
+    </div>
+    <p class="cap" style="font-size:13.5px;color:var(--ink);margin-top:20px"><b>Recommendation:</b> vary density by surface. Use compact or comfortable rows for task lists, and spacious layouts for AI, onboarding and overview moments. That keeps the strengths of both Linear and Manus.</p>
+  </section>
+
+  <!-- 3. RADIUS -->
+  <section>
+    <p class="q">Question 3</p>
+    <h2>Corner radius</h2>
+    <p class="note">Corners carry a lot of personality. Superlist and Manus are generous, while Linear is tight.</p>
+    <div class="grid g4">
+      <div class="opt"><span class="tag">Sharp (4px)</span>
+        <div style="display:flex;gap:8px;align-items:center"><button style="font:500 13px Inter;border:0;background:#1B1B1F;color:#fff;padding:8px 14px;border-radius:4px">Publish plan</button><span style="flex:1;height:34px;border:1px solid #D8D5CF;border-radius:4px"></span></div>
+        <div style="height:60px;border:1px solid var(--line);border-radius:4px;margin-top:10px"></div>
+        <p class="cap">Precise and technical. Reads as Linear.</p></div>
+      <div class="opt"><span class="tag">Soft (8px)</span>
+        <div style="display:flex;gap:8px;align-items:center"><button style="font:500 13px Inter;border:0;background:#1B1B1F;color:#fff;padding:8px 14px;border-radius:8px">Publish plan</button><span style="flex:1;height:34px;border:1px solid #D8D5CF;border-radius:8px"></span></div>
+        <div style="height:60px;border:1px solid var(--line);border-radius:10px;margin-top:10px"></div>
+        <p class="cap">Neutral and modern. Safe, but anonymous.</p></div>
+      <div class="opt"><span class="tag">Generous (12–20px) <span class="rec">Recommended</span></span>
+        <div style="display:flex;gap:8px;align-items:center"><button style="font:500 13px Inter;border:0;background:#1B1B1F;color:#fff;padding:8px 16px;border-radius:99px">Publish plan</button><span style="flex:1;height:34px;border:1px solid #D8D5CF;border-radius:10px"></span></div>
+        <div style="height:60px;border:1px solid var(--line);border-radius:16px;margin-top:10px"></div>
+        <p class="cap">Pill buttons, rounded inputs and soft cards, like Manus and Superlist. List rows stay square so dense views don't look bubbly.</p></div>
+      <div class="opt"><span class="tag">Fully pill</span>
+        <div style="display:flex;gap:8px;align-items:center"><button style="font:500 13px Inter;border:0;background:#1B1B1F;color:#fff;padding:8px 16px;border-radius:99px">Publish plan</button><span style="flex:1;height:34px;border:1px solid #D8D5CF;border-radius:99px"></span></div>
+        <div style="height:60px;border:1px solid var(--line);border-radius:28px;margin-top:10px"></div>
+        <p class="cap">Friendly and consumer-like (Remote, Givingli). Feels soft in data-heavy views.</p></div>
+    </div>
+  </section>
+
+  <!-- 4. ACCENT -->
+  <section>
+    <p class="q">Question 4</p>
+    <h2>Accent colour</h2>
+    <p class="note">None of your top three commits to a brand colour: Linear is monochrome, Manus is near-black, and Superlist takes its colour from imagery. Each option below shows a primary button, a link, a selected chip and a focus ring.</p>
+    <div class="grid g4">
+      <div class="opt" style="background:#F7F6F3"><span class="tag">Ink (black primary)</span>
+        <div style="display:flex;flex-direction:column;gap:10px;align-items:flex-start">
+          <button style="font:500 13px Inter;border:0;background:#1B1B1F;color:#fff;padding:8px 16px;border-radius:99px">Create with Intelligence</button>
+          <a style="color:#1B1B1F;text-decoration:underline">View source passage</a>
+          <span style="background:#1B1B1F;color:#fff;border-radius:99px;padding:4px 12px;font-size:12.5px">In Motion</span>
+          <span style="width:100%;height:32px;border-radius:10px;border:1px solid #1B1B1F;box-shadow:0 0 0 3px rgba(27,27,31,.15);background:#fff"></span>
+        </div><p class="cap">Like Manus. Timeless and lets the serif lead, but the brand is hard to recognise.</p></div>
+      <div class="opt" style="background:#F7F6F3"><span class="tag">Dusk violet</span>
+        <div style="display:flex;flex-direction:column;gap:10px;align-items:flex-start">
+          <button style="font:500 13px Inter;border:0;background:#5B4B8A;color:#fff;padding:8px 16px;border-radius:99px">Create with Intelligence</button>
+          <a style="color:#5B4B8A;text-decoration:underline">View source passage</a>
+          <span style="background:#ECE8F6;color:#3D3266;border-radius:99px;padding:4px 12px;font-size:12.5px">In Motion</span>
+          <span style="width:100%;height:32px;border-radius:10px;border:1px solid #5B4B8A;box-shadow:0 0 0 3px rgba(91,75,138,.18);background:#fff"></span>
+        </div><p class="cap">Taken from Superlist's dusk. Distinctive and calm, and pairs with the atmosphere. Violet is common in AI products.</p></div>
+      <div class="opt" style="background:#F7F6F3"><span class="tag">Deep teal</span>
+        <div style="display:flex;flex-direction:column;gap:10px;align-items:flex-start">
+          <button style="font:500 13px Inter;border:0;background:#1E6B6E;color:#fff;padding:8px 16px;border-radius:99px">Create with Intelligence</button>
+          <a style="color:#1E6B6E;text-decoration:underline">View source passage</a>
+          <span style="background:#E2F0EF;color:#164E50;border-radius:99px;padding:4px 12px;font-size:12.5px">In Motion</span>
+          <span style="width:100%;height:32px;border-radius:10px;border:1px solid #1E6B6E;box-shadow:0 0 0 3px rgba(30,107,110,.18);background:#fff"></span>
+        </div><p class="cap">Taken from Perplexity and Givingli. Trustworthy and editorial, though close to Perplexity.</p></div>
+      <div class="opt" style="background:#F7F6F3"><span class="tag">Ink + dusk <span class="rec">Recommended</span></span>
+        <div style="display:flex;flex-direction:column;gap:10px;align-items:flex-start">
+          <button style="font:500 13px Inter;border:0;background:#1B1B1F;color:#fff;padding:8px 16px;border-radius:99px">Publish plan</button>
+          <button style="font:500 13px Inter;border:0;background:#5B4B8A;color:#fff;padding:8px 16px;border-radius:99px"><span aria-hidden="true">✦</span> Create with Intelligence</button>
+          <span style="background:#ECE8F6;color:#3D3266;border-radius:99px;padding:4px 12px;font-size:12.5px">AI suggestion · Needs confirmation</span>
+          <span style="width:100%;height:32px;border-radius:10px;border:1px solid #1B1B1F;box-shadow:0 0 0 3px rgba(27,27,31,.15);background:#fff"></span>
+        </div><p class="cap">Black is used for human actions. Violet is <b>reserved for AI</b>: AI actions, inferences and suggestions. That makes the colour meaningful and directly serves the PRD's rule that people must be able to tell AI work from human work.</p></div>
+    </div>
+  </section>
+
+  <!-- 5. SANS PAIRING -->
+  <section>
+    <p class="q">Question 5</p>
+    <h2>A sans-serif to pair with Literata</h2>
+    <p class="note">Literata handles titles and key moments. The sans does the everyday work: lists, labels, buttons and numbers. All four options below are free on Google Fonts.</p>
+    <div class="grid g4">
+      <div class="opt"><span class="tag">Inter</span>
+        <div style="font-family:Literata,serif;font-size:26px;font-weight:500;letter-spacing:-.01em">My Focus</div>
+        <div style="font-family:Inter;font-size:14px;margin-top:6px">Confirm venue budget with finance</div>
+        <div style="font-family:Inter;font-size:12.5px;color:var(--mute)">Events · Due Mon 30 Nov · 3 of 8 done</div>
+        <p class="cap">Linear's family. Very legible with excellent numerals. It's everywhere, so it's also anonymous.</p></div>
+      <div class="opt"><span class="tag">Geist</span>
+        <div style="font-family:Literata,serif;font-size:26px;font-weight:500;letter-spacing:-.01em">My Focus</div>
+        <div style="font-family:Geist;font-size:14px;margin-top:6px">Confirm venue budget with finance</div>
+        <div style="font-family:Geist;font-size:12.5px;color:var(--mute)">Events · Due Mon 30 Nov · 3 of 8 done</div>
+        <p class="cap">Crisp and geometric, with a monospace companion. Feels like a developer tool.</p></div>
+      <div class="opt"><span class="tag">Instrument Sans <span class="rec">Recommended</span></span>
+        <div style="font-family:Literata,serif;font-size:26px;font-weight:500;letter-spacing:-.01em">My Focus</div>
+        <div style="font-family:'Instrument Sans';font-size:14px;margin-top:6px">Confirm venue budget with finance</div>
+        <div style="font-family:'Instrument Sans';font-size:12.5px;color:var(--mute)">Events · Due Mon 30 Nov · 3 of 8 done</div>
+        <p class="cap">A slightly grotesk character, closest to Superlist's headline face. Warm next to Literata and still legible when dense.</p></div>
+      <div class="opt"><span class="tag">Manrope</span>
+        <div style="font-family:Literata,serif;font-size:26px;font-weight:500;letter-spacing:-.01em">My Focus</div>
+        <div style="font-family:Manrope;font-size:14px;margin-top:6px">Confirm venue budget with finance</div>
+        <div style="font-family:Manrope;font-size:12.5px;color:var(--mute)">Events · Due Mon 30 Nov · 3 of 8 done</div>
+        <p class="cap">Rounded and friendly. Wide letters waste space in dense rows.</p></div>
+    </div>
+  </section>
+
+  <!-- 6. NEUTRALS + SURFACE -->
+  <section>
+    <p class="q">Question 6</p>
+    <h2>Neutral temperature and surfaces</h2>
+    <p class="note">The background tone sets the mood more than any accent does. Surface treatment decides whether the UI looks flat, layered or glassy.</p>
+    <div class="grid g3">
+      <div class="opt" style="background:#F5F6F8"><span class="tag">Cool grey</span>
+        <div style="background:#fff;border:1px solid #E3E5EA;border-radius:14px;padding:14px"><div style="font-family:Literata,serif;font-size:18px">Team Pulse</div><div style="color:#6A6F7A;font-size:12.5px">4 blockers need attention</div></div>
+        <p class="cap">Like Remote. Corporate and clinical.</p></div>
+      <div class="opt" style="background:#F6F5F2"><span class="tag">Warm off-white <span class="rec">Recommended</span></span>
+        <div style="background:#fff;border:1px solid #E6E3DD;border-radius:14px;padding:14px"><div style="font-family:Literata,serif;font-size:18px">Team Pulse</div><div style="color:#6B6A70;font-size:12.5px">4 blockers need attention</div></div>
+        <p class="cap">Like Manus. Paper-like, and it suits Literata. It sits well beside the dusk palette.</p></div>
+      <div class="opt" style="background:#FAF8F1"><span class="tag">Cream</span>
+        <div style="background:#FFFDF8;border:1px solid #EAE4D6;border-radius:14px;padding:14px"><div style="font-family:Literata,serif;font-size:18px">Team Pulse</div><div style="color:#716B5E;font-size:12.5px">4 blockers need attention</div></div>
+        <p class="cap">Like Perplexity. Very bookish, and can look yellow on cheap screens.</p></div>
+    </div>
+    <div class="grid g3" style="margin-top:20px">
+      <div class="opt" style="background:#F6F5F2"><span class="tag">Flat (hairlines)</span>
+        <div style="background:#fff;border:1px solid #E6E3DD;border-radius:14px;height:70px"></div>
+        <p class="cap">Linear and Perplexity. The quietest option.</p></div>
+      <div class="opt" style="background:#F6F5F2"><span class="tag">Soft lift <span class="rec">Recommended</span></span>
+        <div style="background:#fff;border:1px solid rgba(0,0,0,.04);border-radius:14px;height:70px;box-shadow:0 1px 2px rgba(20,16,30,.04),0 6px 20px rgba(20,16,30,.06)"></div>
+        <p class="cap">Hairlines for everyday surfaces. Gentle lift only for floating things such as menus, dialogs and focus cards.</p></div>
+      <div class="opt dusk"><span class="tag" style="color:#fff">Glass</span>
+        <div style="background:rgba(40,32,52,.6);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border:1px solid rgba(255,255,255,.12);border-radius:14px;height:70px"></div>
+        <p class="cap" style="color:rgba(255,255,255,.9)">Superlist. Only works over the atmosphere, and contrast has to be checked.</p></div>
+    </div>
+  </section>
+</main>
+</body>
+</html>

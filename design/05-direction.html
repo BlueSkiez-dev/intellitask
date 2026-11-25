@@ -1,0 +1,279 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Intellitask — Phase 4 direction: Quiet ledger refined</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Literata:ital,opsz,wght@0,7..72,400;0,7..72,500;0,7..72,600;1,7..72,400&family=Instrument+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --paper:#F6F5F2; --surface:#FFFFFF; --sunk:#EFEDE8; --sunk2:#E7E4DE; --hover:#ECEAE5;
+  --ink:#1B1A1F; --ink2:#47454D; --mute:#7A7880; --faint:#A3A1A8;
+  --dusk:#5B4B8A; --dusk-h:#4D3F78; --dusk-tint:#EEEAF6; --dusk-ink:#3D3266; --dusk-soft:#D9D1EC;
+  --ok:#2F6B4F; --ok-tint:#E4EFE8; --warn:#8A5A12; --warn-tint:#F6ECD9; --bad:#A3372F; --bad-tint:#F7E4E1;
+  --serif:'Literata',Georgia,serif; --sans:'Instrument Sans',system-ui,sans-serif;
+}
+*{box-sizing:border-box}
+body{margin:0;background:#E9E7E2;color:var(--ink);font-family:var(--sans);font-size:14px;line-height:1.45;-webkit-font-smoothing:antialiased}
+svg.lucide{width:16px;height:16px;stroke-width:1.5;flex:none}
+.wrap{max-width:1360px;margin:0 auto;padding:56px 40px 120px}
+.doc-h{font-family:var(--serif);font-weight:500;font-size:40px;letter-spacing:-.015em;margin:0 0 8px}
+.doc-p{color:var(--ink2);max-width:760px;margin:0 0 12px;font-size:15px}
+.jump{display:flex;gap:8px;margin:20px 0 0}
+.jump a{background:var(--surface);color:var(--ink);text-decoration:none;padding:8px 16px;border-radius:999px;font-weight:500}
+.concept{margin-top:88px}
+.c-head{display:grid;grid-template-columns:1.1fr 1fr;gap:48px;margin-bottom:28px}
+.c-label{font-weight:600;color:var(--dusk);margin:0 0 4px}
+.c-title{font-family:var(--serif);font-weight:500;font-size:32px;letter-spacing:-.01em;margin:0 0 10px}
+.c-head p{margin:0 0 10px;color:var(--ink2)}
+.c-notes{display:grid;grid-template-columns:1fr 1fr;gap:10px 24px;font-size:13px}
+.c-notes h4{margin:0 0 4px;font-size:13px}
+.c-notes ul{margin:0;padding-left:16px;color:var(--ink2)}
+.shot-label{font-size:13px;color:var(--mute);margin:28px 0 10px}
+.screen{width:1280px;height:800px;border-radius:14px;overflow:hidden;position:relative;background:var(--paper);box-shadow:0 1px 2px rgba(20,16,30,.06),0 12px 40px rgba(20,16,30,.10)}
+.row{display:flex;align-items:center}
+.pill{border-radius:999px}
+.btn{white-space:nowrap;font:500 13.5px var(--sans);border:0;cursor:pointer;display:inline-flex;align-items:center;gap:8px;height:36px;padding:0 16px;border-radius:999px;background:var(--sunk);color:var(--ink)}
+.btn.ink{background:var(--ink);color:#fff}
+.btn.dusk{background:var(--dusk);color:#fff}
+.btn.ghost{background:transparent;color:var(--ink2)}
+.btn.sm{height:30px;padding:0 12px;font-size:12.5px}
+.av{width:22px;height:22px;border-radius:50%;display:inline-flex;align-items:center;justify-content:center;font-size:10px;font-weight:600;color:#fff;flex:none}
+.ai-dot{width:7px;height:7px;border-radius:50%;background:var(--dusk);display:inline-block;flex:none}
+.tag{display:inline-flex;align-items:center;gap:6px;font-size:12px;font-weight:500;padding:3px 10px;border-radius:999px;white-space:nowrap}
+.t-ai{background:var(--dusk-tint);color:var(--dusk-ink)}
+.t-warn{background:var(--warn-tint);color:var(--warn)}
+.t-ok{background:var(--ok-tint);color:var(--ok)}
+.t-bad{background:var(--bad-tint);color:var(--bad)}
+.t-n{background:var(--sunk);color:var(--ink2)}
+.mute{color:var(--mute)}
+.tnum{font-variant-numeric:tabular-nums}
+/* sidebar shared */
+.side{width:248px;background:var(--sunk);height:100%;padding:16px 12px;display:flex;flex-direction:column;gap:2px;flex:none}
+.ws{display:flex;align-items:center;gap:10px;padding:6px 8px 14px}
+.ws-logo{width:26px;height:26px;border-radius:8px;background:var(--ink);color:#fff;display:flex;align-items:center;justify-content:center;font-family:var(--serif);font-size:14px}
+.nav{display:flex;align-items:center;gap:10px;padding:8px 10px;border-radius:12px;color:var(--ink2);font-weight:500}
+.nav.on{background:var(--surface);color:var(--ink)}
+.nav .n{margin-left:auto;font-size:12px;color:var(--mute)}
+.side-sec{font-size:12.5px;color:var(--mute);padding:18px 10px 6px}
+.proj-dot{width:8px;height:8px;border-radius:3px;flex:none}
+/* dusk fields */
+.dusk-warm{background:
+  radial-gradient(60% 55% at 78% 92%, rgba(255,214,190,.95) 0%, rgba(255,214,190,0) 60%),
+  radial-gradient(70% 60% at 15% 10%, rgba(92,72,150,.95) 0%, rgba(92,72,150,0) 60%),
+  linear-gradient(165deg,#6B5A9C 0%,#9A7AA8 38%,#CF9DA3 70%,#EBC2AE 100%)}
+.dusk-cool{background:
+  radial-gradient(55% 50% at 82% 88%, rgba(186,170,236,.85) 0%, rgba(186,170,236,0) 60%),
+  radial-gradient(60% 60% at 10% 0%, rgba(40,32,82,1) 0%, rgba(40,32,82,0) 70%),
+  linear-gradient(170deg,#2E2756 0%,#4A3D80 45%,#7A68AE 78%,#A996C9 100%)}
+.grain::after{content:"";position:absolute;inset:0;pointer-events:none;opacity:.18;mix-blend-mode:soft-light;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence baseFrequency='.9' numOctaves='2'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}
+.seg{display:inline-flex;background:var(--sunk);border-radius:999px;padding:3px;gap:2px}
+.seg span{padding:6px 14px;border-radius:999px;font-weight:500;font-size:13px;color:var(--ink2);display:inline-flex;gap:6px;align-items:center}
+.seg span.on{background:var(--surface);color:var(--ink)}
+.bar{height:4px;border-radius:4px;background:var(--sunk2);overflow:hidden}
+.bar i{display:block;height:100%;background:var(--dusk);border-radius:4px}
+.kbd{font-size:11.5px;color:var(--mute);background:var(--sunk);border-radius:6px;padding:1px 6px}
+.ws-h{font-family:var(--serif);font-weight:500;font-size:24px;letter-spacing:-.01em;margin:0 0 2px}
+.ws-m{color:var(--mute);margin:0 0 8px;font-size:13.5px}
+.tr{display:flex;align-items:center;gap:14px;height:44px;padding:0 14px;margin:0 -14px;border-radius:14px;font-size:14.5px}
+.tr .tt{flex:1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.tr .dt{width:56px;text-align:right;color:var(--mute);font-variant-numeric:tabular-nums;white-space:nowrap}
+.tr.sel{background:var(--dusk-tint)} .tr.sel .tt{color:var(--dusk-ink);font-weight:500} .tr.sel .dt{color:var(--dusk-ink)}
+.ck{width:18px;height:18px;border-radius:50%;border:1.5px solid #9E9CA3;flex:none;display:inline-flex;align-items:center;justify-content:center}
+.ck.ai{border:1.5px dashed var(--dusk)}
+.ck.done{background:var(--ink);border-color:var(--ink)} .ck.done svg{width:11px;height:11px}
+.av.sug{outline:1.5px dashed var(--dusk);outline-offset:2px}
+.cap2{color:var(--mute);font-size:12.5px;margin:4px 0 14px}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <h1 class="doc-h">Direction: Quiet ledger, refined</h1>
+  <p class="doc-p">Concept A, with Concept B's task styling brought into the review screen: Literata workstream headings, circular checkboxes, clean rows without strokes, and dashed violet for anything the AI inferred.</p>
+  <p class="doc-p mute" style="font-size:13.5px">Round 2 of refinement · final direction review · 24 Nov 2026 · Static mockups at 1280×800.</p>
+  <div style="display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-top:36px">
+    <div style="background:var(--paper);border-radius:16px;padding:20px 22px">
+      <h3 style="font-family:var(--serif);font-weight:500;font-size:20px;margin:0 0 8px">Personality</h3>
+      <p style="margin:0;color:var(--ink2)">Calm, warm and precise: a well-run studio, not a dashboard. Literata gives it voice, Instrument Sans does the work, and the dusk atmosphere appears only when something important is happening.</p>
+    </div>
+    <div style="background:var(--paper);border-radius:16px;padding:20px 22px">
+      <h3 style="font-family:var(--serif);font-weight:500;font-size:20px;margin:0 0 10px">Colour roles</h3>
+      <div style="display:grid;gap:8px;font-size:13px">
+        <div class="row" style="gap:10px"><span style="width:28px;height:18px;border-radius:6px;background:#F6F5F2;box-shadow:inset 0 0 0 1px rgba(0,0,0,.14)"></span>Paper: the canvas</div>
+        <div class="row" style="gap:10px"><span style="width:28px;height:18px;border-radius:6px;background:#EFEDE8;box-shadow:inset 0 0 0 1px rgba(0,0,0,.08)"></span>Sunk: sidebar, inputs, groups</div>
+        <div class="row" style="gap:10px"><span style="width:28px;height:18px;border-radius:6px;background:#1B1A1F"></span>Ink: human and primary actions</div>
+        <div class="row" style="gap:10px"><span style="width:28px;height:18px;border-radius:6px;background:#5B4B8A"></span>Dusk: AI only, always with a label or dashed form</div>
+        <div class="row" style="gap:10px"><span style="width:28px;height:18px;border-radius:6px;background:#F6ECD9"></span>Amber: questions and attention</div>
+      </div>
+    </div>
+    <div style="background:var(--paper);border-radius:16px;padding:20px 22px">
+      <h3 style="font-family:var(--serif);font-weight:500;font-size:20px;margin:0 0 8px">Principles</h3>
+      <ul style="margin:0;padding-left:18px;color:var(--ink2);display:grid;gap:4px">
+        <li>Tone and space separate things; strokes are the exception.</li>
+        <li>One primary action per screen.</li>
+        <li>Dashed and violet mean "AI, not yet confirmed". Solid means confirmed.</li>
+        <li>Ask instead of guessing: unclear facts become amber questions.</li>
+        <li>Dense where people work, spacious where they decide.</li>
+      </ul>
+    </div>
+    <div style="background:var(--paper);border-radius:16px;padding:20px 22px">
+      <h3 style="font-family:var(--serif);font-weight:500;font-size:20px;margin:0 0 8px">Components</h3>
+      <p style="margin:0;color:var(--ink2)">Pill buttons (ink primary, sunk secondary, ghost). Tonal-fill inputs with an ink focus ring. Cards at 16px radius, focus cards at 20px, rows square-edged with a 14px hover radius. 18px circular checkboxes. Tinted pill tags for AI, status and questions. A floating ink bar for multi-step commits.</p>
+    </div>
+    <div style="background:var(--paper);border-radius:16px;padding:20px 22px">
+      <h3 style="font-family:var(--serif);font-weight:500;font-size:20px;margin:0 0 8px">Scaling to other screens</h3>
+      <ul style="margin:0;padding-left:18px;color:var(--ink2);display:grid;gap:4px">
+        <li><b>My Focus and All tasks:</b> these rows, grouped by due-soon, waiting and blocked instead of workstream.</li>
+        <li><b>Project overview and Team Pulse:</b> Literata title, AI summary paragraph, attention band, then rows. No chart tiles.</li>
+        <li><b>Task detail:</b> the right-hand panel, extended.</li>
+        <li><b>Onboarding, empty states, publish:</b> focus moments over the dusk field.</li>
+        <li><b>AI Q&amp;A (full build):</b> uses the dusk signature.</li>
+      </ul>
+    </div>
+    <div style="background:var(--paper);border-radius:16px;padding:20px 22px">
+      <h3 style="font-family:var(--serif);font-weight:500;font-size:20px;margin:0 0 8px">States still to design</h3>
+      <p style="margin:0;color:var(--ink2)">The 7 execution statuses plus Overdue, as ring variants on the same circle; loading and processing; empty states; errors; a 1024px tablet and a mobile layout. These get specified in the design system, using the rules above.</p>
+    </div>
+  </div>
+  <section class="concept" style="margin-top:56px"><p class="shot-label">1. Create with Intelligence: unchanged from Concept A</p>
+  <div class="screen row" style="align-items:stretch">
+    <aside class="side">
+      <div class="ws"><div class="ws-logo">I</div><b>Northwind</b><svg class="lucide mute" style="margin-left:auto" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6" /></svg></div>
+      <div class="nav"><svg class="lucide" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10" /> <circle cx="12" cy="12" r="6" /> <circle cx="12" cy="12" r="2" /></svg>My Focus<span class="n">6</span></div>
+      <div class="nav"><svg class="lucide" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 20a2 2 0 0 0 2-2V8a2 2 0 0 0-2-2h-7.9a2 2 0 0 1-1.69-.9L9.6 3.9A2 2 0 0 0 7.93 3H4a2 2 0 0 0-2 2v13a2 2 0 0 0 2 2Z" /></svg>Projects</div>
+      <div class="nav"><svg class="lucide" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 12h-2.48a2 2 0 0 0-1.93 1.46l-2.35 8.36a.25.25 0 0 1-.48 0L9.24 2.18a.25.25 0 0 0-.48 0l-2.35 8.36A2 2 0 0 1 4.49 12H2" /></svg>Team Pulse</div>
+      <div class="nav"><svg class="lucide" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m3 17 2 2 4-4" /> <path d="m3 7 2 2 4-4" /> <path d="M13 6h8" /> <path d="M13 12h8" /> <path d="M13 18h8" /></svg>All tasks</div>
+      <div class="nav"><svg class="lucide" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="18" height="18" x="3" y="4" rx="2" /> <path d="M16 2v4" /> <path d="M3 10h18" /> <path d="M8 2v4" /> <path d="M17 14h-6" /> <path d="M13 18H7" /> <path d="M7 14h.01" /> <path d="M17 18h.01" /></svg>Timeline</div>
+      <div class="nav"><svg class="lucide" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2" /> <circle cx="9" cy="7" r="4" /> <path d="M22 21v-2a4 4 0 0 0-3-3.87" /> <path d="M16 3.13a4 4 0 0 1 0 7.75" /></svg>People</div>
+      <div class="nav"><svg class="lucide" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 7h-3a2 2 0 0 1-2-2V2" /> <path d="M21 6v6.5c0 .8-.7 1.5-1.5 1.5h-7c-.8 0-1.5-.7-1.5-1.5v-9c0-.8.7-1.5 1.5-1.5H17Z" /> <path d="M7 8v8.8c0 .3.2.6.4.8.2.2.5.4.8.4H15" /> <path d="M3 12v8.8c0 .3.2.6.4.8.2.2.5.4.8.4H11" /></svg>Sources</div>
+      <div class="side-sec">Projects</div>
+      <div class="nav on"><span class="proj-dot" style="background:#C9785B"></span>Northwind spring launch</div>
+      <div class="nav"><span class="proj-dot" style="background:#5E8C7A"></span>Q1 hiring plan</div>
+      <div class="nav"><span class="proj-dot" style="background:#7A88B8"></span>Website refresh</div>
+    </aside>
+    <main class="dusk-warm grain" style="flex:1;position:relative;display:flex;align-items:center;justify-content:center;flex-direction:column">
+      <button class="btn ghost" style="position:absolute;top:18px;right:18px;color:#fff;background:rgba(255,255,255,.14)"><svg class="lucide" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 6 6 18" /> <path d="m6 6 12 12" /></svg>Close <span class="kbd" style="background:rgba(255,255,255,.18);color:#fff">Esc</span></button>
+      <div style="width:620px">
+        <div style="font-family:var(--serif);font-size:34px;line-height:1.15;letter-spacing:-.015em;color:#fff;margin-bottom:22px">Good morning, Amara.<br><span style="color:rgba(255,255,255,.72)">What should become work?</span></div>
+        <div style="background:rgba(255,255,255,.80);backdrop-filter:blur(22px);-webkit-backdrop-filter:blur(22px);border-radius:20px;padding:20px;box-shadow:0 20px 60px rgba(40,20,60,.25)">
+          <div class="row" style="justify-content:space-between;margin-bottom:14px">
+            <div class="seg" style="background:rgba(0,0,0,.05)"><span class="on"><svg class="lucide" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" /> <polyline points="17 8 12 3 7 8" /> <line x1="12" x2="12" y1="3" y2="15" /></svg>Upload</span><span><svg class="lucide" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M17 6.1H3" /> <path d="M21 12.1H3" /> <path d="M15.1 18H3" /></svg>Paste text</span><span><svg class="lucide" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2a3 3 0 0 0-3 3v7a3 3 0 0 0 6 0V5a3 3 0 0 0-3-3Z" /> <path d="M19 10v2a7 7 0 0 1-14 0v-2" /> <line x1="12" x2="12" y1="19" y2="22" /></svg>Record</span></div>
+            <span class="mute" style="font-size:12.5px">PDF, DOCX, TXT, CSV, XLSX, PPTX, audio · up to 200 MB</span>
+          </div>
+          <div style="display:grid;gap:6px">
+            <div class="row" style="gap:12px;background:rgba(255,255,255,.85);border-radius:14px;padding:10px 12px">
+              <div style="width:32px;height:32px;border-radius:10px;background:var(--sunk);display:flex;align-items:center;justify-content:center"><svg class="lucide" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7Z" /> <path d="M14 2v4a2 2 0 0 0 2 2h4" /> <path d="M10 9H8" /> <path d="M16 13H8" /> <path d="M16 17H8" /></svg></div>
+              <div style="flex:1"><div style="font-weight:500">Launch brief v3.pdf</div><div class="mute" style="font-size:12.5px">14 pages · 2.1 MB</div></div>
+              <span class="tag t-ok"><svg class="lucide" style="width:13px;height:13px" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5" /></svg>Ready</span>
+            </div>
+            <div class="row" style="gap:12px;background:rgba(255,255,255,.85);border-radius:14px;padding:10px 12px">
+              <div style="width:32px;height:32px;border-radius:10px;background:var(--sunk);display:flex;align-items:center;justify-content:center"><svg class="lucide" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 10v3" /> <path d="M6 6v11" /> <path d="M10 3v18" /> <path d="M14 8v7" /> <path d="M18 5v13" /> <path d="M22 10v3" /></svg></div>
+              <div style="flex:1"><div style="font-weight:500">Kickoff call — 18 Nov.m4a</div><div class="row" style="gap:10px;margin-top:5px"><div class="bar" style="flex:1"><i style="width:64%"></i></div><span class="mute tnum" style="font-size:12.5px">Transcribing · 27 of 42 min</span></div></div>
+            </div>
+            <div class="row" style="gap:12px;background:rgba(255,255,255,.85);border-radius:14px;padding:10px 12px">
+              <div style="width:32px;height:32px;border-radius:10px;background:var(--bad-tint);color:var(--bad);display:flex;align-items:center;justify-content:center"><svg class="lucide" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7Z" /> <path d="M14 2v4a2 2 0 0 0 2 2h4" /> <path d="M8 13h2" /> <path d="M14 13h2" /> <path d="M8 17h2" /> <path d="M14 17h2" /></svg></div>
+              <div style="flex:1"><div style="font-weight:500">Budget draft.xlsx</div><div style="font-size:12.5px;color:var(--bad)">Password-protected. Remove the password and add it again.</div></div>
+              <button class="btn sm">Replace</button>
+            </div>
+            <div class="row" style="gap:10px;border-radius:14px;padding:14px;background:rgba(0,0,0,.035);color:var(--ink2);justify-content:center"><svg class="lucide" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14" /> <path d="M12 5v14" /></svg>Drop files or <u>browse</u></div>
+          </div>
+          <div style="margin-top:12px;background:rgba(0,0,0,.035);border-radius:14px;padding:12px 14px;color:var(--mute);height:62px">Add context for the AI (optional). For example: launch date is fixed, Priya leads sales.</div>
+          <div class="row" style="margin-top:16px;gap:10px">
+            <span class="tag t-n"><svg class="lucide" style="width:13px;height:13px" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 20a2 2 0 0 0 2-2V8a2 2 0 0 0-2-2h-7.9a2 2 0 0 1-1.69-.9L9.6 3.9A2 2 0 0 0 7.93 3H4a2 2 0 0 0-2 2v13a2 2 0 0 0 2 2Z" /></svg>Northwind spring launch<svg class="lucide" style="width:13px;height:13px" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6" /></svg></span>
+            <span class="mute" style="font-size:12.5px">You'll review everything before anyone sees it.</span>
+            <button class="btn dusk" style="margin-left:auto"><span class="ai-dot" style="background:#fff"></span>Generate plan</button>
+          </div>
+        </div>
+      </div>
+    </main>
+  </div>
+
+    <p class="shot-label">2. Review the plan: memo-style rows, AI summary and floating publish bar</p>
+  <div class="screen row" style="align-items:stretch">
+    <aside class="side">
+      <div class="ws"><div class="ws-logo">I</div><b>Northwind</b><svg class="lucide mute" style="margin-left:auto" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6" /></svg></div>
+      <div class="nav"><svg class="lucide" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10" /> <circle cx="12" cy="12" r="6" /> <circle cx="12" cy="12" r="2" /></svg>My Focus<span class="n">6</span></div>
+      <div class="nav"><svg class="lucide" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 20a2 2 0 0 0 2-2V8a2 2 0 0 0-2-2h-7.9a2 2 0 0 1-1.69-.9L9.6 3.9A2 2 0 0 0 7.93 3H4a2 2 0 0 0-2 2v13a2 2 0 0 0 2 2Z" /></svg>Projects</div>
+      <div class="nav"><svg class="lucide" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 12h-2.48a2 2 0 0 0-1.93 1.46l-2.35 8.36a.25.25 0 0 1-.48 0L9.24 2.18a.25.25 0 0 0-.48 0l-2.35 8.36A2 2 0 0 1 4.49 12H2" /></svg>Team Pulse</div>
+      <div class="nav"><svg class="lucide" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m3 17 2 2 4-4" /> <path d="m3 7 2 2 4-4" /> <path d="M13 6h8" /> <path d="M13 12h8" /> <path d="M13 18h8" /></svg>All tasks</div>
+      <div class="nav"><svg class="lucide" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="18" height="18" x="3" y="4" rx="2" /> <path d="M16 2v4" /> <path d="M3 10h18" /> <path d="M8 2v4" /> <path d="M17 14h-6" /> <path d="M13 18H7" /> <path d="M7 14h.01" /> <path d="M17 18h.01" /></svg>Timeline</div>
+      <div class="nav"><svg class="lucide" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2" /> <circle cx="9" cy="7" r="4" /> <path d="M22 21v-2a4 4 0 0 0-3-3.87" /> <path d="M16 3.13a4 4 0 0 1 0 7.75" /></svg>People</div>
+      <div class="nav"><svg class="lucide" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 7h-3a2 2 0 0 1-2-2V2" /> <path d="M21 6v6.5c0 .8-.7 1.5-1.5 1.5h-7c-.8 0-1.5-.7-1.5-1.5v-9c0-.8.7-1.5 1.5-1.5H17Z" /> <path d="M7 8v8.8c0 .3.2.6.4.8.2.2.5.4.8.4H15" /> <path d="M3 12v8.8c0 .3.2.6.4.8.2.2.5.4.8.4H11" /></svg>Sources</div>
+      <div class="side-sec">Projects</div>
+      <div class="nav on"><span class="proj-dot" style="background:#C9785B"></span>Northwind spring launch</div>
+      <div class="nav"><span class="proj-dot" style="background:#5E8C7A"></span>Q1 hiring plan</div>
+      <div class="nav"><span class="proj-dot" style="background:#7A88B8"></span>Website refresh</div>
+    </aside>
+    <main style="flex:1;display:flex;min-width:0">
+      <div style="flex:1;min-width:0;padding:26px 32px 0;overflow:hidden;position:relative">
+        <div class="row" style="gap:12px">
+          <h1 style="font-family:var(--serif);font-weight:500;font-size:30px;letter-spacing:-.015em;margin:0;white-space:nowrap">Northwind spring launch</h1>
+          <span class="tag t-ai"><span class="ai-dot"></span>AI draft</span>
+          <button class="btn ghost" aria-label="More actions, including discard draft" style="margin-left:auto;padding:0 10px"><svg class="lucide" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="1" /> <circle cx="19" cy="12" r="1" /> <circle cx="5" cy="12" r="1" /></svg></button>
+        </div>
+        <p style="font-family:var(--serif);font-size:16px;line-height:1.6;color:var(--ink2);margin:12px 0 20px;max-width:600px">Launch the spring range on <b style="color:var(--ink);font-weight:600">Tue 15 Dec</b> with an in-person event for 120 guests. Messaging has to land first, because the event and sales materials depend on it. <span style="color:var(--dusk-ink);background:linear-gradient(transparent 62%,var(--dusk-tint) 62%)">Sales enablement looks under-resourced.</span> <span style="font-family:var(--sans);font-size:12.5px;color:var(--mute);white-space:nowrap">AI summary from <u>2 sources</u></span></p>
+        <div style="background:var(--warn-tint);border-radius:16px;padding:12px 14px;display:grid;gap:8px;margin-bottom:26px">
+          <div class="row" style="gap:10px"><svg class="lucide" style="color:var(--warn)" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10" /> <path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3" /> <path d="M12 17h.01" /></svg><span><b>Who owns the press release?</b> <span class="mute">The brief only says "marketing". Without an owner it may slip.</span></span><button class="btn sm" style="margin-left:auto;background:#fff">Assign</button><button class="btn sm ghost">Dismiss</button></div>
+          <div class="row" style="gap:10px"><svg class="lucide" style="color:var(--warn)" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 7.5V6a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h3.5" /> <path d="M16 2v4" /> <path d="M8 2v4" /> <path d="M3 10h5" /> <path d="M17.5 17.5 16 16.3V14" /> <circle cx="16" cy="16" r="6" /></svg><span><b>"Next Friday" for the venue deposit</b> <span class="mute">could mean 27 Nov or 4 Dec.</span></span><button class="btn sm" style="margin-left:auto;background:#fff">Pick date</button><button class="btn sm ghost">Dismiss</button></div>
+        </div>
+
+        <h2 class="ws-h">Messaging and content</h2>
+        <p class="ws-m">5 tasks · due by 10 Dec</p>
+        <div class="tr"><span class="ck"></span><span class="tt">Finalise launch narrative and key messages</span><span class="av" style="background:#C9785B">AO</span><span class="dt">4 Dec</span></div>
+        <div class="tr sel"><span class="ck ai"></span><span class="tt">Draft press release for launch day</span><span class="tag" style="background:#fff;color:var(--warn)">Who?</span><span class="dt">10 Dec</span></div>
+        <div class="tr"><span class="ck"></span><span class="tt">Write product FAQ for support team</span><span class="av sug" style="background:#8E7FB8">TB</span><span class="dt">7 Dec</span></div>
+        <div class="tr"><span class="ck"></span><span class="tt">Brief design on launch visuals</span><span class="av" style="background:#5E8C7A">DR</span><span class="dt">1 Dec</span></div>
+
+        <h2 class="ws-h" style="margin-top:26px">Launch event</h2>
+        <p class="ws-m">5 tasks · waits on messaging</p>
+        <div class="tr"><span class="ck"></span><span class="tt">Pay venue deposit</span><span class="av" style="background:#7A88B8">PS</span><span class="tag t-warn">Which Friday?</span></div>
+        <div class="tr"><span class="ck ai"></span><span class="tt">Confirm catering for 120 guests</span><span class="av" style="background:#7A88B8">PS</span><span class="dt">11 Dec</span></div>
+
+        <h2 class="ws-h" style="margin-top:26px">Sales enablement</h2>
+        <p class="ws-m">4 tasks · <span style="color:var(--dusk-ink)">AI note: looks under-resourced for the timeline</span></p>
+        <div style="position:absolute;left:0;right:0;bottom:0;height:96px;background:linear-gradient(rgba(246,245,242,0),var(--paper) 70%)"></div>
+        <div style="position:absolute;left:50%;bottom:22px;transform:translateX(-50%);background:var(--ink);color:#fff;border-radius:999px;padding:6px 6px 6px 20px;display:flex;align-items:center;gap:16px;box-shadow:0 12px 32px rgba(20,16,30,.22);white-space:nowrap">
+          <span class="row" style="gap:8px"><span class="ai-dot" style="background:#C9BCF0"></span><b>4</b> to confirm</span>
+          <span style="color:rgba(255,255,255,.62)">2 questions · 8 ready</span>
+          <button class="btn sm" style="background:rgba(255,255,255,.12);color:#fff">Review next</button>
+          <button class="btn sm" style="background:#fff;color:var(--ink)">Publish plan</button>
+        </div>
+      </div>
+      <aside style="width:340px;background:var(--surface);padding:22px 20px;flex:none">
+        <div class="row" style="justify-content:space-between"><span class="mute" style="font-size:12.5px">Where this came from</span><svg class="lucide mute" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 6 6 18" /> <path d="m6 6 12 12" /></svg></div>
+        <h3 style="font-size:16px;margin:8px 0 12px;font-weight:600">Draft press release for launch day</h3>
+        <div class="row" style="gap:8px;margin-bottom:14px"><span class="tag t-ai"><span class="ai-dot"></span>AI inference</span><span class="tag t-warn">Needs confirmation</span></div>
+        <div style="background:var(--paper);border-radius:14px;padding:14px">
+          <div class="row" style="gap:8px;font-size:12.5px;color:var(--mute);margin-bottom:8px"><svg class="lucide" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 10v3" /> <path d="M6 6v11" /> <path d="M10 3v18" /> <path d="M14 8v7" /> <path d="M18 5v13" /> <path d="M22 10v3" /></svg>Kickoff call · 12:41–13:05</div>
+          <p style="margin:0;font-family:var(--serif);font-size:14.5px;line-height:1.6;color:var(--ink2)">"…and obviously <mark style="background:var(--dusk-tint);color:var(--dusk-ink);padding:1px 3px;border-radius:4px">we'll need something out to press the morning of</mark>, marketing usually handles that…"</p>
+          <div class="mute" style="font-size:12.5px;margin-top:8px">Speaker 2</div>
+        </div>
+        <p style="font-size:13px;color:var(--ink2);margin:14px 0">The call implies a press release, but nobody committed to it and no date was given. The due date is set from the launch date in the brief, p.2.</p>
+        <div style="display:grid;gap:8px;font-size:13px">
+          <div class="row" style="justify-content:space-between"><span class="mute">Owner</span><span style="color:var(--warn)">Unassigned</span></div>
+          <div class="row" style="justify-content:space-between"><span class="mute">Due</span><span class="tnum">Thu 10 Dec <span class="mute">· from brief</span></span></div>
+          <div class="row" style="justify-content:space-between"><span class="mute">Depends on</span><span>Launch narrative</span></div>
+        </div>
+        <div class="row" style="gap:8px;margin-top:20px"><button class="btn sm ink">Confirm task</button><button class="btn sm">Edit</button><button class="btn sm ghost">Remove</button></div>
+      </aside>
+    </main>
+  </div>
+
+  <p class="shot-label">Row anatomy and states</p>
+  <div style="background:var(--paper);border-radius:14px;padding:28px 32px;width:1280px;display:grid;grid-template-columns:1fr 1fr;gap:12px 48px">
+    <div><div class="tr"><span class="ck"></span><span class="tt">Confirmed task from the source</span><span class="av" style="background:#C9785B">AO</span><span class="dt">4 Dec</span></div><p class="cap2">Solid ring = stated in the source. Owner and date are explicit.</p></div>
+    <div><div class="tr" style="background:var(--hover)"><span class="ck"></span><span class="tt">Hover</span><span class="av" style="background:#C9785B">AO</span><span class="dt">4 Dec</span></div><p class="cap2">Hover = a warm grey tone. No stroke.</p></div>
+    <div><div class="tr"><span class="ck ai"></span><span class="tt">AI-inferred task</span><span class="av" style="background:#7A88B8">PS</span><span class="dt">11 Dec</span></div><p class="cap2">Dashed violet ring = inferred, needs confirmation. Becomes a solid ring once confirmed.</p></div>
+    <div><div class="tr sel"><span class="ck ai"></span><span class="tt">Selected (source panel open)</span><span class="tag" style="background:#fff;color:var(--warn)">Who?</span><span class="dt">10 Dec</span></div><p class="cap2">Selected = dusk tint. The text darkens to dusk-ink for contrast.</p></div>
+    <div><div class="tr"><span class="ck"></span><span class="tt">Suggested owner</span><span class="av sug" style="background:#8E7FB8">TB</span><span class="dt">7 Dec</span></div><p class="cap2">Dashed violet ring on the avatar = suggested, not yet assigned.</p></div>
+    <div><div class="tr"><span class="ck"></span><span class="tt">Missing or ambiguous field</span><span class="av" style="background:#7A88B8">PS</span><span class="tag t-warn">Which Friday?</span></div><p class="cap2">Amber question chip replaces the field. Clicking it resolves the question.</p></div>
+    <div><div class="tr"><span class="ck done"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></span><span class="tt" style="color:var(--mute)">Completed (after publish)</span><span class="av" style="background:#5E8C7A">DR</span><span class="dt">1 Dec</span></div><p class="cap2">Filled ink circle with a tick. This is where the subtle completion moment happens: the ring fills, and the tick draws in over ~300ms.</p></div>
+    <div><div class="tr" style="box-shadow:0 0 0 2px var(--paper),0 0 0 4px var(--ink)"><span class="ck"></span><span class="tt">Keyboard focus</span><span class="av" style="background:#C9785B">AO</span><span class="dt">4 Dec</span></div><p class="cap2">Focus = an ink ring, offset from the row. It's the one place a stroke is required (WCAG).</p></div>
+  </div>
+
+  </section>
+</div>
+</body>
+</html>

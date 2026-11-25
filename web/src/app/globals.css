@@ -1,0 +1,69 @@
+@import "../styles/tokens.css";
+@import "../styles/components.css";
+
+/* Framework binding: next/font hashes family names, so the font tokens point at the
+   next/font variables. Fallbacks match design-system typography.family exactly. */
+:root {
+  --it-typography-family-serif: var(--font-literata), Georgia, serif;
+  --it-typography-family-sans: var(--font-instrument-sans), system-ui, sans-serif;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  margin: 0;
+  height: 100%;
+}
+
+body {
+  background: var(--it-semantic-bg-canvas);
+  color: var(--it-semantic-text-primary);
+  font: var(--it-typography-style-body);
+  font-family: var(--it-typography-family-sans);
+  -webkit-font-smoothing: antialiased;
+  font-optical-sizing: auto;
+}
+
+a {
+  color: var(--it-semantic-text-link);
+}
+
+button,
+input,
+textarea,
+select {
+  font: inherit;
+  color: inherit;
+}
+
+:focus-visible {
+  outline: none;
+  box-shadow: var(--it-focus-ring);
+}
+
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 1ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: var(--it-motion-duration-fast) !important;
+  }
+}

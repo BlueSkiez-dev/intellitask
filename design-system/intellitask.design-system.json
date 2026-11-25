@@ -1,0 +1,1695 @@
+{
+  "$schema": "https://design-tokens.github.io/community-group/format/",
+  "$description": "Intellitask design system: the single source of truth for all design and implementation work. Token values use the W3C Design Tokens (DTCG) format; aliases use {path.to.token}. CSS and framework tokens are generated from this file (see build-css.mjs). Do not edit the generated files.",
+  "meta": {
+    "name": "Intellitask Design System",
+    "version": "1.5.0",
+    "status": "Approved 2026-11-25 (v1.5.0: slice 4 patterns: change review, Ask panel)",
+    "updated": "2026-11-24",
+    "direction": "Quiet ledger, refined (approved 2026-11-24)",
+    "themes": [
+      "light"
+    ],
+    "themeNote": "Light mode only for V1. Every component consumes semantic tokens, so a dark theme can be added later by overriding the semantic layer alone.",
+    "references": [
+      "design/03-design-brief.md",
+      "design/05-direction.html",
+      "design/decision-log.md"
+    ]
+  },
+  "color": {
+    "$type": "color",
+    "neutral": {
+      "0": {
+        "$value": "#FFFFFF",
+        "$description": "Pure surface: panels, popovers"
+      },
+      "25": {
+        "$value": "#F6F5F2",
+        "$description": "Paper: the app canvas"
+      },
+      "50": {
+        "$value": "#EFEDE8",
+        "$description": "Sunk: sidebar, fields, secondary buttons, group bands"
+      },
+      "75": {
+        "$value": "#ECEAE5",
+        "$description": "Hover wash"
+      },
+      "100": {
+        "$value": "#E7E4DE",
+        "$description": "Sunk, deeper: neutral selection, progress tracks"
+      },
+      "300": {
+        "$value": "#A3A1A8",
+        "$description": "Faint: disabled text and decorative only (fails 4.5:1; never for meaning)"
+      },
+      "400": {
+        "$value": "#838188",
+        "$description": "Control ring: checkbox and status rings (3.2:1+ on paper and hover)"
+      },
+      "500": {
+        "$value": "#6B6970",
+        "$description": "Muted text: 4.6:1+ on paper, sunk and tints"
+      },
+      "700": {
+        "$value": "#47454D",
+        "$description": "Secondary text"
+      },
+      "800": {
+        "$value": "#2E2D33",
+        "$description": "Ink hover"
+      },
+      "900": {
+        "$value": "#1B1A1F",
+        "$description": "Ink: primary text and human primary actions"
+      }
+    },
+    "dusk": {
+      "50": {
+        "$value": "#EEEAF6",
+        "$description": "AI tint: tags, selected AI rows, highlights"
+      },
+      "100": {
+        "$value": "#D9D1EC",
+        "$description": "AI tint, strong: source highlight ring"
+      },
+      "200": {
+        "$value": "#C9BCF0",
+        "$description": "AI on dark surfaces (publish bar, dark glass)"
+      },
+      "500": {
+        "$value": "#5B4B8A",
+        "$description": "AI solid: AI buttons, dashed AI rings, AI dot"
+      },
+      "600": {
+        "$value": "#4D3F78",
+        "$description": "AI solid hover"
+      },
+      "800": {
+        "$value": "#3D3266",
+        "$description": "AI text on tints"
+      },
+      "900": {
+        "$value": "#241C46",
+        "$description": "AI text on dusk-200"
+      }
+    },
+    "amber": {
+      "50": {
+        "$value": "#F6ECD9"
+      },
+      "700": {
+        "$value": "#8A5A12"
+      }
+    },
+    "green": {
+      "50": {
+        "$value": "#E4EFE8"
+      },
+      "700": {
+        "$value": "#2F6B4F"
+      }
+    },
+    "red": {
+      "50": {
+        "$value": "#F7E4E1"
+      },
+      "700": {
+        "$value": "#A3372F"
+      }
+    },
+    "avatar": {
+      "$description": "Muted person and project identity colours. Assigned deterministically from the user or project id. Identity only: never semantic.",
+      "clay": {
+        "$value": "#C9785B"
+      },
+      "sage": {
+        "$value": "#5E8C7A"
+      },
+      "slate": {
+        "$value": "#7A88B8"
+      },
+      "plum": {
+        "$value": "#8E6F9E"
+      },
+      "ochre": {
+        "$value": "#B08A3E"
+      },
+      "teal": {
+        "$value": "#4F8A8B"
+      }
+    }
+  },
+  "semantic": {
+    "$description": "Purpose-based tokens. Components may only consume this layer, never the raw palette above.",
+    "bg": {
+      "$type": "color",
+      "canvas": {
+        "$value": "{color.neutral.25}"
+      },
+      "sunken": {
+        "$value": "{color.neutral.50}"
+      },
+      "sunkenStrong": {
+        "$value": "{color.neutral.100}"
+      },
+      "surface": {
+        "$value": "{color.neutral.0}"
+      },
+      "hover": {
+        "$value": "{color.neutral.75}"
+      },
+      "selected": {
+        "$value": "{color.neutral.100}",
+        "$description": "Selection of confirmed or human items"
+      },
+      "selectedAi": {
+        "$value": "{color.dusk.50}",
+        "$description": "Selection of unconfirmed AI items"
+      },
+      "inverse": {
+        "$value": "{color.neutral.900}"
+      },
+      "glassLight": {
+        "$value": "rgba(255,255,255,0.80)",
+        "$description": "Focus-moment card over the warm field"
+      },
+      "glassDark": {
+        "$value": "rgba(22,18,40,0.62)",
+        "$description": "Focus-moment card over the cool field"
+      },
+      "scrim": {
+        "$value": "rgba(27,26,31,0.40)"
+      }
+    },
+    "text": {
+      "$type": "color",
+      "primary": {
+        "$value": "{color.neutral.900}"
+      },
+      "secondary": {
+        "$value": "{color.neutral.700}"
+      },
+      "muted": {
+        "$value": "{color.neutral.500}"
+      },
+      "disabled": {
+        "$value": "{color.neutral.300}"
+      },
+      "inverse": {
+        "$value": "{color.neutral.0}"
+      },
+      "inverseMuted": {
+        "$value": "rgba(255,255,255,0.66)"
+      },
+      "ai": {
+        "$value": "{color.dusk.800}"
+      },
+      "link": {
+        "$value": "{color.neutral.900}",
+        "$description": "Links are ink and underlined, never coloured"
+      }
+    },
+    "action": {
+      "$type": "color",
+      "primaryBg": {
+        "$value": "{color.neutral.900}"
+      },
+      "primaryBgHover": {
+        "$value": "{color.neutral.800}"
+      },
+      "primaryFg": {
+        "$value": "{color.neutral.0}"
+      },
+      "secondaryBg": {
+        "$value": "{color.neutral.50}"
+      },
+      "secondaryBgHover": {
+        "$value": "{color.neutral.100}"
+      },
+      "secondaryFg": {
+        "$value": "{color.neutral.900}"
+      },
+      "ghostBgHover": {
+        "$value": "{color.neutral.75}"
+      },
+      "ghostFg": {
+        "$value": "{color.neutral.700}"
+      },
+      "aiBg": {
+        "$value": "{color.dusk.500}"
+      },
+      "aiBgHover": {
+        "$value": "{color.dusk.600}"
+      },
+      "aiFg": {
+        "$value": "{color.neutral.0}"
+      },
+      "dangerFg": {
+        "$value": "{color.red.700}"
+      }
+    },
+    "line": {
+      "$type": "color",
+      "focus": {
+        "$value": "{color.neutral.900}",
+        "$description": "Focus ring: the one stroke that is always required"
+      },
+      "control": {
+        "$value": "{color.neutral.400}",
+        "$description": "Checkbox and status rings"
+      },
+      "subtle": {
+        "$value": "rgba(27,26,31,0.08)",
+        "$description": "Exception-only divider (dense tables, glass edges). Default is no stroke."
+      }
+    },
+    "ai": {
+      "$type": "color",
+      "solid": {
+        "$value": "{color.dusk.500}"
+      },
+      "tint": {
+        "$value": "{color.dusk.50}"
+      },
+      "tintStrong": {
+        "$value": "{color.dusk.100}"
+      },
+      "text": {
+        "$value": "{color.dusk.800}"
+      },
+      "onDark": {
+        "$value": "{color.dusk.200}"
+      }
+    },
+    "feedback": {
+      "$type": "color",
+      "attentionBg": {
+        "$value": "{color.amber.50}",
+        "$description": "Open questions, ambiguity, needs attention"
+      },
+      "attentionFg": {
+        "$value": "{color.amber.700}"
+      },
+      "successBg": {
+        "$value": "{color.green.50}"
+      },
+      "successFg": {
+        "$value": "{color.green.700}"
+      },
+      "dangerBg": {
+        "$value": "{color.red.50}"
+      },
+      "dangerFg": {
+        "$value": "{color.red.700}"
+      }
+    },
+    "status": {
+      "$description": "Task execution statuses (PRD 9.3). Each has a glyph AND a colour; colour is never the only signal. Dusk is never used for status.",
+      "$type": "color",
+      "ready": {
+        "$value": "{color.neutral.400}"
+      },
+      "inMotion": {
+        "$value": "{color.neutral.900}"
+      },
+      "waiting": {
+        "$value": "{color.amber.700}"
+      },
+      "blocked": {
+        "$value": "{color.red.700}"
+      },
+      "inReview": {
+        "$value": "{color.green.700}"
+      },
+      "completed": {
+        "$value": "{color.neutral.900}"
+      },
+      "cancelled": {
+        "$value": "{color.neutral.300}"
+      },
+      "overdue": {
+        "$value": "{color.red.700}",
+        "$description": "Derived, not a status: shown on the due date, never on the ring"
+      }
+    }
+  },
+  "atmosphere": {
+    "$description": "Abstract dusk colour fields drawn in code, used ONLY behind focus moments. They shift by context.",
+    "warm": {
+      "$type": "gradient",
+      "$value": "radial-gradient(60% 55% at 78% 92%, rgba(255,214,190,.95) 0%, rgba(255,214,190,0) 60%), radial-gradient(70% 60% at 15% 10%, rgba(92,72,150,.95) 0%, rgba(92,72,150,0) 60%), linear-gradient(165deg,#6B5A9C 0%,#9A7AA8 38%,#CF9DA3 70%,#EBC2AE 100%)",
+      "$description": "Creating and welcoming: onboarding, Create with Intelligence, empty states"
+    },
+    "cool": {
+      "$type": "gradient",
+      "$value": "radial-gradient(55% 50% at 82% 88%, rgba(186,170,236,.85) 0%, rgba(186,170,236,0) 60%), radial-gradient(60% 60% at 10% 0%, rgba(40,32,82,1) 0%, rgba(40,32,82,0) 70%), linear-gradient(170deg,#2E2756 0%,#4A3D80 45%,#7A68AE 78%,#A996C9 100%)",
+      "$description": "Verifying and committing: publish confirmation, change proposals"
+    },
+    "grainOpacity": {
+      "$type": "number",
+      "$value": 0.18
+    }
+  },
+  "typography": {
+    "family": {
+      "$type": "fontFamily",
+      "serif": {
+        "$value": [
+          "Literata",
+          "Georgia",
+          "serif"
+        ],
+        "$description": "Voice: page titles, section titles, moments, AI summaries, source quotations. Optical size axis on."
+      },
+      "sans": {
+        "$value": [
+          "Instrument Sans",
+          "system-ui",
+          "sans-serif"
+        ],
+        "$description": "Work: all UI. Use tabular figures for dates, times, IDs and counts. No monospace anywhere."
+      }
+    },
+    "weight": {
+      "$type": "fontWeight",
+      "regular": {
+        "$value": 400
+      },
+      "medium": {
+        "$value": 500
+      },
+      "semibold": {
+        "$value": 600
+      }
+    },
+    "style": {
+      "$type": "typography",
+      "display": {
+        "$value": {
+          "fontFamily": "{typography.family.serif}",
+          "fontSize": "40px",
+          "fontWeight": 500,
+          "lineHeight": 1.1,
+          "letterSpacing": "-0.02em"
+        },
+        "$description": "Focus-moment greetings, onboarding"
+      },
+      "title1": {
+        "$value": {
+          "fontFamily": "{typography.family.serif}",
+          "fontSize": "30px",
+          "fontWeight": 500,
+          "lineHeight": 1.15,
+          "letterSpacing": "-0.015em"
+        },
+        "$description": "Page titles"
+      },
+      "title2": {
+        "$value": {
+          "fontFamily": "{typography.family.serif}",
+          "fontSize": "24px",
+          "fontWeight": 500,
+          "lineHeight": 1.2,
+          "letterSpacing": "-0.01em"
+        },
+        "$description": "Workstream and section titles"
+      },
+      "title3": {
+        "$value": {
+          "fontFamily": "{typography.family.serif}",
+          "fontSize": "20px",
+          "fontWeight": 500,
+          "lineHeight": 1.25,
+          "letterSpacing": "-0.005em"
+        },
+        "$description": "Card and dialog titles"
+      },
+      "reading": {
+        "$value": {
+          "fontFamily": "{typography.family.serif}",
+          "fontSize": "16px",
+          "fontWeight": 400,
+          "lineHeight": 1.6,
+          "letterSpacing": "0"
+        },
+        "$description": "AI summaries and long-form reading"
+      },
+      "quote": {
+        "$value": {
+          "fontFamily": "{typography.family.serif}",
+          "fontSize": "15px",
+          "fontWeight": 400,
+          "lineHeight": 1.6,
+          "letterSpacing": "0"
+        },
+        "$description": "Source quotations in provenance panels"
+      },
+      "bodyLg": {
+        "$value": {
+          "fontFamily": "{typography.family.sans}",
+          "fontSize": "15px",
+          "fontWeight": 400,
+          "lineHeight": 1.5,
+          "letterSpacing": "0"
+        },
+        "$description": "Focus-card body, mobile body"
+      },
+      "body": {
+        "$value": {
+          "fontFamily": "{typography.family.sans}",
+          "fontSize": "14.5px",
+          "fontWeight": 400,
+          "lineHeight": 1.45,
+          "letterSpacing": "0"
+        },
+        "$description": "Task rows, default UI text"
+      },
+      "bodySm": {
+        "$value": {
+          "fontFamily": "{typography.family.sans}",
+          "fontSize": "13.5px",
+          "fontWeight": 400,
+          "lineHeight": 1.45,
+          "letterSpacing": "0"
+        },
+        "$description": "Meta lines, panel text, buttons"
+      },
+      "label": {
+        "$value": {
+          "fontFamily": "{typography.family.sans}",
+          "fontSize": "13px",
+          "fontWeight": 500,
+          "lineHeight": 1.3,
+          "letterSpacing": "0"
+        },
+        "$description": "Field labels, small buttons"
+      },
+      "caption": {
+        "$value": {
+          "fontFamily": "{typography.family.sans}",
+          "fontSize": "12.5px",
+          "fontWeight": 400,
+          "lineHeight": 1.4,
+          "letterSpacing": "0"
+        },
+        "$description": "Timestamps, helper text"
+      },
+      "tag": {
+        "$value": {
+          "fontFamily": "{typography.family.sans}",
+          "fontSize": "12px",
+          "fontWeight": 500,
+          "lineHeight": 1.3,
+          "letterSpacing": "0"
+        },
+        "$description": "Tags and chips. Minimum UI size."
+      }
+    },
+    "rules": {
+      "minimumSize": "12px",
+      "serifUsage": "Literata only for titles (20px and up), display moments, AI summaries (16px) and source quotations (15px). Never for controls, labels, rows or metadata.",
+      "case": "Sentence case everywhere. No eyebrow labels above headings. Small uppercase labels only where genuinely necessary (and never as decoration).",
+      "numerals": "font-variant-numeric: tabular-nums for dates, times, durations, counts and IDs.",
+      "responsive": {
+        "below768": {
+          "display": "32px",
+          "title1": "26px",
+          "title2": "21px",
+          "body": "15px"
+        }
+      }
+    }
+  },
+  "space": {
+    "0": {
+      "$value": "0px"
+    },
+    "1": {
+      "$value": "4px"
+    },
+    "2": {
+      "$value": "8px"
+    },
+    "3": {
+      "$value": "12px"
+    },
+    "4": {
+      "$value": "16px"
+    },
+    "5": {
+      "$value": "20px"
+    },
+    "6": {
+      "$value": "24px"
+    },
+    "7": {
+      "$value": "28px"
+    },
+    "8": {
+      "$value": "32px"
+    },
+    "10": {
+      "$value": "40px"
+    },
+    "12": {
+      "$value": "48px"
+    },
+    "16": {
+      "$value": "64px"
+    },
+    "20": {
+      "$value": "80px"
+    },
+    "$type": "dimension",
+    "$description": "4px base unit. Use the scale; never invent values.",
+    "0_5": {
+      "$value": "2px"
+    },
+    "1_5": {
+      "$value": "6px"
+    },
+    "2_5": {
+      "$value": "10px"
+    },
+    "3_5": {
+      "$value": "14px"
+    }
+  },
+  "layout": {
+    "$type": "dimension",
+    "sidebarWidth": {
+      "$value": "248px"
+    },
+    "railWidth": {
+      "$value": "64px"
+    },
+    "sidePanelWidth": {
+      "$value": "340px"
+    },
+    "pagePaddingX": {
+      "$value": "{space.8}",
+      "$description": "32px desktop; 20px tablet; 16px mobile"
+    },
+    "pagePaddingTop": {
+      "$value": "{space.6}"
+    },
+    "sectionGap": {
+      "$value": "{space.7}",
+      "$description": "Between workstreams and page sections"
+    },
+    "readingMaxWidth": {
+      "$value": "620px",
+      "$description": "AI summary and other prose"
+    },
+    "contentMaxWidth": {
+      "$value": "1120px"
+    },
+    "focusCardWidth": {
+      "$value": "620px"
+    },
+    "dialogWidthSm": {
+      "$value": "420px"
+    },
+    "dialogWidthMd": {
+      "$value": "560px"
+    },
+    "rowHeightCompact": {
+      "$value": "36px"
+    },
+    "rowHeightDefault": {
+      "$value": "44px"
+    },
+    "rowHeightTouch": {
+      "$value": "52px"
+    },
+    "controlHeightSm": {
+      "$value": "30px"
+    },
+    "controlHeightMd": {
+      "$value": "36px"
+    },
+    "controlHeightLg": {
+      "$value": "44px"
+    },
+    "minTarget": {
+      "$value": "24px",
+      "$description": "WCAG 2.2 target size minimum; 44px on touch"
+    }
+  },
+  "radius": {
+    "$type": "dimension",
+    "$description": "Generous radii (approved: 12–20px). Rows get a radius only when they show a background (hover or selected).",
+    "none": {
+      "$value": "0px"
+    },
+    "xs": {
+      "$value": "6px",
+      "$description": "Keyboard hints, swatches"
+    },
+    "sm": {
+      "$value": "10px",
+      "$description": "Icon tiles, small thumbnails"
+    },
+    "md": {
+      "$value": "12px",
+      "$description": "Menus, inputs in dense areas, tooltips"
+    },
+    "lg": {
+      "$value": "14px",
+      "$description": "Rows (hover and selected), fields, list items"
+    },
+    "xl": {
+      "$value": "16px",
+      "$description": "Cards, bands, panels"
+    },
+    "2xl": {
+      "$value": "20px",
+      "$description": "Focus-moment cards, dialogs"
+    },
+    "3xl": {
+      "$value": "24px",
+      "$description": "Full-screen focus cards"
+    },
+    "pill": {
+      "$value": "999px",
+      "$description": "Buttons, tags, segmented controls, floating bar"
+    },
+    "round": {
+      "$value": "50%",
+      "$description": "Avatars, checkboxes, status rings"
+    }
+  },
+  "borderWidth": {
+    "$type": "dimension",
+    "none": {
+      "$value": "0px",
+      "$description": "Default for every surface"
+    },
+    "hairline": {
+      "$value": "1px"
+    },
+    "control": {
+      "$value": "1.5px",
+      "$description": "Checkbox and status rings, dashed AI rings"
+    },
+    "focus": {
+      "$value": "2px"
+    }
+  },
+  "focusRing": {
+    "$type": "shadow",
+    "$value": "0 0 0 2px {color.neutral.25}, 0 0 0 4px {color.neutral.900}",
+    "$description": "2px canvas gap then a 2px ink ring. Applied on :focus-visible to every interactive element."
+  },
+  "elevation": {
+    "$type": "shadow",
+    "$description": "Flat by default. Lift only for floating layers. No heavy shadows.",
+    "flat": {
+      "$value": "none"
+    },
+    "lift1": {
+      "$value": "0 1px 2px rgba(20,16,30,.04), 0 6px 20px rgba(20,16,30,.06)",
+      "$description": "Menus, popovers, tooltips, margin cards"
+    },
+    "lift2": {
+      "$value": "0 2px 6px rgba(20,16,30,.05), 0 16px 40px rgba(20,16,30,.10)",
+      "$description": "Dialogs, sheets"
+    },
+    "floating": {
+      "$value": "0 12px 32px rgba(20,16,30,.22)",
+      "$description": "Floating publish bar"
+    },
+    "focusCard": {
+      "$value": "0 20px 60px rgba(40,20,60,.25)",
+      "$description": "Focus-moment cards over the atmosphere"
+    }
+  },
+  "zIndex": {
+    "$type": "number",
+    "base": {
+      "$value": 0
+    },
+    "sticky": {
+      "$value": 10
+    },
+    "sidePanel": {
+      "$value": 20
+    },
+    "floatingBar": {
+      "$value": 30
+    },
+    "dropdown": {
+      "$value": 40
+    },
+    "overlay": {
+      "$value": 50
+    },
+    "dialog": {
+      "$value": 60
+    },
+    "toast": {
+      "$value": 70
+    },
+    "tooltip": {
+      "$value": 80
+    }
+  },
+  "blur": {
+    "$type": "dimension",
+    "glass": {
+      "$value": "22px",
+      "$description": "Focus-moment cards only. Never in the working app."
+    }
+  },
+  "opacity": {
+    "$type": "number",
+    "grain": {
+      "$value": 0.18
+    },
+    "scrim": {
+      "$value": 0.4
+    }
+  },
+  "motion": {
+    "duration": {
+      "$type": "duration",
+      "instant": {
+        "$value": "80ms"
+      },
+      "fast": {
+        "$value": "120ms",
+        "$description": "Hover, press"
+      },
+      "base": {
+        "$value": "180ms",
+        "$description": "Menus, tabs, row changes"
+      },
+      "slow": {
+        "$value": "300ms",
+        "$description": "Panels, completion tick"
+      },
+      "cinematic": {
+        "$value": "520ms",
+        "$description": "Focus-moment entrance only"
+      }
+    },
+    "easing": {
+      "$type": "cubicBezier",
+      "standard": {
+        "$value": [
+          0.2,
+          0,
+          0,
+          1
+        ]
+      },
+      "emphasized": {
+        "$value": [
+          0.16,
+          1,
+          0.3,
+          1
+        ],
+        "$description": "Focus cards rising, completion"
+      },
+      "exit": {
+        "$value": [
+          0.4,
+          0,
+          1,
+          1
+        ]
+      }
+    },
+    "rules": {
+      "everyday": "Fast and calm. Fade and colour transitions, no bounce.",
+      "focusMoment": "The atmosphere fades in (300ms); then the card fades and rises 12px (520ms, emphasized).",
+      "completion": "The ring fills with ink and the tick draws in (300ms). The only celebration in the product: no confetti, streaks or badges.",
+      "reducedMotion": "Under prefers-reduced-motion, all movement becomes an opacity-only change at 120ms or less."
+    }
+  },
+  "breakpoints": {
+    "$type": "dimension",
+    "sm": {
+      "$value": "640px"
+    },
+    "md": {
+      "$value": "768px"
+    },
+    "lg": {
+      "$value": "1024px"
+    },
+    "xl": {
+      "$value": "1280px"
+    },
+    "2xl": {
+      "$value": "1536px"
+    }
+  },
+  "responsive": {
+    "grid": "12 columns, 24px gutters at lg and up; 8 columns, 20px gutters at md; 4 columns, 16px gutters below md.",
+    "xlAndUp": "Sidebar (248px) + main + side panel (340px) shown inline.",
+    "lgToXl": "Sidebar + main. The side panel opens as an overlay sheet from the right (lift2).",
+    "mdToLg": "The sidebar collapses to the 64px icon rail; the side panel is an overlay sheet.",
+    "belowMd": "Mobile: top bar with project switcher + bottom tab bar (My Focus, Projects, Team Pulse, Notifications). Rows use rowHeightTouch. The side panel becomes a full-screen sheet. The floating bar spans the full width above the safe area. Focus cards go full screen with the atmosphere at the top 30%.",
+    "mobileScope": "Per PRD 5.4, mobile must support My Focus, task detail, comments, status changes, source upload and mentions. Plan review and bulk editing are desktop-optimised but must not break."
+  },
+  "components": {
+    "$description": "Visual and behavioural specs. All values reference tokens. Every interactive component gets the focusRing on :focus-visible and a minimum 24px target (44px on touch).",
+    "button": {
+      "anatomy": [
+        "container (pill)",
+        "optional leading icon (16px) or AI dot (7px)",
+        "label",
+        "optional trailing kbd hint"
+      ],
+      "variants": {
+        "primary": {
+          "bg": "{semantic.action.primaryBg}",
+          "bgHover": "{semantic.action.primaryBgHover}",
+          "fg": "{semantic.action.primaryFg}",
+          "use": "The single most important human action on the screen. Max one per screen."
+        },
+        "secondary": {
+          "bg": "{semantic.action.secondaryBg}",
+          "bgHover": "{semantic.action.secondaryBgHover}",
+          "fg": "{semantic.action.secondaryFg}",
+          "use": "Default button."
+        },
+        "ghost": {
+          "bg": "transparent",
+          "bgHover": "{semantic.action.ghostBgHover}",
+          "fg": "{semantic.action.ghostFg}",
+          "use": "Low-emphasis and tertiary actions; icon-only buttons."
+        },
+        "ai": {
+          "bg": "{semantic.action.aiBg}",
+          "bgHover": "{semantic.action.aiBgHover}",
+          "fg": "{semantic.action.aiFg}",
+          "use": "Only for actions that make the AI do something (Generate plan, Analyse new source). Leading AI dot instead of a sparkle."
+        },
+        "danger": {
+          "bg": "{semantic.action.secondaryBg}",
+          "fg": "{semantic.action.dangerFg}",
+          "use": "Destructive actions inside menus and dialogs. Never a red filled button."
+        }
+      },
+      "sizes": {
+        "sm": {
+          "height": "{layout.controlHeightSm}",
+          "paddingX": "{space.3}",
+          "type": "{typography.style.label}",
+          "gap": "{space.1_5}"
+        },
+        "md": {
+          "height": "{layout.controlHeightMd}",
+          "paddingX": "{space.4}",
+          "type": "{typography.style.bodySm}",
+          "fontWeight": 500,
+          "gap": "{space.2}"
+        },
+        "lg": {
+          "height": "{layout.controlHeightLg}",
+          "paddingX": "{space.5}",
+          "type": "{typography.style.bodyLg}",
+          "fontWeight": 500,
+          "gap": "{space.2}"
+        }
+      },
+      "radius": "{radius.pill}",
+      "border": "none",
+      "states": {
+        "hover": "bgHover, {motion.duration.fast}",
+        "pressed": "scale(0.98)",
+        "focus": "{focusRing}",
+        "loading": "label kept, 14px spinner replaces the leading icon, aria-busy",
+        "disabled": "Avoid. Prefer enabled buttons that explain the problem on use. If unavoidable: bg sunken, fg text.disabled, with a tooltip explaining why."
+      },
+      "iconOnly": "Square at the same height, radius pill, aria-label required."
+    },
+    "field": {
+      "$description": "Text input, text area and select share one shell.",
+      "anatomy": [
+        "visible label (required)",
+        "container",
+        "optional leading icon",
+        "value or placeholder",
+        "optional trailing action (clear, chevron)",
+        "helper or error text"
+      ],
+      "container": {
+        "bg": "{semantic.bg.sunken}",
+        "bgHover": "{semantic.bg.sunkenStrong}",
+        "radius": "{radius.lg}",
+        "border": "none",
+        "height": "{layout.controlHeightLg}",
+        "paddingX": "{space.3_5}"
+      },
+      "label": {
+        "type": "{typography.style.label}",
+        "color": "{semantic.text.primary}",
+        "gap": "{space.1_5}"
+      },
+      "placeholder": {
+        "color": "{semantic.text.muted}",
+        "rule": "A real example, never a repeat of the label"
+      },
+      "textarea": {
+        "minHeight": "88px",
+        "paddingY": "{space.3}",
+        "resize": "vertical"
+      },
+      "select": {
+        "trailingIcon": "chevron-down 16px",
+        "menu": "{components.menu}"
+      },
+      "states": {
+        "focus": "bg surface + {focusRing}",
+        "error": "bg {semantic.feedback.dangerBg}; helper text in {semantic.feedback.dangerFg} with an alert icon; aria-invalid; message says what happened and what to do",
+        "success": "Not shown inline. Success is quiet.",
+        "disabled": "bg sunken, text disabled, cursor not-allowed",
+        "readOnly": "bg transparent, value in text.secondary"
+      },
+      "accessibility": "No-stroke rule: fields are identified by an always-visible label plus the tonal fill. The focus ring is 15:1. Placeholders never replace labels."
+    },
+    "composer": {
+      "$description": "Create with Intelligence source intake (Manus-derived). Lives inside the focus card.",
+      "anatomy": [
+        "mode segmented control (Upload, Paste text, Record)",
+        "accepted formats and limits line",
+        "source file list",
+        "drop zone",
+        "context field (optional)",
+        "project picker",
+        "reassurance line",
+        "AI primary button: Generate plan"
+      ],
+      "sourceFileItem": {
+        "bg": "rgba(255,255,255,0.85) on glass, {semantic.bg.surface} elsewhere",
+        "radius": "{radius.lg}",
+        "padding": "{space.2_5} {space.3}",
+        "iconTile": "32px, radius sm, bg sunken",
+        "name": "Single line, truncates with an ellipsis; full name in a tooltip."
+      },
+      "processingStates": {
+        "queued": "muted caption 'Queued'",
+        "processing": "4px progress bar in ai.solid on sunkenStrong + caption ('Transcribing · 27 of 42 min')",
+        "ready": "success tag with check",
+        "partial": "attention tag 'Partly processed' + caption explaining what's missing",
+        "failed": "danger icon tile + danger caption with the reason category + Retry or Replace (secondary sm)"
+      },
+      "rule": "One invalid file never blocks the others (PRD SRC-01)."
+    },
+    "segmentedControl": {
+      "container": {
+        "bg": "{semantic.bg.sunken}",
+        "radius": "{radius.pill}",
+        "padding": "3px",
+        "gap": "2px"
+      },
+      "item": {
+        "paddingX": "{space.3_5}",
+        "height": "30px",
+        "type": "{typography.style.label}",
+        "fg": "{semantic.text.secondary}",
+        "radius": "{radius.pill}"
+      },
+      "selected": {
+        "bg": "{semantic.bg.surface}",
+        "fg": "{semantic.text.primary}"
+      },
+      "use": "Mode and view switches (Upload / Paste / Record, List / Board). For page-level navigation within a project, use tabs."
+    },
+    "tabs": {
+      "anatomy": [
+        "tab list",
+        "tab (label + optional count)",
+        "panel"
+      ],
+      "tab": {
+        "type": "{typography.style.bodySm}",
+        "fontWeight": 500,
+        "fg": "{semantic.text.muted}",
+        "height": "36px",
+        "paddingX": "{space.3}",
+        "radius": "{radius.pill}"
+      },
+      "selected": {
+        "fg": "{semantic.text.primary}",
+        "bg": "{semantic.bg.sunken}"
+      },
+      "count": "tag style, neutral",
+      "use": "Project views: Overview, Workstreams, Tasks, Timeline, Sources, Activity."
+    },
+    "navigation": {
+      "sidebar": {
+        "width": "{layout.sidebarWidth}",
+        "bg": "{semantic.bg.sunken}",
+        "padding": "{space.4} {space.3}",
+        "border": "none"
+      },
+      "workspaceSwitcher": {
+        "logoTile": "26px, radius 8px, ink bg, Literata initial",
+        "label": "semibold body"
+      },
+      "item": {
+        "height": "36px",
+        "paddingX": "{space.2_5}",
+        "gap": "{space.2_5}",
+        "radius": "{radius.md}",
+        "icon": "16px line icon",
+        "type": "{typography.style.body}",
+        "fontWeight": 500,
+        "fg": "{semantic.text.secondary}"
+      },
+      "itemHover": {
+        "bg": "{semantic.bg.hover}"
+      },
+      "itemActive": {
+        "bg": "{semantic.bg.surface}",
+        "fg": "{semantic.text.primary}"
+      },
+      "count": "caption muted, right aligned",
+      "sectionLabel": {
+        "type": "{typography.style.caption}",
+        "color": "{semantic.text.muted}",
+        "case": "Sentence case ('Projects'), not uppercase",
+        "paddingTop": "{space.4}"
+      },
+      "projectItem": "8px rounded-square dot in the project's avatar colour + name",
+      "order": [
+        "My Focus",
+        "Projects",
+        "Team Pulse",
+        "All tasks",
+        "Timeline",
+        "People",
+        "Sources"
+      ],
+      "rail": {
+        "width": "{layout.railWidth}",
+        "item": "40px square, radius md, icon only, tooltip with label"
+      },
+      "account": "Bottom of the sidebar: avatar + name + ghost icon sign-out button. Hidden on mobile."
+    },
+    "pageHeader": {
+      "anatomy": [
+        "title (title1, Literata)",
+        "status tag (e.g. AI draft)",
+        "overflow menu (ghost icon button)",
+        "optional AI summary (reading style, max 620px)",
+        "optional attention band"
+      ],
+      "spacing": {
+        "titleToSummary": "{space.3}",
+        "summaryToBand": "{space.5}",
+        "bandToContent": "{space.6}"
+      },
+      "rule": "No primary button in the header when a floating bar exists on the page."
+    },
+    "aiSummary": {
+      "type": "{typography.style.reading}",
+      "color": "{semantic.text.secondary}",
+      "emphasis": "Key facts in text.primary at weight 600",
+      "aiInsight": "Inferred judgements in ai.text with an ai.tint underline highlight",
+      "attribution": "Trailing caption in sans: 'AI summary from N sources' (sources link to the Sources view)",
+      "maxWidth": "{layout.readingMaxWidth}",
+      "rules": [
+        "Two to three sentences maximum",
+        "Every claim must be traceable to sources or task data (PRD PUL-03)",
+        "Never describes individual effort"
+      ]
+    },
+    "attentionBand": {
+      "$description": "Open questions and items needing attention (PRD AI-08, PUL-02).",
+      "container": {
+        "bg": "{semantic.feedback.attentionBg}",
+        "radius": "{radius.xl}",
+        "padding": "{space.3} {space.3_5}",
+        "gap": "{space.2}"
+      },
+      "item": [
+        "16px icon in attentionFg",
+        "bold question",
+        "muted 'why it matters' text",
+        "resolve action (secondary sm, surface bg)",
+        "Dismiss (ghost sm, asks for a reason)"
+      ],
+      "rule": "Each item states why it matters. Items disappear when resolved.",
+      "overflow": {
+        "maxVisible": 3,
+        "ordering": "Owner questions first, then due dates, dependencies, scope, other; source order within each kind.",
+        "control": "Ghost sm button at the end of the band: \"Show N more\" / \"Show fewer\". Expanded state is kept while the page is open.",
+        "rationale": "Real plans can raise 8+ questions, which pushed tasks below the fold (approved 2026-11-24)."
+      }
+    },
+    "workstreamSection": {
+      "title": "{typography.style.title2}",
+      "meta": {
+        "type": "{typography.style.bodySm}",
+        "color": "{semantic.text.muted}",
+        "content": "Task count · due-by date or dependency · optional AI note in ai.text. No workstream owner (PRD data model)."
+      },
+      "spacing": {
+        "titleToMeta": "2px",
+        "metaToRows": "{space.2}",
+        "betweenSections": "{layout.sectionGap}"
+      },
+      "collapse": "Chevron appears on hover at the left of the title; collapsed state keeps the meta line."
+    },
+    "taskRow": {
+      "$description": "The core execution row, used in plan review, My Focus, All tasks and project lists.",
+      "anatomy": [
+        "status ring or checkbox (18px)",
+        "title (truncates with ellipsis)",
+        "trailing slot: owner avatar, or question chip",
+        "date (tabular, right aligned, 56px)",
+        "optional hover actions (replace date on hover)"
+      ],
+      "dimensions": {
+        "height": "{layout.rowHeightDefault}",
+        "compactHeight": "{layout.rowHeightCompact}",
+        "touchHeight": "{layout.rowHeightTouch}",
+        "paddingX": "{space.3_5}",
+        "gap": "{space.3_5}"
+      },
+      "type": "{typography.style.body}",
+      "border": "none (rows are separated by space and tone, never by dividers)",
+      "radius": "{radius.lg} (visible only when the row has a background)",
+      "states": {
+        "default": "transparent",
+        "hover": "bg {semantic.bg.hover}",
+        "selected": "bg {semantic.bg.selected}; title weight 500",
+        "selectedAi": "bg {semantic.bg.selectedAi}; title and date in ai.text; title weight 500",
+        "focus": "{focusRing}",
+        "completed": "title in text.muted; ring filled ink with a white tick",
+        "cancelled": "title in text.muted with strikethrough",
+        "dragging": "bg surface + {elevation.lift1}"
+      },
+      "aiStates": {
+        "inferredTask": "Dashed 1.5px ring in ai.solid. Turns solid once confirmed.",
+        "suggestedOwner": "Avatar gets a 1.5px dashed ai.solid outline with a 2px offset. Tooltip: 'Suggested by AI, not assigned'.",
+        "missingField": "The field is replaced by a question chip ('Who?', 'Which Friday?') in feedback attention colours; on a selected row the chip sits on surface."
+      },
+      "density": "Default 44px in plans and lists. Compact 36px available in All tasks as a view option. Touch 52px below md.",
+      "ownerSlot": {
+        "interaction": "One click: the avatar (or the \"Who?\" chip when unassigned) is a button that opens the owner menu in place. No Edit step needed.",
+        "menu": "{components.menu}: workspace members with avatars, a check on the current owner, and \"Unassign\" at the end when someone is assigned. Selecting closes the menu and saves immediately (optimistic).",
+        "ai": "Picking an owner for an AI suggestion makes it explicit and resolves the matching owner question.",
+        "accessibility": "aria-haspopup menu, menuitemradio items, Esc closes, focus moves to the first item. Hit area 28px.",
+        "approved": "2026-11-25 (user request)"
+      }
+    },
+    "checkboxAndStatus": {
+      "$description": "One 18px circle carries both the draft check state and the 7 execution statuses (PRD 9.3). Glyph + colour, never colour alone; every status also has a text label in tooltips and in task detail.",
+      "size": "18px; glyph stroke {borderWidth.control}; hit area 24px minimum",
+      "draft": {
+        "unchecked": "ring {semantic.line.control}",
+        "aiInferred": "dashed ring {semantic.ai.solid}"
+      },
+      "statuses": {
+        "ready": {
+          "glyph": "Empty ring",
+          "color": "{semantic.status.ready}"
+        },
+        "inMotion": {
+          "glyph": "Ring with the right half filled",
+          "color": "{semantic.status.inMotion}"
+        },
+        "waiting": {
+          "glyph": "Ring with a centred pause (two short bars)",
+          "color": "{semantic.status.waiting}"
+        },
+        "blocked": {
+          "glyph": "Ring with a horizontal bar across the centre",
+          "color": "{semantic.status.blocked}"
+        },
+        "inReview": {
+          "glyph": "Ring filled three-quarters",
+          "color": "{semantic.status.inReview}"
+        },
+        "completed": {
+          "glyph": "Filled circle with a white tick",
+          "color": "{semantic.status.completed}"
+        },
+        "cancelled": {
+          "glyph": "Ring with a diagonal slash",
+          "color": "{semantic.status.cancelled}"
+        }
+      },
+      "overdue": "Derived, not a status. The due date turns {semantic.status.overdue} and gains a 6px red dot; the ring keeps its status.",
+      "interaction": "Clicking the ring opens a status menu (not a direct toggle) once the plan is published. In draft review, clicking confirms the task.",
+      "dashedReservation": "Dashed strokes are reserved for AI. Statuses never use dashes."
+    },
+    "avatar": {
+      "sizes": {
+        "xs": "18px",
+        "sm": "22px",
+        "md": "28px",
+        "lg": "36px"
+      },
+      "fallback": "Initials, semibold, white on a deterministic avatar colour",
+      "group": "Overlap -6px with a 2px canvas ring, max 3 + '+N' counter",
+      "suggested": "Dashed AI outline (see taskRow.aiStates)",
+      "unassigned": "Not an avatar: show the 'Who?' chip in plans, or 'Unassigned' muted text elsewhere"
+    },
+    "tag": {
+      "$description": "Tags, chips and badges. Pill-shaped, tinted, no border.",
+      "dimensions": {
+        "height": "22px",
+        "paddingX": "{space.2_5}",
+        "gap": "{space.1_5}",
+        "radius": "{radius.pill}",
+        "type": "{typography.style.tag}"
+      },
+      "variants": {
+        "neutral": {
+          "bg": "{semantic.bg.sunken}",
+          "fg": "{semantic.text.secondary}"
+        },
+        "ai": {
+          "bg": "{semantic.ai.tint}",
+          "fg": "{semantic.ai.text}",
+          "leading": "7px AI dot",
+          "use": "AI draft, AI inference, AI suggestion"
+        },
+        "attention": {
+          "bg": "{semantic.feedback.attentionBg}",
+          "fg": "{semantic.feedback.attentionFg}",
+          "use": "Needs confirmation, questions, unclear"
+        },
+        "success": {
+          "bg": "{semantic.feedback.successBg}",
+          "fg": "{semantic.feedback.successFg}"
+        },
+        "danger": {
+          "bg": "{semantic.feedback.dangerBg}",
+          "fg": "{semantic.feedback.dangerFg}"
+        },
+        "inverse": {
+          "bg": "{semantic.bg.inverse}",
+          "fg": "{semantic.text.inverse}",
+          "use": "Selected filter chip"
+        }
+      },
+      "confidence": {
+        "$description": "PRD 8.2: labels, never percentages.",
+        "high": "No tag (confirmed-looking by default) or the neutral tag 'High confidence' in provenance panels only",
+        "needsConfirmation": "attention tag 'Needs confirmation'",
+        "unclear": "attention tag 'Unclear in source'"
+      }
+    },
+    "card": {
+      "variants": {
+        "surface": {
+          "bg": "{semantic.bg.surface}",
+          "radius": "{radius.xl}",
+          "padding": "{space.5}",
+          "border": "none",
+          "shadow": "{elevation.flat}"
+        },
+        "sunken": {
+          "bg": "{semantic.bg.sunken}",
+          "radius": "{radius.xl}",
+          "padding": "{space.4}",
+          "use": "Inline groups such as 'Decisions made'"
+        },
+        "floating": {
+          "bg": "{semantic.bg.surface}",
+          "radius": "{radius.lg}",
+          "padding": "{space.3} {space.3_5}",
+          "shadow": "{elevation.lift1}",
+          "use": "Margin notes, hover cards"
+        }
+      },
+      "rule": "Cards are for bounded objects. Dense lists are never wrapped in cards."
+    },
+    "focusMoment": {
+      "$description": "Superlist-derived: a centred card over the atmosphere for key moments. Approved uses: onboarding, Create with Intelligence, publish confirmation, change proposals, empty states.",
+      "backdrop": {
+        "warm": "{atmosphere.warm}",
+        "cool": "{atmosphere.cool}",
+        "grain": "{atmosphere.grainOpacity}"
+      },
+      "variants": {
+        "inApp": {
+          "atmosphere": "fills the main area; the sidebar stays visible",
+          "card": "glassLight, blur glass, radius 2xl, padding 20px, shadow focusCard, width focusCardWidth"
+        },
+        "fullScreen": {
+          "atmosphere": "full viewport",
+          "card": "solid canvas bg, radius 3xl, padding 36px",
+          "chrome": "centred Literata wordmark + segmented-dash stepper"
+        },
+        "dark": {
+          "atmosphere": "cool",
+          "card": "glassDark, white text, ai.onDark accents"
+        }
+      },
+      "greeting": "Two-tone display: first line white, second line white at 72%",
+      "close": "Top-right ghost button 'Close' + Esc hint. Esc always closes; unsaved input is kept.",
+      "stepper": {
+        "segment": "28–34px × 3px, radius pill",
+        "active": "white (on atmosphere) or ink (on canvas)",
+        "inactive": "35% opacity"
+      },
+      "accessibility": "Text on glass must reach 4.5:1 against the worst-case backdrop area; glass opacity is raised before text is dimmed. Role dialog with aria-modal, focus trapped, focus returns to the trigger.",
+      "motion": "{motion.rules.focusMoment}"
+    },
+    "sidePanel": {
+      "$description": "'Where this came from' provenance panel and task detail.",
+      "dimensions": {
+        "width": "{layout.sidePanelWidth}",
+        "padding": "{space.5} {space.5}"
+      },
+      "bg": "{semantic.bg.surface}",
+      "border": "none (tone difference from the canvas separates it)",
+      "anatomy": [
+        "caption header + close",
+        "task title (16px semibold)",
+        "provenance tags (AI inference / Needs confirmation)",
+        "source quote block (canvas bg, radius lg, source + timestamp caption, quote style, highlighted span in ai.tint)",
+        "explanation (bodySm secondary)",
+        "key-value fields (muted keys, right-aligned values)",
+        "actions: Confirm task (primary sm), Edit, Remove (ghost)"
+      ],
+      "provenanceRule": "Always distinguish source fact, AI inference and user edit (PRD REV-01). Quote exact source text; mark unintelligible audio rather than guess.",
+      "responsive": "{responsive.lgToXl}"
+    },
+    "floatingBar": {
+      "$description": "Floating commit bar for multi-step reviews (Trace-derived). Replaces header primary actions.",
+      "container": {
+        "bg": "{semantic.bg.inverse}",
+        "fg": "{semantic.text.inverse}",
+        "radius": "{radius.pill}",
+        "padding": "6px 6px 6px 20px",
+        "gap": "{space.4}",
+        "shadow": "{elevation.floating}",
+        "position": "bottom 22px, centred in the content column",
+        "zIndex": "{zIndex.floatingBar}"
+      },
+      "anatomy": [
+        "AI dot (ai.onDark) + bold count 'N to confirm'",
+        "secondary summary in text.inverseMuted",
+        "Review next (translucent white sm button): jumps to the next unconfirmed item",
+        "Primary commit (white bg, ink fg, sm)"
+      ],
+      "fade": "A 96px gradient from transparent to canvas sits behind the bar so content scrolls under it cleanly",
+      "rules": [
+        "Only one floating bar per page",
+        "Only on review flows (plan review, change proposals, bulk edits)",
+        "Commit stays enabled; if required validation remains, it explains what's left instead of publishing (PRD REV-01)"
+      ]
+    },
+    "menu": {
+      "container": {
+        "bg": "{semantic.bg.surface}",
+        "radius": "{radius.md}",
+        "padding": "{space.1_5}",
+        "shadow": "{elevation.lift1}",
+        "minWidth": "200px",
+        "zIndex": "{zIndex.dropdown}"
+      },
+      "item": {
+        "height": "34px",
+        "paddingX": "{space.2_5}",
+        "radius": "8px",
+        "type": "{typography.style.bodySm}",
+        "icon": "16px",
+        "hover": "{semantic.bg.hover}"
+      },
+      "destructiveItem": "fg {semantic.action.dangerFg}",
+      "separator": "8px of space, no line",
+      "keyboard": "Arrow keys, typeahead, Esc closes, focus returns to the trigger"
+    },
+    "commandMenu": {
+      "trigger": "Cmd/Ctrl + K",
+      "container": "dialog sm-md width, radius 2xl, lift2, top 20vh",
+      "input": "field without label (the dialog's accessible name is 'Command menu'), 48px, bodyLg",
+      "results": "menu items with grouped captions (sentence case)",
+      "hint": "Shortcut hints use the kbd style: sans 11.5px, sunken bg, radius xs. No monospace."
+    },
+    "dialog": {
+      "scrim": "{semantic.bg.scrim}",
+      "container": {
+        "bg": "{semantic.bg.surface}",
+        "radius": "{radius.2xl}",
+        "padding": "{space.6}",
+        "shadow": "{elevation.lift2}",
+        "widths": [
+          "{layout.dialogWidthSm}",
+          "{layout.dialogWidthMd}"
+        ]
+      },
+      "anatomy": [
+        "title (title3)",
+        "body (bodySm secondary)",
+        "content",
+        "actions right-aligned: secondary Cancel, then primary"
+      ],
+      "destructive": "Primary becomes the danger variant; the title names the object; the body states what's lost and whether it can be undone",
+      "bulkConfirm": "States the number of affected tasks (PRD REV-02)",
+      "accessibility": "role dialog, aria-modal, focus trap, Esc closes"
+    },
+    "tooltip": {
+      "container": {
+        "bg": "{semantic.bg.inverse}",
+        "fg": "{semantic.text.inverse}",
+        "radius": "8px",
+        "padding": "6px 10px",
+        "type": "{typography.style.caption}",
+        "maxWidth": "240px",
+        "zIndex": "{zIndex.tooltip}"
+      },
+      "delay": "400ms in, 0ms out",
+      "rule": "Supplementary only; never the sole source of required information"
+    },
+    "toast": {
+      "container": {
+        "bg": "{semantic.bg.inverse}",
+        "fg": "{semantic.text.inverse}",
+        "radius": "{radius.lg}",
+        "padding": "{space.3} {space.4}",
+        "shadow": "{elevation.floating}",
+        "position": "bottom-left, above the floating bar",
+        "zIndex": "{zIndex.toast}"
+      },
+      "anatomy": [
+        "optional status icon",
+        "message (past tense, no 'successfully')",
+        "optional action (Undo)",
+        "close"
+      ],
+      "duration": "5s; persists while hovered or focused; Undo toasts 8s",
+      "aria": "role status (polite); errors use role alert"
+    },
+    "notificationItem": {
+      "anatomy": [
+        "actor avatar",
+        "summary sentence (actor + event + linked item)",
+        "project caption + relative time",
+        "unread dot (ink, 6px)"
+      ],
+      "row": "taskRow dimensions; unread rows have title weight 500",
+      "rule": "AI- and system-generated events are labelled as such (PRD COL-04)",
+      "page": "Notifications page: rows in taskRow dimensions; unread rows weight 500 with a 6px ink dot; clicking marks read and opens the task panel. The sidebar shows the unread count."
+    },
+    "loading": {
+      "spinner": "14–16px ring, 1.5px stroke, text.muted, 700ms linear rotation; inside buttons and inline only",
+      "progressBar": "4px, radius pill, track sunkenStrong, fill ai.solid for AI work and ink for uploads",
+      "skeleton": "Tonal blocks in sunken at the real layout's dimensions, radius xs; shimmer disabled under reduced motion",
+      "aiWorking": "Caption with an animated AI dot and a concrete description ('Reading Launch brief v3.pdf…'), never a generic 'Thinking…'"
+    },
+    "emptyState": {
+      "anatomy": [
+        "optional atmosphere focus moment (for first-run empties)",
+        "title (title3 Literata)",
+        "one-sentence body (bodySm secondary)",
+        "one action (verb first)"
+      ],
+      "voice": "An invitation, not an apology. Name the space ('Start your first project').",
+      "filteredEmpty": "No atmosphere. Muted text explains no tasks match, plus a 'Clear filters' ghost button (PRD FOC-02)."
+    },
+    "validation": {
+      "inline": "{components.field.states.error}",
+      "formSummary": "On submit with errors: focus moves to the first invalid field; an attention band lists the issues if there are more than two",
+      "planValidation": "Plan publish is blocked by required validation errors; the floating bar says what's left ('2 questions must be answered') and Review next takes you there",
+      "copy": "Say what happened, then what to do. No 'Error:' prefix."
+    },
+    "table": {
+      "$description": "For dense structured data (People, Sources). Task lists use taskRow, not tables.",
+      "header": {
+        "type": "{typography.style.caption}",
+        "fontWeight": 500,
+        "color": "{semantic.text.muted}",
+        "height": "32px",
+        "case": "sentence"
+      },
+      "row": {
+        "height": "{layout.rowHeightDefault}",
+        "hover": "{semantic.bg.hover}",
+        "radius": "{radius.lg}"
+      },
+      "dividers": "None by default. {semantic.line.subtle} only when there are 5+ columns of numbers.",
+      "numeric": "Right aligned, tabular figures",
+      "sort": "Header button with a chevron indicator; aria-sort"
+    },
+    "dataViz": {
+      "$description": "Charts only if they don't look like a conventional dashboard.",
+      "allowed": [
+        "Inline progress strips within sentences or rows",
+        "Small sparklines next to numbers",
+        "Timeline bands",
+        "Segmented completion bars per workstream"
+      ],
+      "forbidden": [
+        "Chart-tile dashboards",
+        "Leaderboards or per-person productivity charts",
+        "False-precision percentages for AI confidence"
+      ],
+      "colors": "Ink for done, sunkenStrong for remaining, status colours only when encoding status, dusk only for AI-generated projections",
+      "rule": "Progress calculations must be documented and must not imply completion from task count alone (PRD PR-03)"
+    },
+    "kbd": {
+      "type": "sans 11.5px",
+      "bg": "{semantic.bg.sunken}",
+      "fg": "{semantic.text.muted}",
+      "radius": "{radius.xs}",
+      "padding": "1px 6px"
+    },
+    "icon": {
+      "set": "Lucide (outline), MIT/ISC licensed",
+      "size": {
+        "sm": "14px",
+        "md": "16px",
+        "lg": "20px"
+      },
+      "strokeWidth": 1.5,
+      "rules": [
+        "One icon set only",
+        "No emoji as icons",
+        "No sparkle icons for AI: use the AI dot and dashed forms",
+        "Decorative icons are aria-hidden; icon-only buttons need aria-label"
+      ]
+    },
+    "statusMenu": {
+      "trigger": "The status ring is a button (24px hit area). Clicking opens {components.menu} with all 7 statuses, each with its ring glyph and label; the current one is checked.",
+      "reasons": "Choosing Waiting or Blocked opens an inline reason field in the task panel before saving (PRD TSK-03). The reason shows as an attention tag on the row and an attention note in the panel.",
+      "completion": "Completed plays the tick-draw moment; the task stays visible (My Focus: Completed this week) and the panel offers an optional completion note.",
+      "approved": "2026-11-25 (slice 2)"
+    },
+    "commentThread": {
+      "layout": "One chronological activity list per task: comments (avatar, name, relative time, body) interleaved with system events (16px line icon + caption sentence).",
+      "composer": "Field shell, 72px min height. Typing @ opens a mention menu anchored above the field, limited to project members; arrow keys and Enter pick. Ctrl/Cmd+Enter posts.",
+      "mentions": "Rendered in text.primary at weight 600. Mentioned people are notified.",
+      "approved": "2026-11-25 (slice 2)"
+    },
+    "invite": {
+      "page": "Full-screen warm focus moment with a solid card: \"Join {workspace}\", who invited which email and with what role, one primary Accept button. Unavailable invites explain why in the same card.",
+      "panel": "People page side card: email + role, \"Create invite link\" (primary), copyable link, pending invitations with Copy link and Revoke (ghost danger).",
+      "approved": "2026-11-25 (slice 2)"
+    },
+    "projectMembers": {
+      "trigger": "Project header: avatar stack (up to 3, -6px overlap, 2px canvas ring) + users icon or +N, as a ghost button.",
+      "dialog": "{components.dialog} at md width: members with avatar, name, role select (Lead / Member / Viewer) and Remove (ghost danger) for leads; read-only role tags for others. An 'Add people' sunken card lists workspace members not yet in the project, plus a role select and a one-line role explanation.",
+      "rules": "A project always keeps at least one lead; the error explains how to fix it. All changes are audited.",
+      "approved": "2026-11-25 (slice 3)"
+    },
+    "teamPulse": {
+      "layout": "Literata title; a factual (non-AI) summary sentence in reading style; project filter chips; attention band; 'Progress by project' rows; 'What happened' feed with category chips (All, Progress, Blockers, Plans, People).",
+      "attention": "{components.attentionBand} with the v1.1.0 cap. Each item has an icon by kind, the reason, the project, a 'Reported' (by a person) or 'Detected' (by Intellitask) tag (PRD PUL-02), and an Open button.",
+      "progress": "Row per project: dot, name, 4px bar (ink done on sunkenStrong), caption 'N of M done · K blocked'. Calculation: completed / all tasks excluding cancelled (PRD PR-03).",
+      "feed": "Avatar + bold actor + sentence + task title; caption line with event icon, project and relative time. Links to the task.",
+      "noScoring": "No per-person counts, rankings or effort measures (PRD non-goals).",
+      "approved": "2026-11-25 (slice 3)"
+    },
+    "filterBar": {
+      "layout": "Search field (leading search icon, 36px) + 36px selects for project, status, owner, due and sort. Filter state lives in the URL. Search is debounced by 300ms.",
+      "empty": "'No tasks match' title3 + one line + 'Clear filters' ghost button (PRD FOC-02).",
+      "chips": "Filter chips are tag-styled links: neutral when off, inverse when on, never underlined.",
+      "approved": "2026-11-25 (slice 3)"
+    },
+    "sourceList": {
+      "row": "File icon tile, name (truncates) and a caption with project · submitter · date · size; status tag; task count linking to All tasks; Download (signed link, 60s) for files or View text (expands an inline quote block) for pasted text.",
+      "approved": "2026-11-25 (slice 3)"
+    },
+    "changeReview": {
+      "layout": "Review page in the plan-review family: Literata title + 'Proposed changes' AI tag + overflow menu (Discard); AI summary in reading style with the caption 'Nothing changes until you apply'; questions band; groups in the order Conflicts, Updates to existing tasks, New tasks, Possible duplicates, each with a one-line explanation.",
+      "card": "Surface card per change: title, reason (bodySm secondary), confidence tag when not high, a segmented decision control (Accept/Skip; Use new value/Keep current for conflicts; Add anyway/Skip for duplicates), before → after rows (before struck through in muted, arrow, after in weight 500) and the evidence quote block. Skipped cards drop to a transparent background with a subtle line.",
+      "rules": "Before values are read from the database, never from the model. Duplicates default to Skip. The floating bar shows accepted and skipped counts and 'Apply N changes'.",
+      "approved": "2026-11-25 (slice 4)"
+    },
+    "askPanel": {
+      "trigger": "Secondary button with the AI dot, labelled 'Ask', in the project header.",
+      "panel": "Fixed right side panel (side-panel width, lift2). Header tag 'Ask about this project' in AI tint. Empty state: title3 prompt, one line on what data is used, four suggestion buttons.",
+      "turn": "Question in sans semibold; answer in reading style; 'Partial answer' or 'Not in the project data' attention tag when coverage isn't complete; citation chips (task or source icon + label) linking to the task panel or Sources; caption 'AI answer from project data' plus anything not searched.",
+      "composer": "Field with an AI icon-button (arrow up) inside; Enter sends, Shift+Enter adds a line.",
+      "rules": "Answers use only data the asker can see (queries run under their own permissions). No performance judgements of people. Conversation is kept for the open panel only, not stored.",
+      "approved": "2026-11-25 (slice 4)"
+    }
+  },
+  "principles": {
+    "color": [
+      "Ink is for human and primary actions. Dusk is for AI only, and always comes with a label, a dot or a dashed form so it never relies on colour alone.",
+      "Amber means 'a person needs to decide something'. Green and red appear only for status and results.",
+      "Links are ink and underlined. No blue."
+    ],
+    "aiSignature": [
+      "Dashed + violet = AI, not yet confirmed. Solid = confirmed by a person.",
+      "AI never changes published work silently; every change is a proposal with accept and reject options.",
+      "Unclear facts become questions, never guesses."
+    ],
+    "buttons": [
+      "One primary (ink) action per screen. On review pages, that action lives in the floating bar.",
+      "Use the AI button only when the AI will do work. Secondary is the default.",
+      "Destructive actions live in menus and dialogs, never as red filled buttons."
+    ],
+    "space": [
+      "Tone and space separate things; strokes are the exception (focus rings, rings and glyphs, rare table dividers).",
+      "Dense where people work (rows), spacious where they decide (summaries, focus moments)."
+    ],
+    "hierarchy": [
+      "Literata titles carry the page; Instrument Sans does the work.",
+      "Hierarchy comes from tone (ink → secondary → muted) before size or weight."
+    ],
+    "voice": [
+      "Sentence case everywhere. Verb-first buttons. No eyebrow labels, no monospace, no exclamation marks in system copy."
+    ],
+    "avoid": [
+      "Decorative purple-to-blue gradients and sparkles",
+      "Glass outside focus moments",
+      "Emoji icons",
+      "Duplicate primary CTAs (allowed only when genuinely necessary)",
+      "Unrelated accent colours",
+      "Leaderboards and productivity scoring",
+      "Percentage confidence",
+      "Heavy drop shadows",
+      "Chart-tile dashboards",
+      "Monospace type",
+      "Eyebrow labels",
+      "Default strokes or dividers"
+    ]
+  },
+  "governance": {
+    "rules": [
+      "This file is the single source of truth. Generated files (design-system/dist/*) must never be edited by hand.",
+      "Never introduce a colour, space, radius, shadow, duration or type style when a token already serves the purpose.",
+      "Never create a second version of an existing component; extend it with a documented variant only when there's a real requirement.",
+      "Evaluate any genuinely new pattern against the principles above before introducing it, and log it in design/decision-log.md.",
+      "Any approved design change that affects a spec is made here first, then regenerated (node design-system/build-css.mjs).",
+      "Never silently alter an established decision. Changes that alter the approved direction need the product owner's approval.",
+      "No one-off styling to solve a local problem."
+    ],
+    "changeProcess": [
+      "Explain the issue",
+      "Propose the change",
+      "List affected components and screens",
+      "Get approval if the visual direction changes",
+      "Update this file and regenerate",
+      "Apply consistently",
+      "Log it in the decision log"
+    ]
+  }
+}

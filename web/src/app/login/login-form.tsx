@@ -1,0 +1,144 @@
+"use client";
+
+import { useState } from "react";
+import { useRouter } from "next/navigation";
+import { createClient } from "@/lib/supabase/client";
+
+function nextPath() {
+  const n = new URLSearchParams(window.location.search).get("next");
+  return n && n.startsWith("/") && !n.startsWith("//") ? n : null;
+}
+
+export function LoginForm() {
+  const router = useRouter();
+  const [mode, setMode] = useState<"signin" | "signup">("signin");
+  const [name, setName] = useState("");
+  const [email, setEmail] = useState("");
+  const [password, setPassword] = useState("");
+  const [error, setError] = useState<string | null>(null);
+  const [notice, setNotice] = useState<string | null>(null);
+  const [busy, setBusy] = useState(false);
+  const [unconfirmed, setUnconfirmed] = useState(false);
+
+  async function resend() {
+    setError(null);
+    const { error } = await createClient().auth.resend({
+      type: "signup",
+      email: email.trim(),
+      options: { emailRedirectTo: `${window.location.origin}/auth/callback` },
+    });
+    if (error) setError(`Couldn't resend the email: ${error.message}`);
+    else {
+      setUnconfirmed(false);
+      setNotice("Confirmation email sent. Check your inbox and spam folder.");
+    }
+  }
+
+  async function submit(e: React.FormEvent) {
+    e.preventDefault();
+    setError(null);
+    setNotice(null);
+    if (!email.trim() || !password) {
+      setError("Enter your email and password.");
+      return;
+    }
+    if (mode === "signup" && password.length < 8) {
+      setError("Use at least 8 characters for your password.");
+      return;
+    }
+    setBusy(true);
+    const supabase = createClient();
+    if (mode === "signin") {
+      const { error } = await supabase.auth.signInWithPassword({ email: email.trim(), password });
+      setBusy(false);
+      if (error) {
+        if (error.code === "email_not_confirmed") {
+          setUnconfirmed(true);
+          return setError("Confirm your email first. Use the link we sent when you created the account.");
+        }
+        if (error.code === "invalid_credentials") return setError("That email and password don't match. Check them and try again.");
+        return setError(`Couldn't sign in: ${error.message}`);
+      }
+      router.replace(nextPath() ?? "/");
+      router.refresh();
+    } else {
+      const { data, error } = await supabase.auth.signUp({
+        email: email.trim(),
+        password,
+        options: { data: { display_name: name.trim() || email.split("@")[0] }, emailRedirectTo: `${window.location.origin}/auth/callback${nextPath() ? `?next=${encodeURIComponent(nextPath()!)}` : ""}` },
+      });
+      setBusy(false);
+      if (error) return setError(error.message);
+      if (data.session) {
+        router.replace(nextPath() ?? "/onboarding");
+        router.refresh();
+      } else {
+        setNotice("Check your inbox to confirm your email, then sign in.");
+        setMode("signin");
+      }
+    }
+  }
+
+  return (
+    <form className="it-focus-card it-focus-card--solid" onSubmit={submit} noValidate>
+      <h1 className="it-title1" style={{ textAlign: "center" }}>
+        {mode === "signin" ? "Welcome back" : "Create your account"}
+      </h1>
+      <p className="it-secondary it-body-sm" style={{ textAlign: "center", margin: "var(--it-space-2) 0 var(--it-space-6)" }}>
+        Turn briefs, meetings and notes into work your team can run with.
+      </p>
+      <div className="it-stack" style={{ gap: "var(--it-space-4)" }}>
+        {mode === "signup" && (
+          <label className="it-field">
+            <span className="it-field__label">Your name</span>
+            <input className="it-input" value={name} onChange={(e) => setName(e.target.value)} placeholder="Amara Okafor" autoComplete="name" />
+          </label>
+        )}
+        <label className="it-field">
+          <span className="it-field__label">Work email</span>
+          <input className="it-input" type="email" value={email} onChange={(e) => setEmail(e.target.value)} placeholder="name@company.com" autoComplete="email" aria-invalid={!!error} />
+        </label>
+        <label className="it-field">
+          <span className="it-field__label">Password</span>
+          <input
+            className="it-input"
+            type="password"
+            value={password}
+            onChange={(e) => setPassword(e.target.value)}
+            autoComplete={mode === "signin" ? "current-password" : "new-password"}
+            aria-invalid={!!error}
+          />
+        </label>
+        {error && (
+          <p className="it-field__error" role="alert" style={{ margin: 0 }}>
+            {error}
+          </p>
+        )}
+        {unconfirmed && (
+          <button type="button" className="it-btn it-btn--sm" style={{ justifySelf: "start" }} onClick={resend}>
+            Resend confirmation email
+          </button>
+        )}
+        {notice && (
+          <p className="it-body-sm" role="status" style={{ margin: 0 }}>
+            {notice}
+          </p>
+        )}
+        <button className="it-btn it-btn--primary it-btn--lg" type="submit" aria-busy={busy} style={{ width: "100%", marginTop: "var(--it-space-2)" }}>
+          {busy && <span className="it-spinner" />}
+          {mode === "signin" ? "Sign in" : "Create account"}
+        </button>
+        <button
+          type="button"
+          className="it-btn it-btn--ghost"
+          onClick={() => {
+            setMode(mode === "signin" ? "signup" : "signin");
+            setError(null);
+          }}
+        >
+          {mode === "signin" ? "New to Intellitask? Create an account" : "Already have an account? Sign in"}
+        </button>
+      </div>
+    </form>
+  );
+}

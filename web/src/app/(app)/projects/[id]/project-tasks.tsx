@@ -1,0 +1,377 @@
+"use client";
+
+import { useEffect, useOptimistic, useState, useTransition } from "react";
+import { useRouter } from "next/navigation";
+import { X, FileText, ArrowRightLeft, CalendarClock, UserRound, Sparkles } from "lucide-react";
+import { StatusRing, Avatar, formatShortDate, STATUS_LABEL, type TaskStatus } from "@/components/status";
+import { StatusMenu } from "@/components/status-menu";
+import { TaskOwner } from "./task-owner";
+import { CommentComposer } from "./comment-composer";
+import { setTaskStatus, setTaskFields, getTaskDetail, type TaskDetail } from "./actions";
+
+type Member = { id: string; name: string };
+type Task = { id: string; title: string; status: TaskStatus; owner_id: string | null; due_date: string | null; workstream_id: string | null; status_reason: string | null };
+type Workstream = { id: string; name: string };
+
+const icon = { size: 14, strokeWidth: 1.5, "aria-hidden": true } as const;
+
+export function ProjectTasks(props: {
+  projectId: string;
+  workstreams: Workstream[];
+  tasks: Task[];
+  members: Member[];
+  projectMemberIds: string[];
+  canEdit: boolean;
+  today: string;
+  initialTaskId?: string | null;
+}) {
+  const { projectId, workstreams, tasks, members, projectMemberIds, canEdit, today, initialTaskId } = props;
+  const router = useRouter();
+  const [selected, setSelected] = useState<string | null>(initialTaskId ?? null);
+  const [optimistic, setOptimistic] = useOptimistic(tasks, (state, patch: { id: string; status: TaskStatus }) => state.map((t) => (t.id === patch.id ? { ...t, status: patch.status } : t)));
+  const [, start] = useTransition();
+  const [reasonFor, setReasonFor] = useState<{ id: string; status: "waiting" | "blocked" } | null>(null);
+  const [refreshKey, setRefreshKey] = useState(0);
+
+  function changeStatus(t: Task, s: TaskStatus) {
+    if (s === "waiting" || s === "blocked") {
+      // Waiting and Blocked ask for a reason first (PRD TSK-03); the panel collects it.
+      setSelected(t.id);
+      setReasonFor({ id: t.id, status: s });
+      return;
+    }
+    start(async () => {
+      setOptimistic({ id: t.id, status: s });
+      await setTaskStatus(projectId, t.id, s);
+      setRefreshKey((k) => k + 1);
+      router.refresh();
+    });
+  }
+
+  const nameOf = (id: string | null) => members.find((m) => m.id === id)?.name ?? null;
+  const selectedTask = optimistic.find((t) => t.id === selected) ?? null;
+
+  return (
+    <div style={{ display: "flex", alignItems: "flex-start" }}>
+      <div style={{ flex: 1, minWidth: 0 }}>
+        {workstreams.map((w) => {
+          const wt = optimistic.filter((t) => t.workstream_id === w.id);
+          const done = wt.filter((t) => t.status === "completed").length;
+          return (
+            <section key={w.id} className="it-ws-section" aria-labelledby={`ws-${w.id}`}>
+              <h2 id={`ws-${w.id}`} className="it-title2">
+                {w.name}
+              </h2>
+              <p className="it-ws-meta">
+                {wt.length} tasks · {done} completed
+              </p>
+              <div role="listbox" aria-label={`${w.name} tasks`}>
+                {wt.map((t) => {
+                  const overdue = !!t.due_date && t.due_date < today && t.status !== "completed" && t.status !== "cancelled";
+                  return (
+                    <div
+                      key={t.id}
+                      role="option"
+                      tabIndex={0}
+                      aria-selected={selected === t.id}
+                      className={`it-row${t.status === "completed" ? " it-row--done" : ""}${t.status === "cancelled" ? " it-row--cancelled" : ""}`}
+                      onClick={() => setSelected(t.id)}
+                      onKeyDown={(e) => {
+                        if (e.key === "Enter") setSelected(t.id);
+                      }}
+                    >
+                      <StatusMenu status={t.status} disabled={!canEdit} onSelect={(s) => changeStatus(t, s)} />
+                      <span className="it-row__title">{t.title}</span>
+                      {(t.status === "blocked" || t.status === "waiting") && t.status_reason && (
+                        <span className="it-tag it-tag--attention" style={{ maxWidth: 220, overflow: "hidden", textOverflow: "ellipsis" }} title={t.status_reason}>
+                          {t.status_reason}
+                        </span>
+                      )}
+                      <TaskOwner projectId={projectId} taskId={t.id} ownerId={t.owner_id} members={members} canEdit={canEdit} />
+                      <span className={`it-row__date${overdue ? " it-row__date--overdue" : ""}`}>
+                        {overdue && <span aria-hidden="true">● </span>}
+                        {formatShortDate(t.due_date)}
+                        {overdue && <span className="sr-only"> (overdue)</span>}
+                      </span>
+                    </div>
+                  );
+                })}
+              </div>
+            </section>
+          );
+        })}
+      </div>
+
+      {selectedTask && (
+        <TaskPanel
+          key={selectedTask.id}
+          projectId={projectId}
+          task={selectedTask}
+          members={members}
+          projectMemberIds={projectMemberIds}
+          canEdit={canEdit}
+          ownerName={nameOf(selectedTask.owner_id)}
+          refreshKey={refreshKey}
+          askReason={reasonFor?.id === selectedTask.id ? reasonFor.status : null}
+          onReasonDone={() => setReasonFor(null)}
+          onStatus={(s) => changeStatus(selectedTask, s)}
+          onClose={() => {
+            setSelected(null);
+            setReasonFor(null);
+          }}
+          onChanged={() => {
+            setRefreshKey((k) => k + 1);
+            router.refresh();
+          }}
+        />
+      )}
+    </div>
+  );
+}
+
+function TaskPanel(props: {
+  projectId: string;
+  task: Task;
+  members: Member[];
+  projectMemberIds: string[];
+  canEdit: boolean;
+  ownerName: string | null;
+  refreshKey: number;
+  askReason: "waiting" | "blocked" | null;
+  onReasonDone: () => void;
+  onStatus: (s: TaskStatus) => void;
+  onClose: () => void;
+  onChanged: () => void;
+}) {
+  const { projectId, task, members, projectMemberIds, canEdit, refreshKey, askReason, onReasonDone, onStatus, onClose, onChanged } = props;
+  const [detail, setDetail] = useState<TaskDetail | null>(null);
+  const [reason, setReason] = useState("");
+  const [note, setNote] = useState<string | null>(null);
+  const [saving, start] = useTransition();
+
+  useEffect(() => {
+    let live = true;
+    getTaskDetail(projectId, task.id).then((d) => live && setDetail(d));
+    return () => {
+      live = false;
+    };
+  }, [projectId, task.id, refreshKey]);
+
+  const nameOf = (id: string | null) => members.find((m) => m.id === id)?.name ?? "Someone";
+  const d = detail?.task;
+
+  return (
+    <aside className="it-panel" aria-label="Task details" style={{ position: "sticky", top: 0 }}>
+      <div className="it-row-flex" style={{ justifyContent: "space-between" }}>
+        <span className="it-caption">Task</span>
+        <button className="it-btn it-btn--ghost it-btn--icon it-btn--sm" aria-label="Close task" onClick={onClose}>
+          <X size={16} strokeWidth={1.5} aria-hidden="true" />
+        </button>
+      </div>
+      <h2 style={{ font: "600 17px/1.35 var(--it-typography-family-sans)", margin: "var(--it-space-2) 0 var(--it-space-3)" }}>{task.title}</h2>
+
+      <div className="it-row-flex" style={{ flexWrap: "wrap", marginBottom: "var(--it-space-4)" }}>
+        <span className="it-row-flex" style={{ gap: "var(--it-space-1-5)" }}>
+          <StatusMenu status={task.status} disabled={!canEdit} onSelect={onStatus} />
+          <span className="it-body-sm">{STATUS_LABEL[task.status]}</span>
+        </span>
+        {d?.origin === "ai_inferred" && (
+          <span className="it-tag it-tag--ai">
+            <span className="it-ai-dot" aria-hidden="true" />
+            From AI plan
+          </span>
+        )}
+      </div>
+
+      {askReason && (
+        <form
+          className="it-card it-card--sunken it-stack"
+          style={{ marginBottom: "var(--it-space-4)" }}
+          onSubmit={(e) => {
+            e.preventDefault();
+            start(async () => {
+              await setTaskStatus(projectId, task.id, askReason, reason);
+              setReason("");
+              onReasonDone();
+              onChanged();
+            });
+          }}
+        >
+          <label className="it-field">
+            <span className="it-field__label">{askReason === "blocked" ? "What's blocking it?" : "What is it waiting on?"}</span>
+            <textarea
+              className="it-input"
+              style={{ minHeight: 64, background: "var(--it-semantic-bg-surface)" }}
+              value={reason}
+              onChange={(e) => setReason(e.target.value)}
+              placeholder={askReason === "blocked" ? "Venue hasn't confirmed availability" : "Waiting for Priya's licensing answer"}
+              autoFocus
+            />
+          </label>
+          <div className="it-row-flex">
+            <button className="it-btn it-btn--primary it-btn--sm" type="submit" aria-busy={saving}>
+              Mark {askReason === "blocked" ? "Blocked" : "Waiting"}
+            </button>
+            <button className="it-btn it-btn--ghost it-btn--sm" type="button" onClick={onReasonDone}>
+              Cancel
+            </button>
+          </div>
+        </form>
+      )}
+
+      {(task.status === "blocked" || task.status === "waiting") && task.status_reason && !askReason && (
+        <p className="it-reason" style={{ margin: "0 0 var(--it-space-4)" }}>
+          <b>{task.status === "blocked" ? "Blocked:" : "Waiting on:"}</b> {task.status_reason}
+        </p>
+      )}
+
+      {task.status === "completed" && canEdit && (
+        <label className="it-field" style={{ marginBottom: "var(--it-space-4)" }}>
+          <span className="it-field__label">Completion note (optional)</span>
+          <textarea
+            className="it-input"
+            style={{ minHeight: 64 }}
+            value={note ?? d?.completion_note ?? ""}
+            onChange={(e) => setNote(e.target.value)}
+            onBlur={() => note !== null && setTaskFields(projectId, task.id, { completion_note: note }).then(onChanged)}
+            placeholder="What was delivered, and where to find it"
+          />
+        </label>
+      )}
+
+      <dl className="it-kv" style={{ marginBottom: "var(--it-space-5)" }}>
+        <div>
+          <dt>Owner</dt>
+          <dd>
+            <TaskOwner projectId={projectId} taskId={task.id} ownerId={task.owner_id} members={members} canEdit={canEdit} />
+          </dd>
+        </div>
+        <div>
+          <dt>Due</dt>
+          <dd>
+            {canEdit ? (
+              <input
+                type="date"
+                className="it-input"
+                aria-label="Due date"
+                style={{ height: 30, width: 150, padding: "0 var(--it-space-2)" }}
+                defaultValue={task.due_date ?? ""}
+                onChange={(e) => setTaskFields(projectId, task.id, { due_date: e.target.value || null }).then(onChanged)}
+              />
+            ) : (
+              formatShortDate(task.due_date) || "Not set"
+            )}
+          </dd>
+        </div>
+        {d?.expected_outcome && (
+          <div>
+            <dt>Done when</dt>
+            <dd>{d.expected_outcome}</dd>
+          </div>
+        )}
+        {d && d.depends_on.length > 0 && (
+          <div>
+            <dt>Depends on</dt>
+            <dd style={{ display: "grid", gap: 4, justifyItems: "end" }}>
+              {d.depends_on.map((p) => (
+                <span key={p.id} className="it-row-flex" style={{ gap: 6 }}>
+                  <StatusRing status={p.status} />
+                  {p.title}
+                </span>
+              ))}
+            </dd>
+          </div>
+        )}
+      </dl>
+
+      {d?.description && <p className="it-body-sm" style={{ margin: "0 0 var(--it-space-4)" }}>{d.description}</p>}
+
+      {d?.source_quote && (
+        <div className="it-panel__quote" style={{ marginBottom: "var(--it-space-5)" }}>
+          <div className="it-row-flex it-caption" style={{ marginBottom: "var(--it-space-2)" }}>
+            <FileText {...icon} />
+            <span style={{ overflow: "hidden", textOverflow: "ellipsis", whiteSpace: "nowrap" }}>
+              {d.source_name ?? "Source"}
+              {d.source_locator ? ` · ${d.source_locator}` : ""}
+            </span>
+          </div>
+          <p className="it-quote">&ldquo;{d.source_quote}&rdquo;</p>
+        </div>
+      )}
+
+      <h3 className="it-label" style={{ margin: "0 0 var(--it-space-3)" }}>
+        Activity
+      </h3>
+      <div className="it-thread" style={{ marginBottom: "var(--it-space-4)" }}>
+        {!detail && <span className="it-caption">Loading…</span>}
+        {detail?.timeline.length === 0 && <span className="it-caption">No activity yet.</span>}
+        {detail?.timeline.map((item) =>
+          item.kind === "comment" ? (
+            <div key={item.id} className="it-comment">
+              <Avatar id={item.author ?? "x"} name={nameOf(item.author)} />
+              <div className="it-comment__body">
+                <div className="it-caption">
+                  <b style={{ color: "var(--it-semantic-text-primary)", fontWeight: 600 }}>{nameOf(item.author)}</b> · {timeAgo(item.at)}
+                </div>
+                <p className="it-comment__text">{renderMentions(item.body, members)}</p>
+              </div>
+            </div>
+          ) : (
+            <div key={item.id} className="it-event">
+              {eventIcon(item.type)}
+              <span>
+                {item.actorKind === "ai" ? "AI" : nameOf(item.actor)} {describeEvent(item.type, item.payload, nameOf)} · {timeAgo(item.at)}
+              </span>
+            </div>
+          ),
+        )}
+      </div>
+
+      {canEdit && <CommentComposer projectId={projectId} taskId={task.id} members={members.filter((m) => projectMemberIds.includes(m.id))} onPosted={onChanged} />}
+    </aside>
+  );
+}
+
+function eventIcon(type: string) {
+  if (type === "task_assigned") return <UserRound {...icon} />;
+  if (type === "task_due_changed") return <CalendarClock {...icon} />;
+  if (type === "task_status_changed") return <ArrowRightLeft {...icon} />;
+  return <Sparkles {...icon} />;
+}
+
+function describeEvent(type: string, p: Record<string, unknown>, nameOf: (id: string | null) => string) {
+  const statusName = (s: unknown) => STATUS_LABEL[(s as TaskStatus) ?? "ready"] ?? String(s);
+  switch (type) {
+    case "task_assigned":
+      return p.to ? `assigned ${nameOf(p.to as string)}` : "removed the owner";
+    case "task_status_changed":
+      return `moved it to ${statusName(p.to)}${p.reason ? `: ${p.reason}` : ""}`;
+    case "task_due_changed":
+      return p.to ? `set the due date to ${formatShortDate(p.to as string)}` : "cleared the due date";
+    default:
+      return type.replace(/_/g, " ");
+  }
+}
+
+function renderMentions(body: string, members: Member[]) {
+  const names = members.map((m) => m.name).sort((a, b) => b.length - a.length);
+  if (!names.length) return body;
+  const re = new RegExp(`(@(?:${names.map((n) => n.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")).join("|")}))`, "g");
+  return body.split(re).map((part, i) =>
+    part.startsWith("@") && names.includes(part.slice(1)) ? (
+      <span key={i} className="it-mention">
+        {part}
+      </span>
+    ) : (
+      part
+    ),
+  );
+}
+
+function timeAgo(iso: string) {
+  const s = (Date.now() - new Date(iso).getTime()) / 1000;
+  if (s < 60) return "just now";
+  if (s < 3600) return `${Math.floor(s / 60)}m ago`;
+  if (s < 86400) return `${Math.floor(s / 3600)}h ago`;
+  return new Date(iso).toLocaleDateString("en-GB", { day: "numeric", month: "short" });
+}

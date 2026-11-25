@@ -1,0 +1,75 @@
+import Link from "next/link";
+import { requireWorkspace } from "@/lib/data";
+import type { TaskStatus } from "@/components/status";
+import { FocusList, type FocusTask } from "./focus-list";
+import { focusWindow } from "@/lib/dates";
+
+export const metadata = { title: "My Focus · Intellitask" };
+export const instant = false;
+
+export default async function FocusPage() {
+  const { supabase, user, profile } = await requireWorkspace();
+  const { data } = await supabase
+    .from("tasks")
+    .select("id, title, status, due_date, status_reason, project_id, completed_at, projects(name, color)")
+    .eq("owner_id", user.id)
+    .order("due_date", { ascending: true, nullsFirst: false });
+
+  const { today, weekOut, weekAgo } = focusWindow();
+
+  const tasks: FocusTask[] = (data ?? []).map((t) => {
+    const p = t.projects as unknown as { name: string; color: string } | null;
+    return { id: t.id, title: t.title, status: t.status as TaskStatus, due_date: t.due_date, status_reason: t.status_reason, project_id: t.project_id, project_name: p?.name ?? "", project_color: p?.color ?? "clay", completed_at: t.completed_at };
+  });
+
+  const open = tasks.filter((t) => t.status !== "completed" && t.status !== "cancelled");
+  // Each task appears once, in the most urgent group it qualifies for (PRD FOC-01).
+  const overdue = open.filter((t) => t.due_date && t.due_date < today);
+  const stuck = open.filter((t) => !overdue.includes(t) && (t.status === "blocked" || t.status === "waiting"));
+  const dueSoon = open.filter((t) => !overdue.includes(t) && !stuck.includes(t) && t.due_date && t.due_date <= weekOut);
+  const inMotion = open.filter((t) => ![...overdue, ...stuck, ...dueSoon].includes(t) && (t.status === "in_motion" || t.status === "in_review"));
+  const later = open.filter((t) => ![...overdue, ...stuck, ...dueSoon, ...inMotion].includes(t));
+  const doneRecently = tasks.filter((t) => t.status === "completed" && t.completed_at && t.completed_at >= weekAgo);
+
+  const first = profile?.display_name?.split(" ")[0];
+  const groups = [
+    { key: "overdue", title: "Overdue", tasks: overdue },
+    { key: "soon", title: "Due this week", tasks: dueSoon },
+    { key: "stuck", title: "Waiting and blocked", tasks: stuck },
+    { key: "motion", title: "In motion", tasks: inMotion },
+    { key: "later", title: "Later", tasks: later },
+    // Recently completed stays visible so finishing a task is seen, not vanished.
+    { key: "done", title: "Completed this week", tasks: doneRecently },
+  ].filter((g) => g.tasks.length > 0);
+
+  const summary = [
+    overdue.length && `${overdue.length} overdue`,
+    dueSoon.length && `${dueSoon.length} due this week`,
+    stuck.length && `${stuck.length} waiting or blocked`,
+    doneRecently.length && `${doneRecently.length} completed in the last 7 days`,
+  ].filter(Boolean);
+
+  return (
+    <main className="it-page">
+      <h1 className="it-title1">My Focus</h1>
+      <p className="it-reading" style={{ marginTop: "var(--it-space-3)" }}>
+        {open.length === 0
+          ? `Nothing on your plate${first ? `, ${first}` : ""}.${doneRecently.length ? ` You completed ${doneRecently.length} ${doneRecently.length === 1 ? "task" : "tasks"} this week.` : ""} New assignments will show up here.`
+          : `${first ? `${first}, you` : "You"} have ${open.length} open ${open.length === 1 ? "task" : "tasks"}${summary.length ? `: ${summary.join(", ")}.` : "."}`}
+      </p>
+
+      {groups.length === 0 ? (
+        <div className="it-empty">
+          <p className="it-secondary it-body-sm">Tasks assigned to you across every project appear here, sorted by what needs you first.</p>
+          <Link href="/projects" className="it-btn">
+            Browse projects
+          </Link>
+        </div>
+      ) : (
+        <div style={{ marginTop: "var(--it-space-7)" }}>
+          <FocusList groups={groups} today={today} />
+        </div>
+      )}
+    </main>
+  );
+}

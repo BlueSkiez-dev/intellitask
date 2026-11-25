@@ -1,0 +1,572 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Intellitask — Phase 5 design system review</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Literata:ital,opsz,wght@0,7..72,400;0,7..72,500;0,7..72,600;1,7..72,400&family=Instrument+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* GENERATED FILE: do not edit.
+ * Source: design-system/intellitask.design-system.json (v1.0.0-rc.1)
+ * Regenerate: node design-system/build-css.mjs
+ */
+:root {
+  --it-color-neutral-0: #FFFFFF;
+  --it-color-neutral-25: #F6F5F2;
+  --it-color-neutral-50: #EFEDE8;
+  --it-color-neutral-75: #ECEAE5;
+  --it-color-neutral-100: #E7E4DE;
+  --it-color-neutral-300: #A3A1A8;
+  --it-color-neutral-400: #838188;
+  --it-color-neutral-500: #6B6970;
+  --it-color-neutral-700: #47454D;
+  --it-color-neutral-800: #2E2D33;
+  --it-color-neutral-900: #1B1A1F;
+  --it-color-dusk-50: #EEEAF6;
+  --it-color-dusk-100: #D9D1EC;
+  --it-color-dusk-200: #C9BCF0;
+  --it-color-dusk-500: #5B4B8A;
+  --it-color-dusk-600: #4D3F78;
+  --it-color-dusk-800: #3D3266;
+  --it-color-dusk-900: #241C46;
+  --it-color-amber-50: #F6ECD9;
+  --it-color-amber-700: #8A5A12;
+  --it-color-green-50: #E4EFE8;
+  --it-color-green-700: #2F6B4F;
+  --it-color-red-50: #F7E4E1;
+  --it-color-red-700: #A3372F;
+  --it-color-avatar-clay: #C9785B;
+  --it-color-avatar-sage: #5E8C7A;
+  --it-color-avatar-slate: #7A88B8;
+  --it-color-avatar-plum: #8E6F9E;
+  --it-color-avatar-ochre: #B08A3E;
+  --it-color-avatar-teal: #4F8A8B;
+  --it-semantic-bg-canvas: var(--it-color-neutral-25);
+  --it-semantic-bg-sunken: var(--it-color-neutral-50);
+  --it-semantic-bg-sunken-strong: var(--it-color-neutral-100);
+  --it-semantic-bg-surface: var(--it-color-neutral-0);
+  --it-semantic-bg-hover: var(--it-color-neutral-75);
+  --it-semantic-bg-selected: var(--it-color-neutral-100);
+  --it-semantic-bg-selected-ai: var(--it-color-dusk-50);
+  --it-semantic-bg-inverse: var(--it-color-neutral-900);
+  --it-semantic-bg-glass-light: rgba(255,255,255,0.80);
+  --it-semantic-bg-glass-dark: rgba(22,18,40,0.62);
+  --it-semantic-bg-scrim: rgba(27,26,31,0.40);
+  --it-semantic-text-primary: var(--it-color-neutral-900);
+  --it-semantic-text-secondary: var(--it-color-neutral-700);
+  --it-semantic-text-muted: var(--it-color-neutral-500);
+  --it-semantic-text-disabled: var(--it-color-neutral-300);
+  --it-semantic-text-inverse: var(--it-color-neutral-0);
+  --it-semantic-text-inverse-muted: rgba(255,255,255,0.66);
+  --it-semantic-text-ai: var(--it-color-dusk-800);
+  --it-semantic-text-link: var(--it-color-neutral-900);
+  --it-semantic-action-primary-bg: var(--it-color-neutral-900);
+  --it-semantic-action-primary-bg-hover: var(--it-color-neutral-800);
+  --it-semantic-action-primary-fg: var(--it-color-neutral-0);
+  --it-semantic-action-secondary-bg: var(--it-color-neutral-50);
+  --it-semantic-action-secondary-bg-hover: var(--it-color-neutral-100);
+  --it-semantic-action-secondary-fg: var(--it-color-neutral-900);
+  --it-semantic-action-ghost-bg-hover: var(--it-color-neutral-75);
+  --it-semantic-action-ghost-fg: var(--it-color-neutral-700);
+  --it-semantic-action-ai-bg: var(--it-color-dusk-500);
+  --it-semantic-action-ai-bg-hover: var(--it-color-dusk-600);
+  --it-semantic-action-ai-fg: var(--it-color-neutral-0);
+  --it-semantic-action-danger-fg: var(--it-color-red-700);
+  --it-semantic-line-focus: var(--it-color-neutral-900);
+  --it-semantic-line-control: var(--it-color-neutral-400);
+  --it-semantic-line-subtle: rgba(27,26,31,0.08);
+  --it-semantic-ai-solid: var(--it-color-dusk-500);
+  --it-semantic-ai-tint: var(--it-color-dusk-50);
+  --it-semantic-ai-tint-strong: var(--it-color-dusk-100);
+  --it-semantic-ai-text: var(--it-color-dusk-800);
+  --it-semantic-ai-on-dark: var(--it-color-dusk-200);
+  --it-semantic-feedback-attention-bg: var(--it-color-amber-50);
+  --it-semantic-feedback-attention-fg: var(--it-color-amber-700);
+  --it-semantic-feedback-success-bg: var(--it-color-green-50);
+  --it-semantic-feedback-success-fg: var(--it-color-green-700);
+  --it-semantic-feedback-danger-bg: var(--it-color-red-50);
+  --it-semantic-feedback-danger-fg: var(--it-color-red-700);
+  --it-semantic-status-ready: var(--it-color-neutral-400);
+  --it-semantic-status-in-motion: var(--it-color-neutral-900);
+  --it-semantic-status-waiting: var(--it-color-amber-700);
+  --it-semantic-status-blocked: var(--it-color-red-700);
+  --it-semantic-status-in-review: var(--it-color-green-700);
+  --it-semantic-status-completed: var(--it-color-neutral-900);
+  --it-semantic-status-cancelled: var(--it-color-neutral-300);
+  --it-semantic-status-overdue: var(--it-color-red-700);
+  --it-atmosphere-warm: radial-gradient(60% 55% at 78% 92%, rgba(255,214,190,.95) 0%, rgba(255,214,190,0) 60%), radial-gradient(70% 60% at 15% 10%, rgba(92,72,150,.95) 0%, rgba(92,72,150,0) 60%), linear-gradient(165deg,#6B5A9C 0%,#9A7AA8 38%,#CF9DA3 70%,#EBC2AE 100%);
+  --it-atmosphere-cool: radial-gradient(55% 50% at 82% 88%, rgba(186,170,236,.85) 0%, rgba(186,170,236,0) 60%), radial-gradient(60% 60% at 10% 0%, rgba(40,32,82,1) 0%, rgba(40,32,82,0) 70%), linear-gradient(170deg,#2E2756 0%,#4A3D80 45%,#7A68AE 78%,#A996C9 100%);
+  --it-atmosphere-grain-opacity: 0.18;
+  --it-typography-family-serif: Literata, Georgia, serif;
+  --it-typography-family-sans: "Instrument Sans", system-ui, sans-serif;
+  --it-typography-weight-regular: 400;
+  --it-typography-weight-medium: 500;
+  --it-typography-weight-semibold: 600;
+  --it-typography-style-display-size: 40px;
+  --it-typography-style-display-line-height: 1.1;
+  --it-typography-style-display-weight: 500;
+  --it-typography-style-display-tracking: -0.02em;
+  --it-typography-style-display-family: var(--it-typography-family-serif);
+  --it-typography-style-display: 500 var(--it-typography-style-display-size)/1.1 var(--it-typography-family-serif);
+  --it-typography-style-title1-size: 30px;
+  --it-typography-style-title1-line-height: 1.15;
+  --it-typography-style-title1-weight: 500;
+  --it-typography-style-title1-tracking: -0.015em;
+  --it-typography-style-title1-family: var(--it-typography-family-serif);
+  --it-typography-style-title1: 500 var(--it-typography-style-title1-size)/1.15 var(--it-typography-family-serif);
+  --it-typography-style-title2-size: 24px;
+  --it-typography-style-title2-line-height: 1.2;
+  --it-typography-style-title2-weight: 500;
+  --it-typography-style-title2-tracking: -0.01em;
+  --it-typography-style-title2-family: var(--it-typography-family-serif);
+  --it-typography-style-title2: 500 var(--it-typography-style-title2-size)/1.2 var(--it-typography-family-serif);
+  --it-typography-style-title3-size: 20px;
+  --it-typography-style-title3-line-height: 1.25;
+  --it-typography-style-title3-weight: 500;
+  --it-typography-style-title3-tracking: -0.005em;
+  --it-typography-style-title3-family: var(--it-typography-family-serif);
+  --it-typography-style-title3: 500 var(--it-typography-style-title3-size)/1.25 var(--it-typography-family-serif);
+  --it-typography-style-reading-size: 16px;
+  --it-typography-style-reading-line-height: 1.6;
+  --it-typography-style-reading-weight: 400;
+  --it-typography-style-reading-tracking: 0;
+  --it-typography-style-reading-family: var(--it-typography-family-serif);
+  --it-typography-style-reading: 400 var(--it-typography-style-reading-size)/1.6 var(--it-typography-family-serif);
+  --it-typography-style-quote-size: 15px;
+  --it-typography-style-quote-line-height: 1.6;
+  --it-typography-style-quote-weight: 400;
+  --it-typography-style-quote-tracking: 0;
+  --it-typography-style-quote-family: var(--it-typography-family-serif);
+  --it-typography-style-quote: 400 var(--it-typography-style-quote-size)/1.6 var(--it-typography-family-serif);
+  --it-typography-style-body-lg-size: 15px;
+  --it-typography-style-body-lg-line-height: 1.5;
+  --it-typography-style-body-lg-weight: 400;
+  --it-typography-style-body-lg-tracking: 0;
+  --it-typography-style-body-lg-family: var(--it-typography-family-sans);
+  --it-typography-style-body-lg: 400 var(--it-typography-style-body-lg-size)/1.5 var(--it-typography-family-sans);
+  --it-typography-style-body-size: 14.5px;
+  --it-typography-style-body-line-height: 1.45;
+  --it-typography-style-body-weight: 400;
+  --it-typography-style-body-tracking: 0;
+  --it-typography-style-body-family: var(--it-typography-family-sans);
+  --it-typography-style-body: 400 var(--it-typography-style-body-size)/1.45 var(--it-typography-family-sans);
+  --it-typography-style-body-sm-size: 13.5px;
+  --it-typography-style-body-sm-line-height: 1.45;
+  --it-typography-style-body-sm-weight: 400;
+  --it-typography-style-body-sm-tracking: 0;
+  --it-typography-style-body-sm-family: var(--it-typography-family-sans);
+  --it-typography-style-body-sm: 400 var(--it-typography-style-body-sm-size)/1.45 var(--it-typography-family-sans);
+  --it-typography-style-label-size: 13px;
+  --it-typography-style-label-line-height: 1.3;
+  --it-typography-style-label-weight: 500;
+  --it-typography-style-label-tracking: 0;
+  --it-typography-style-label-family: var(--it-typography-family-sans);
+  --it-typography-style-label: 500 var(--it-typography-style-label-size)/1.3 var(--it-typography-family-sans);
+  --it-typography-style-caption-size: 12.5px;
+  --it-typography-style-caption-line-height: 1.4;
+  --it-typography-style-caption-weight: 400;
+  --it-typography-style-caption-tracking: 0;
+  --it-typography-style-caption-family: var(--it-typography-family-sans);
+  --it-typography-style-caption: 400 var(--it-typography-style-caption-size)/1.4 var(--it-typography-family-sans);
+  --it-typography-style-tag-size: 12px;
+  --it-typography-style-tag-line-height: 1.3;
+  --it-typography-style-tag-weight: 500;
+  --it-typography-style-tag-tracking: 0;
+  --it-typography-style-tag-family: var(--it-typography-family-sans);
+  --it-typography-style-tag: 500 var(--it-typography-style-tag-size)/1.3 var(--it-typography-family-sans);
+  --it-space-0: 0px;
+  --it-space-1: 4px;
+  --it-space-2: 8px;
+  --it-space-3: 12px;
+  --it-space-4: 16px;
+  --it-space-5: 20px;
+  --it-space-6: 24px;
+  --it-space-7: 28px;
+  --it-space-8: 32px;
+  --it-space-10: 40px;
+  --it-space-12: 48px;
+  --it-space-16: 64px;
+  --it-space-20: 80px;
+  --it-space-0-5: 2px;
+  --it-space-1-5: 6px;
+  --it-space-2-5: 10px;
+  --it-space-3-5: 14px;
+  --it-layout-sidebar-width: 248px;
+  --it-layout-rail-width: 64px;
+  --it-layout-side-panel-width: 340px;
+  --it-layout-page-padding-x: var(--it-space-8);
+  --it-layout-page-padding-top: var(--it-space-6);
+  --it-layout-section-gap: var(--it-space-7);
+  --it-layout-reading-max-width: 620px;
+  --it-layout-content-max-width: 1120px;
+  --it-layout-focus-card-width: 620px;
+  --it-layout-dialog-width-sm: 420px;
+  --it-layout-dialog-width-md: 560px;
+  --it-layout-row-height-compact: 36px;
+  --it-layout-row-height-default: 44px;
+  --it-layout-row-height-touch: 52px;
+  --it-layout-control-height-sm: 30px;
+  --it-layout-control-height-md: 36px;
+  --it-layout-control-height-lg: 44px;
+  --it-layout-min-target: 24px;
+  --it-radius-none: 0px;
+  --it-radius-xs: 6px;
+  --it-radius-sm: 10px;
+  --it-radius-md: 12px;
+  --it-radius-lg: 14px;
+  --it-radius-xl: 16px;
+  --it-radius-2xl: 20px;
+  --it-radius-3xl: 24px;
+  --it-radius-pill: 999px;
+  --it-radius-round: 50%;
+  --it-border-width-none: 0px;
+  --it-border-width-hairline: 1px;
+  --it-border-width-control: 1.5px;
+  --it-border-width-focus: 2px;
+  --it-focus-ring: 0 0 0 2px var(--it-color-neutral-25), 0 0 0 4px var(--it-color-neutral-900);
+  --it-elevation-flat: none;
+  --it-elevation-lift1: 0 1px 2px rgba(20,16,30,.04), 0 6px 20px rgba(20,16,30,.06);
+  --it-elevation-lift2: 0 2px 6px rgba(20,16,30,.05), 0 16px 40px rgba(20,16,30,.10);
+  --it-elevation-floating: 0 12px 32px rgba(20,16,30,.22);
+  --it-elevation-focus-card: 0 20px 60px rgba(40,20,60,.25);
+  --it-z-index-base: 0;
+  --it-z-index-sticky: 10;
+  --it-z-index-side-panel: 20;
+  --it-z-index-floating-bar: 30;
+  --it-z-index-dropdown: 40;
+  --it-z-index-overlay: 50;
+  --it-z-index-dialog: 60;
+  --it-z-index-toast: 70;
+  --it-z-index-tooltip: 80;
+  --it-blur-glass: 22px;
+  --it-opacity-grain: 0.18;
+  --it-opacity-scrim: 0.4;
+  --it-motion-duration-instant: 80ms;
+  --it-motion-duration-fast: 120ms;
+  --it-motion-duration-base: 180ms;
+  --it-motion-duration-slow: 300ms;
+  --it-motion-duration-cinematic: 520ms;
+  --it-motion-easing-standard: cubic-bezier(0.2, 0, 0, 1);
+  --it-motion-easing-emphasized: cubic-bezier(0.16, 1, 0.3, 1);
+  --it-motion-easing-exit: cubic-bezier(0.4, 0, 1, 1);
+  --it-breakpoints-sm: 640px;
+  --it-breakpoints-md: 768px;
+  --it-breakpoints-lg: 1024px;
+  --it-breakpoints-xl: 1280px;
+  --it-breakpoints-2xl: 1536px;
+}
+
+@media (max-width: 768px) {
+  :root {
+    --it-typography-style-display-size: 32px;
+    --it-typography-style-title1-size: 26px;
+    --it-typography-style-title2-size: 21px;
+    --it-typography-style-body-size: 15px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :root {
+    --it-motion-duration-base: 120ms;
+    --it-motion-duration-slow: 120ms;
+    --it-motion-duration-cinematic: 120ms;
+  }
+}
+
+*{box-sizing:border-box}
+body{margin:0;background:var(--it-semantic-bg-canvas);color:var(--it-semantic-text-primary);font:var(--it-typography-style-body);-webkit-font-smoothing:antialiased}
+.wrap{max-width:1200px;margin:0 auto;padding:56px 40px 120px}
+h1.page{font:var(--it-typography-style-display);letter-spacing:var(--it-typography-style-display-tracking);margin:0 0 8px}
+h2.sec{font:var(--it-typography-style-title1);letter-spacing:var(--it-typography-style-title1-tracking);margin:72px 0 6px}
+h3.sub{font:var(--it-typography-style-title3);margin:32px 0 12px}
+.lede{color:var(--it-semantic-text-secondary);max-width:720px;margin:0}
+.muted{color:var(--it-semantic-text-muted)}
+.cap{font:var(--it-typography-style-caption);color:var(--it-semantic-text-muted)}
+.panel{background:var(--it-semantic-bg-surface);border-radius:var(--it-radius-xl);padding:var(--it-space-6)}
+.grid{display:grid;gap:var(--it-space-4)}
+.g2{grid-template-columns:repeat(2,minmax(0,1fr))}.g3{grid-template-columns:repeat(3,minmax(0,1fr))}.g4{grid-template-columns:repeat(4,minmax(0,1fr))}.g6{grid-template-columns:repeat(6,minmax(0,1fr))}
+.row{display:flex;align-items:center;gap:var(--it-space-3)}
+.wrapx{flex-wrap:wrap}
+.tnum{font-variant-numeric:tabular-nums}
+/* swatches */
+.sw{border-radius:var(--it-radius-lg);height:64px;box-shadow:inset 0 0 0 1px var(--it-semantic-line-subtle)}
+.swl{font:var(--it-typography-style-label);margin-top:6px}
+/* components */
+.btn{font:500 var(--it-typography-style-body-sm-size)/1 var(--it-typography-family-sans);border:0;display:inline-flex;align-items:center;gap:var(--it-space-2);height:var(--it-layout-control-height-md);padding:0 var(--it-space-4);border-radius:var(--it-radius-pill);white-space:nowrap;cursor:pointer;background:var(--it-semantic-action-secondary-bg);color:var(--it-semantic-action-secondary-fg)}
+.btn.primary{background:var(--it-semantic-action-primary-bg);color:var(--it-semantic-action-primary-fg)}
+.btn.primary.hover{background:var(--it-semantic-action-primary-bg-hover)}
+.btn.ghost{background:transparent;color:var(--it-semantic-action-ghost-fg)}
+.btn.ghost.hover{background:var(--it-semantic-action-ghost-bg-hover)}
+.btn.ai{background:var(--it-semantic-action-ai-bg);color:var(--it-semantic-action-ai-fg)}
+.btn.danger{color:var(--it-semantic-action-danger-fg)}
+.btn.sm{height:var(--it-layout-control-height-sm);padding:0 var(--it-space-3);font-size:var(--it-typography-style-label-size)}
+.btn.lg{height:var(--it-layout-control-height-lg);padding:0 var(--it-space-5);font-size:var(--it-typography-style-body-lg-size)}
+.focus{box-shadow:var(--it-focus-ring)}
+.dot{width:7px;height:7px;border-radius:50%;background:var(--it-semantic-ai-solid);display:inline-block}
+.spin{width:14px;height:14px;border-radius:50%;border:1.5px solid currentColor;border-right-color:transparent;display:inline-block}
+.field label{display:block;font:var(--it-typography-style-label);margin-bottom:var(--it-space-1-5)}
+.fbox{background:var(--it-semantic-bg-sunken);border-radius:var(--it-radius-lg);height:var(--it-layout-control-height-lg);padding:0 var(--it-space-3-5);display:flex;align-items:center;gap:var(--it-space-2)}
+.fbox.ph{color:var(--it-semantic-text-muted)}
+.fbox.focused{background:var(--it-semantic-bg-surface);box-shadow:var(--it-focus-ring)}
+.fbox.err{background:var(--it-semantic-feedback-danger-bg)}
+.help{font:var(--it-typography-style-caption);margin-top:var(--it-space-1-5);color:var(--it-semantic-text-muted)}
+.help.err{color:var(--it-semantic-feedback-danger-fg)}
+.tag{display:inline-flex;align-items:center;gap:var(--it-space-1-5);height:22px;padding:0 var(--it-space-2-5);border-radius:var(--it-radius-pill);font:var(--it-typography-style-tag);white-space:nowrap;background:var(--it-semantic-bg-sunken);color:var(--it-semantic-text-secondary)}
+.tag.ai{background:var(--it-semantic-ai-tint);color:var(--it-semantic-ai-text)}
+.tag.att{background:var(--it-semantic-feedback-attention-bg);color:var(--it-semantic-feedback-attention-fg)}
+.tag.ok{background:var(--it-semantic-feedback-success-bg);color:var(--it-semantic-feedback-success-fg)}
+.tag.bad{background:var(--it-semantic-feedback-danger-bg);color:var(--it-semantic-feedback-danger-fg)}
+.tag.inv{background:var(--it-semantic-bg-inverse);color:var(--it-semantic-text-inverse)}
+.av{width:22px;height:22px;border-radius:50%;display:inline-flex;align-items:center;justify-content:center;color:#fff;font:600 10px var(--it-typography-family-sans);flex:none}
+.av.sug{outline:1.5px dashed var(--it-semantic-ai-solid);outline-offset:2px}
+.tr{display:flex;align-items:center;gap:var(--it-space-3-5);height:var(--it-layout-row-height-default);padding:0 var(--it-space-3-5);border-radius:var(--it-radius-lg)}
+.tr .tt{flex:1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.tr .dt{width:56px;text-align:right;color:var(--it-semantic-text-muted);font-variant-numeric:tabular-nums;white-space:nowrap}
+.tr.hover{background:var(--it-semantic-bg-hover)}
+.tr.sel{background:var(--it-semantic-bg-selected)} .tr.sel .tt{font-weight:500}
+.tr.selai{background:var(--it-semantic-bg-selected-ai)} .tr.selai .tt,.tr.selai .dt{color:var(--it-semantic-ai-text)} .tr.selai .tt{font-weight:500}
+.tr.done .tt{color:var(--it-semantic-text-muted)} .tr.cancel .tt{color:var(--it-semantic-text-muted);text-decoration:line-through}
+.overdue{color:var(--it-semantic-status-overdue)!important}
+.st{width:18px;height:18px;flex:none}
+.seg{display:inline-flex;background:var(--it-semantic-bg-sunken);border-radius:var(--it-radius-pill);padding:3px;gap:2px}
+.seg span{height:30px;padding:0 var(--it-space-3-5);display:inline-flex;align-items:center;border-radius:var(--it-radius-pill);font:var(--it-typography-style-label);color:var(--it-semantic-text-secondary)}
+.seg span.on{background:var(--it-semantic-bg-surface);color:var(--it-semantic-text-primary)}
+.tabs span{height:36px;padding:0 var(--it-space-3);display:inline-flex;align-items:center;gap:6px;border-radius:var(--it-radius-pill);font:500 var(--it-typography-style-body-sm-size)/1 var(--it-typography-family-sans);color:var(--it-semantic-text-muted)}
+.tabs span.on{background:var(--it-semantic-bg-sunken);color:var(--it-semantic-text-primary)}
+.band{background:var(--it-semantic-feedback-attention-bg);border-radius:var(--it-radius-xl);padding:var(--it-space-3) var(--it-space-3-5)}
+.fbar{display:inline-flex;align-items:center;gap:var(--it-space-4);background:var(--it-semantic-bg-inverse);color:var(--it-semantic-text-inverse);border-radius:var(--it-radius-pill);padding:6px 6px 6px 20px;box-shadow:var(--it-elevation-floating)}
+.menu{background:var(--it-semantic-bg-surface);border-radius:var(--it-radius-md);padding:var(--it-space-1-5);box-shadow:var(--it-elevation-lift1);width:220px}
+.menu div{height:34px;display:flex;align-items:center;gap:var(--it-space-2-5);padding:0 var(--it-space-2-5);border-radius:8px;font:var(--it-typography-style-body-sm)}
+.menu div.h{background:var(--it-semantic-bg-hover)}
+.kbd{font:11.5px var(--it-typography-family-sans);background:var(--it-semantic-bg-sunken);color:var(--it-semantic-text-muted);border-radius:var(--it-radius-xs);padding:1px 6px;margin-left:auto}
+.bar{height:4px;border-radius:var(--it-radius-pill);background:var(--it-semantic-bg-sunken-strong);overflow:hidden}.bar i{display:block;height:100%;background:var(--it-semantic-ai-solid)}
+.sk{background:var(--it-semantic-bg-sunken);border-radius:var(--it-radius-xs);height:12px}
+.toast{display:inline-flex;align-items:center;gap:var(--it-space-3);background:var(--it-semantic-bg-inverse);color:var(--it-semantic-text-inverse);border-radius:var(--it-radius-lg);padding:var(--it-space-3) var(--it-space-4);box-shadow:var(--it-elevation-floating)}
+.tip{display:inline-block;background:var(--it-semantic-bg-inverse);color:var(--it-semantic-text-inverse);border-radius:8px;padding:6px 10px;font:var(--it-typography-style-caption)}
+.code{font:var(--it-typography-style-caption);color:var(--it-semantic-text-muted)}
+pre.tree{font:13px/1.6 var(--it-typography-family-sans);background:var(--it-semantic-bg-sunken);border-radius:var(--it-radius-xl);padding:var(--it-space-5);margin:0;white-space:pre}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <h1 class="page">Design system</h1>
+  <p class="lede">Version 1.0.0-rc.1 · awaiting approval. Every colour, size and effect on this page reads from <b>design-system/dist/tokens.css</b>, which is generated from the canonical file <b>intellitask.design-system.json</b>. If something looks wrong here, it's wrong in the system.</p>
+
+  <h2 class="sec">Structure</h2>
+  <div class="grid g2" style="margin-top:16px">
+<pre class="tree">design-system/
+  intellitask.design-system.json   ← single source of truth
+    meta          version, status, themes
+    color         raw palette (neutral, dusk, amber, green, red, avatar)
+    semantic      purpose tokens: bg, text, action, line, ai, feedback, status
+    atmosphere    warm and cool dusk fields
+    typography    families, weights, 12 styles, rules
+    space         4px scale
+    layout        widths, row and control heights
+    radius · borderWidth · focusRing
+    elevation · zIndex · blur · opacity
+    motion        durations, easings, rules
+    breakpoints · responsive
+    components    31 component specs
+    principles · governance
+  build-css.mjs                    ← generator
+  dist/tokens.css                  ← 243 CSS variables (generated)
+  dist/tokens.flat.json            ← flat map for any framework</pre>
+    <div class="panel">
+      <h3 class="sub" style="margin-top:0">Rules of use</h3>
+      <ul style="margin:0;padding-left:18px;color:var(--it-semantic-text-secondary);display:grid;gap:6px">
+        <li>Components consume the <b>semantic</b> layer only, never the raw palette. That keeps dark mode a one-layer change later.</li>
+        <li>Edit the JSON, then run <b>node design-system/build-css.mjs</b>. Never edit dist/ by hand.</li>
+        <li>No new colour, size, radius, shadow or duration if a token already does the job.</li>
+        <li>New variants need a real requirement and a decision-log entry.</li>
+        <li>Variables are prefixed <b>--it-</b>, for example <span class="code">var(--it-semantic-bg-canvas)</span>.</li>
+      </ul>
+    </div>
+  </div>
+
+  <h2 class="sec">Colour</h2>
+  <p class="lede">Contrast is checked against WCAG 2.2 AA. Muted text and the control ring were darkened during this phase to pass.</p>
+  <h3 class="sub">Neutrals</h3>
+  <div class="grid g6">
+    <div><div class="sw" style="background:var(--it-color-neutral-0)"></div><div class="swl">Surface</div><div class="cap">#FFFFFF</div></div>
+    <div><div class="sw" style="background:var(--it-color-neutral-25)"></div><div class="swl">Paper · canvas</div><div class="cap">#F6F5F2</div></div>
+    <div><div class="sw" style="background:var(--it-color-neutral-50)"></div><div class="swl">Sunk</div><div class="cap">#EFEDE8</div></div>
+    <div><div class="sw" style="background:var(--it-color-neutral-75)"></div><div class="swl">Hover</div><div class="cap">#ECEAE5</div></div>
+    <div><div class="sw" style="background:var(--it-color-neutral-100)"></div><div class="swl">Sunk strong · selected</div><div class="cap">#E7E4DE</div></div>
+    <div><div class="sw" style="background:var(--it-color-neutral-300)"></div><div class="swl">Faint · disabled</div><div class="cap">#A3A1A8 · decorative only</div></div>
+    <div><div class="sw" style="background:var(--it-color-neutral-400)"></div><div class="swl">Control ring</div><div class="cap">#838188 · 3.5:1</div></div>
+    <div><div class="sw" style="background:var(--it-color-neutral-500)"></div><div class="swl">Muted text</div><div class="cap">#6B6970 · 4.96:1</div></div>
+    <div><div class="sw" style="background:var(--it-color-neutral-700)"></div><div class="swl">Secondary text</div><div class="cap">#47454D · 8.65:1</div></div>
+    <div><div class="sw" style="background:var(--it-color-neutral-800)"></div><div class="swl">Ink hover</div><div class="cap">#2E2D33</div></div>
+    <div><div class="sw" style="background:var(--it-color-neutral-900)"></div><div class="swl">Ink</div><div class="cap">#1B1A1F · 15.9:1</div></div>
+  </div>
+  <h3 class="sub">Dusk (AI only) and feedback</h3>
+  <div class="grid g6">
+    <div><div class="sw" style="background:var(--it-color-dusk-50)"></div><div class="swl">AI tint</div><div class="cap">#EEEAF6</div></div>
+    <div><div class="sw" style="background:var(--it-color-dusk-100)"></div><div class="swl">AI tint strong</div><div class="cap">#D9D1EC</div></div>
+    <div><div class="sw" style="background:var(--it-color-dusk-200)"></div><div class="swl">AI on dark</div><div class="cap">#C9BCF0</div></div>
+    <div><div class="sw" style="background:var(--it-color-dusk-500)"></div><div class="swl">AI solid</div><div class="cap">#5B4B8A · 6.8:1</div></div>
+    <div><div class="sw" style="background:var(--it-color-dusk-800)"></div><div class="swl">AI text</div><div class="cap">#3D3266 · 9.6:1 on tint</div></div>
+    <div><div class="sw" style="background:var(--it-color-amber-50)"></div><div class="swl">Attention</div><div class="cap">#8A5A12 text · 5.0:1</div></div>
+    <div><div class="sw" style="background:var(--it-color-green-50)"></div><div class="swl">Success</div><div class="cap">#2F6B4F text · 5.3:1</div></div>
+    <div><div class="sw" style="background:var(--it-color-red-50)"></div><div class="swl">Danger</div><div class="cap">#A3372F text · 5.5:1</div></div>
+    <div><div class="sw" style="background:var(--it-color-avatar-clay)"></div><div class="swl">Identity colours</div><div class="cap">Avatars and projects only</div></div>
+    <div><div class="sw" style="background:var(--it-color-avatar-sage)"></div></div>
+    <div><div class="sw" style="background:var(--it-color-avatar-slate)"></div></div>
+    <div><div class="sw" style="background:var(--it-color-avatar-plum)"></div></div>
+  </div>
+  <h3 class="sub">Atmosphere (focus moments only)</h3>
+  <div class="grid g2">
+    <div><div class="sw" style="height:140px;background:var(--it-atmosphere-warm)"></div><div class="swl">Warm: create and welcome</div><div class="cap">Onboarding, Create with Intelligence, empty states</div></div>
+    <div><div class="sw" style="height:140px;background:var(--it-atmosphere-cool)"></div><div class="swl">Cool: verify and commit</div><div class="cap">Publish confirmation, change proposals</div></div>
+  </div>
+
+  <h2 class="sec">Typography</h2>
+  <p class="lede">Literata for voice (titles, moments, AI summaries, quotes). Instrument Sans for everything you operate. Minimum size 12px. No monospace.</p>
+  <div class="panel" style="margin-top:16px;display:grid;gap:18px">
+    <div class="row" style="align-items:baseline"><span class="cap" style="width:150px">display · 40</span><span style="font:var(--it-typography-style-display);letter-spacing:var(--it-typography-style-display-tracking)">Good morning, Amara.</span></div>
+    <div class="row" style="align-items:baseline"><span class="cap" style="width:150px">title1 · 30</span><span style="font:var(--it-typography-style-title1);letter-spacing:var(--it-typography-style-title1-tracking)">Northwind spring launch</span></div>
+    <div class="row" style="align-items:baseline"><span class="cap" style="width:150px">title2 · 24</span><span style="font:var(--it-typography-style-title2);letter-spacing:var(--it-typography-style-title2-tracking)">Messaging and content</span></div>
+    <div class="row" style="align-items:baseline"><span class="cap" style="width:150px">title3 · 20</span><span style="font:var(--it-typography-style-title3)">Publish this plan?</span></div>
+    <div class="row" style="align-items:baseline"><span class="cap" style="width:150px">reading · 16</span><span style="font:var(--it-typography-style-reading);color:var(--it-semantic-text-secondary);max-width:620px">Messaging has to land first, because the event and sales materials depend on it.</span></div>
+    <div class="row" style="align-items:baseline"><span class="cap" style="width:150px">quote · 15</span><span style="font:var(--it-typography-style-quote);color:var(--it-semantic-text-secondary)">"…we'll need something out to press the morning of…"</span></div>
+    <div class="row" style="align-items:baseline"><span class="cap" style="width:150px">bodyLg · 15</span><span style="font:var(--it-typography-style-body-lg)">You'll review everything before anyone sees it.</span></div>
+    <div class="row" style="align-items:baseline"><span class="cap" style="width:150px">body · 14.5</span><span style="font:var(--it-typography-style-body)">Finalise launch narrative and key messages</span></div>
+    <div class="row" style="align-items:baseline"><span class="cap" style="width:150px">bodySm · 13.5</span><span style="font:var(--it-typography-style-body-sm);color:var(--it-semantic-text-muted)">5 tasks · due by 10 Dec</span></div>
+    <div class="row" style="align-items:baseline"><span class="cap" style="width:150px">label · 13</span><span style="font:var(--it-typography-style-label)">Project name</span></div>
+    <div class="row" style="align-items:baseline"><span class="cap" style="width:150px">caption · 12.5</span><span style="font:var(--it-typography-style-caption);color:var(--it-semantic-text-muted)" class="tnum">Kickoff call · 12:41–13:05</span></div>
+    <div class="row" style="align-items:baseline"><span class="cap" style="width:150px">tag · 12</span><span class="tag ai"><span class="dot"></span>AI inference</span></div>
+  </div>
+
+  <h2 class="sec">Space, shape and depth</h2>
+  <div class="grid g3" style="margin-top:16px">
+    <div class="panel">
+      <h3 class="sub" style="margin-top:0">Space · 4px base</h3>
+      <div style="display:grid;gap:6px">
+        <div class="row"><span class="cap" style="width:46px">4</span><span style="height:10px;width:var(--it-space-1);background:var(--it-semantic-text-primary);border-radius:2px"></span></div>
+        <div class="row"><span class="cap" style="width:46px">8</span><span style="height:10px;width:var(--it-space-2);background:var(--it-semantic-text-primary);border-radius:2px"></span></div>
+        <div class="row"><span class="cap" style="width:46px">12</span><span style="height:10px;width:var(--it-space-3);background:var(--it-semantic-text-primary);border-radius:2px"></span></div>
+        <div class="row"><span class="cap" style="width:46px">16</span><span style="height:10px;width:var(--it-space-4);background:var(--it-semantic-text-primary);border-radius:2px"></span></div>
+        <div class="row"><span class="cap" style="width:46px">24</span><span style="height:10px;width:var(--it-space-6);background:var(--it-semantic-text-primary);border-radius:2px"></span></div>
+        <div class="row"><span class="cap" style="width:46px">32</span><span style="height:10px;width:var(--it-space-8);background:var(--it-semantic-text-primary);border-radius:2px"></span></div>
+        <div class="row"><span class="cap" style="width:46px">48</span><span style="height:10px;width:var(--it-space-12);background:var(--it-semantic-text-primary);border-radius:2px"></span></div>
+        <div class="row"><span class="cap" style="width:46px">80</span><span style="height:10px;width:var(--it-space-20);background:var(--it-semantic-text-primary);border-radius:2px"></span></div>
+      </div>
+    </div>
+    <div class="panel">
+      <h3 class="sub" style="margin-top:0">Radius</h3>
+      <div class="grid g3" style="gap:12px">
+        <div><div style="height:52px;background:var(--it-semantic-bg-sunken);border-radius:var(--it-radius-xs)"></div><div class="cap">xs 6 · kbd</div></div>
+        <div><div style="height:52px;background:var(--it-semantic-bg-sunken);border-radius:var(--it-radius-md)"></div><div class="cap">md 12 · menu</div></div>
+        <div><div style="height:52px;background:var(--it-semantic-bg-sunken);border-radius:var(--it-radius-lg)"></div><div class="cap">lg 14 · row, field</div></div>
+        <div><div style="height:52px;background:var(--it-semantic-bg-sunken);border-radius:var(--it-radius-xl)"></div><div class="cap">xl 16 · card</div></div>
+        <div><div style="height:52px;background:var(--it-semantic-bg-sunken);border-radius:var(--it-radius-2xl)"></div><div class="cap">2xl 20 · dialog</div></div>
+        <div><div style="height:52px;background:var(--it-semantic-bg-sunken);border-radius:var(--it-radius-pill)"></div><div class="cap">pill · buttons</div></div>
+      </div>
+    </div>
+    <div class="panel" style="background:var(--it-semantic-bg-canvas)">
+      <h3 class="sub" style="margin-top:0">Elevation</h3>
+      <div style="display:grid;gap:14px">
+        <div style="height:40px;background:var(--it-semantic-bg-surface);border-radius:var(--it-radius-lg);display:flex;align-items:center;padding:0 12px" class="cap">flat · default</div>
+        <div style="height:40px;background:var(--it-semantic-bg-surface);border-radius:var(--it-radius-lg);box-shadow:var(--it-elevation-lift1);display:flex;align-items:center;padding:0 12px" class="cap">lift1 · menus, popovers</div>
+        <div style="height:40px;background:var(--it-semantic-bg-surface);border-radius:var(--it-radius-lg);box-shadow:var(--it-elevation-lift2);display:flex;align-items:center;padding:0 12px" class="cap">lift2 · dialogs, sheets</div>
+        <div style="height:40px;background:var(--it-semantic-bg-inverse);color:#fff;border-radius:var(--it-radius-pill);box-shadow:var(--it-elevation-floating);display:flex;align-items:center;padding:0 16px;font:var(--it-typography-style-caption)">floating · publish bar</div>
+      </div>
+    </div>
+  </div>
+
+  <h2 class="sec">Status and AI rings</h2>
+  <p class="lede">One 18px circle carries the draft state and all 7 execution statuses. Every status has its own glyph, so colour is never the only signal. Dashes are reserved for AI. Overdue is shown on the date, not the ring.</p>
+  <div class="panel" style="margin-top:16px">
+    <div class="grid g4" style="gap:18px 24px">
+      <div class="row"><svg class="st" viewBox="0 0 18 18"><circle cx="9" cy="9" r="7.75" fill="none" stroke="var(--it-semantic-status-ready)" stroke-width="1.5"/></svg><div><b>Ready</b><div class="cap">Empty ring</div></div></div>
+      <div class="row"><svg class="st" viewBox="0 0 18 18"><circle cx="9" cy="9" r="7.75" fill="none" stroke="var(--it-semantic-status-in-motion)" stroke-width="1.5"/><path d="M9 4 A5 5 0 0 1 9 14 Z" fill="var(--it-semantic-status-in-motion)"/></svg><div><b>In Motion</b><div class="cap">Half filled · ink</div></div></div>
+      <div class="row"><svg class="st" viewBox="0 0 18 18"><circle cx="9" cy="9" r="7.75" fill="none" stroke="var(--it-semantic-status-waiting)" stroke-width="1.5"/><rect x="6.4" y="6" width="1.6" height="6" rx=".8" fill="var(--it-semantic-status-waiting)"/><rect x="10" y="6" width="1.6" height="6" rx=".8" fill="var(--it-semantic-status-waiting)"/></svg><div><b>Waiting</b><div class="cap">Pause · amber</div></div></div>
+      <div class="row"><svg class="st" viewBox="0 0 18 18"><circle cx="9" cy="9" r="7.75" fill="none" stroke="var(--it-semantic-status-blocked)" stroke-width="1.5"/><path d="M5.5 9h7" stroke="var(--it-semantic-status-blocked)" stroke-width="2" stroke-linecap="round"/></svg><div><b>Blocked</b><div class="cap">Bar · red</div></div></div>
+      <div class="row"><svg class="st" viewBox="0 0 18 18"><circle cx="9" cy="9" r="7.75" fill="none" stroke="var(--it-semantic-status-in-review)" stroke-width="1.5"/><path d="M9 9 L9 4 A5 5 0 1 1 4 9 Z" fill="var(--it-semantic-status-in-review)"/></svg><div><b>In Review</b><div class="cap">Three-quarters · green</div></div></div>
+      <div class="row"><svg class="st" viewBox="0 0 18 18"><circle cx="9" cy="9" r="9" fill="var(--it-semantic-status-completed)"/><path d="M5.5 9.2 7.9 11.5 12.6 6.6" fill="none" stroke="#fff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg><div><b>Completed</b><div class="cap">Filled + tick · ink</div></div></div>
+      <div class="row"><svg class="st" viewBox="0 0 18 18"><circle cx="9" cy="9" r="7.75" fill="none" stroke="var(--it-semantic-status-cancelled)" stroke-width="1.5"/><path d="M5.6 12.4 12.4 5.6" stroke="var(--it-semantic-status-cancelled)" stroke-width="1.5" stroke-linecap="round"/></svg><div><b>Cancelled</b><div class="cap">Slash · faint</div></div></div>
+      <div class="row"><svg class="st" viewBox="0 0 18 18"><circle cx="9" cy="9" r="7.75" fill="none" stroke="var(--it-semantic-ai-solid)" stroke-width="1.5" stroke-dasharray="2.6 2.2"/></svg><div><b>AI inferred (draft)</b><div class="cap">Dashed · dusk</div></div></div>
+    </div>
+  </div>
+
+  <h2 class="sec">Task rows</h2>
+  <div class="panel" style="margin-top:16px;background:var(--it-semantic-bg-canvas)">
+    <div class="tr"><svg class="st" viewBox="0 0 18 18"><circle cx="9" cy="9" r="7.75" fill="none" stroke="var(--it-semantic-status-ready)" stroke-width="1.5"/></svg><span class="tt">Default · Finalise launch narrative and key messages</span><span class="av" style="background:var(--it-color-avatar-clay)">AO</span><span class="dt">4 Dec</span></div>
+    <div class="tr hover"><svg class="st" viewBox="0 0 18 18"><circle cx="9" cy="9" r="7.75" fill="none" stroke="var(--it-semantic-status-in-motion)" stroke-width="1.5"/><path d="M9 4 A5 5 0 0 1 9 14 Z" fill="var(--it-semantic-status-in-motion)"/></svg><span class="tt">Hover · Brief design on launch visuals</span><span class="av" style="background:var(--it-color-avatar-sage)">DR</span><span class="dt">1 Dec</span></div>
+    <div class="tr sel"><svg class="st" viewBox="0 0 18 18"><circle cx="9" cy="9" r="7.75" fill="none" stroke="var(--it-semantic-status-waiting)" stroke-width="1.5"/><rect x="6.4" y="6" width="1.6" height="6" rx=".8" fill="var(--it-semantic-status-waiting)"/><rect x="10" y="6" width="1.6" height="6" rx=".8" fill="var(--it-semantic-status-waiting)"/></svg><span class="tt">Selected, confirmed item · Confirm catering for 120 guests</span><span class="av" style="background:var(--it-color-avatar-slate)">PS</span><span class="dt">11 Dec</span></div>
+    <div class="tr selai"><svg class="st" viewBox="0 0 18 18"><circle cx="9" cy="9" r="7.75" fill="none" stroke="var(--it-semantic-ai-solid)" stroke-width="1.5" stroke-dasharray="2.6 2.2"/></svg><span class="tt">Selected, AI item · Draft press release for launch day</span><span class="tag att" style="background:var(--it-semantic-bg-surface)">Who?</span><span class="dt">10 Dec</span></div>
+    <div class="tr"><svg class="st" viewBox="0 0 18 18"><circle cx="9" cy="9" r="7.75" fill="none" stroke="var(--it-semantic-status-ready)" stroke-width="1.5"/></svg><span class="tt">Suggested owner · Write product FAQ for support team</span><span class="av sug" style="background:var(--it-color-avatar-plum)">TB</span><span class="dt">7 Dec</span></div>
+    <div class="tr"><svg class="st" viewBox="0 0 18 18"><circle cx="9" cy="9" r="7.75" fill="none" stroke="var(--it-semantic-status-blocked)" stroke-width="1.5"/><path d="M5.5 9h7" stroke="var(--it-semantic-status-blocked)" stroke-width="2" stroke-linecap="round"/></svg><span class="tt">Blocked and overdue · Pay venue deposit</span><span class="av" style="background:var(--it-color-avatar-slate)">PS</span><span class="dt overdue">● 27 Nov</span></div>
+    <div class="tr done"><svg class="st" viewBox="0 0 18 18"><circle cx="9" cy="9" r="9" fill="var(--it-semantic-status-completed)"/><path d="M5.5 9.2 7.9 11.5 12.6 6.6" fill="none" stroke="#fff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg><span class="tt">Completed · Book launch venue</span><span class="av" style="background:var(--it-color-avatar-slate)">PS</span><span class="dt">20 Nov</span></div>
+    <div class="tr focus" style="margin-top:6px"><svg class="st" viewBox="0 0 18 18"><circle cx="9" cy="9" r="7.75" fill="none" stroke="var(--it-semantic-status-ready)" stroke-width="1.5"/></svg><span class="tt">Keyboard focus</span><span class="av" style="background:var(--it-color-avatar-clay)">AO</span><span class="dt">4 Dec</span></div>
+  </div>
+  <p class="cap" style="margin-top:10px">New rule from this phase: selection is neutral for confirmed items and dusk only for unconfirmed AI items. This keeps violet meaning "AI".</p>
+
+  <h2 class="sec">Controls</h2>
+  <div class="grid g2" style="margin-top:16px">
+    <div class="panel">
+      <h3 class="sub" style="margin-top:0">Buttons</h3>
+      <div class="row wrapx" style="margin-bottom:14px"><button class="btn primary">Publish plan</button><button class="btn primary hover">Hover</button><button class="btn primary focus">Focus</button><button class="btn primary"><span class="spin"></span>Publishing</button></div>
+      <div class="row wrapx" style="margin-bottom:14px"><button class="btn">Edit</button><button class="btn ghost">Dismiss</button><button class="btn ghost hover">Ghost hover</button><button class="btn danger">Delete project</button></div>
+      <div class="row wrapx"><button class="btn ai"><span class="dot" style="background:#fff"></span>Generate plan</button><button class="btn sm">Small</button><button class="btn">Medium</button><button class="btn lg">Large</button></div>
+      <p class="cap" style="margin:14px 0 0">One primary per screen. The AI button appears only when the AI will do work. Destructive actions are never red filled buttons.</p>
+    </div>
+    <div class="panel">
+      <h3 class="sub" style="margin-top:0">Fields</h3>
+      <div class="grid g2">
+        <div class="field"><label>Project name</label><div class="fbox ph">Northwind spring launch</div><div class="help">Default: tonal fill, no stroke</div></div>
+        <div class="field"><label>Project name</label><div class="fbox focused">Northwind spring|</div><div class="help">Focus: surface + ink ring</div></div>
+        <div class="field"><label>Target date</label><div class="fbox err">31 Feb</div><div class="help err">That date doesn't exist. Pick a date in the calendar.</div></div>
+        <div class="field"><label>Owner</label><div class="fbox"><span style="flex:1">Priya Shah</span><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="m6 9 6 6 6-6"/></svg></div><div class="help">Select</div></div>
+      </div>
+    </div>
+    <div class="panel">
+      <h3 class="sub" style="margin-top:0">Tags and confidence</h3>
+      <div class="row wrapx"><span class="tag">Neutral</span><span class="tag ai"><span class="dot"></span>AI draft</span><span class="tag att">Needs confirmation</span><span class="tag att">Unclear in source</span><span class="tag ok">Ready</span><span class="tag bad">Failed</span><span class="tag inv">All 14</span></div>
+      <p class="cap" style="margin:12px 0 0">Confidence is shown with labels, never percentages (PRD 8.2).</p>
+    </div>
+    <div class="panel">
+      <h3 class="sub" style="margin-top:0">Segmented control and tabs</h3>
+      <div class="seg"><span class="on">Upload</span><span>Paste text</span><span>Record</span></div>
+      <div class="row tabs" style="gap:4px;margin-top:14px"><span class="on">Overview</span><span>Workstreams</span><span>Tasks <span class="tag" style="height:18px;padding:0 6px">14</span></span><span>Timeline</span><span>Sources</span><span>Activity</span></div>
+    </div>
+  </div>
+
+  <h2 class="sec">Patterns</h2>
+  <div class="grid g2" style="margin-top:16px">
+    <div class="panel">
+      <h3 class="sub" style="margin-top:0">Attention band</h3>
+      <div class="band"><div class="row"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="var(--it-semantic-feedback-attention-fg)" stroke-width="1.5"><circle cx="12" cy="12" r="10"/><path d="M9.1 9a3 3 0 0 1 5.8 1c0 2-3 3-3 3M12 17h.01"/></svg><span style="flex:1"><b>Who owns the press release?</b> <span class="muted">Without an owner it may slip.</span></span><button class="btn sm" style="background:var(--it-semantic-bg-surface)">Assign</button><button class="btn sm ghost">Dismiss</button></div></div>
+      <h3 class="sub">AI summary</h3>
+      <p style="font:var(--it-typography-style-reading);color:var(--it-semantic-text-secondary);margin:0;max-width:620px">Launch the spring range on <b style="color:var(--it-semantic-text-primary);font-weight:600">Tue 15 Dec</b>. Messaging has to land first. <span style="color:var(--it-semantic-ai-text);background:linear-gradient(transparent 62%,var(--it-semantic-ai-tint) 62%)">Sales enablement looks under-resourced.</span> <span class="cap">AI summary from 2 sources</span></p>
+    </div>
+    <div class="panel" style="background:var(--it-semantic-bg-canvas)">
+      <h3 class="sub" style="margin-top:0">Floating bar, toast, tooltip</h3>
+      <div class="fbar"><span class="row" style="gap:8px"><span class="dot" style="background:var(--it-semantic-ai-on-dark)"></span><b>4</b>&nbsp;to confirm</span><span style="color:var(--it-semantic-text-inverse-muted)">2 questions · 8 ready</span><button class="btn sm" style="background:rgba(255,255,255,.12);color:#fff">Review next</button><button class="btn sm" style="background:#fff;color:var(--it-semantic-text-primary)">Publish plan</button></div>
+      <div style="margin-top:18px" class="row"><span class="toast">Plan published to 6 people <button class="btn sm" style="background:rgba(255,255,255,.12);color:#fff">Undo</button></span><span class="tip">Suggested by AI, not assigned</span></div>
+    </div>
+    <div class="panel" style="background:var(--it-semantic-bg-canvas)">
+      <h3 class="sub" style="margin-top:0">Menu and command hints</h3>
+      <div class="menu"><div><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M12 20h9M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4Z"/></svg>Rename<span class="kbd">R</span></div><div class="h"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>Duplicate<span class="kbd">⌘ D</span></div><div style="margin-top:8px;color:var(--it-semantic-action-danger-fg)"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M3 6h18M8 6V4h8v2M19 6l-1 14H6L5 6"/></svg>Discard draft</div></div>
+    </div>
+    <div class="panel">
+      <h3 class="sub" style="margin-top:0">Loading and processing</h3>
+      <div class="row" style="margin-bottom:12px"><span class="dot"></span><span class="cap">Reading Launch brief v3.pdf…</span></div>
+      <div class="row"><div class="bar" style="flex:1"><i style="width:64%"></i></div><span class="cap tnum">Transcribing · 27 of 42 min</span></div>
+      <div style="display:grid;gap:8px;margin-top:16px"><div class="sk" style="width:60%"></div><div class="sk"></div><div class="sk" style="width:80%"></div></div>
+    </div>
+  </div>
+
+  <h3 class="sub">Focus moment and empty state</h3>
+  <div style="border-radius:var(--it-radius-xl);overflow:hidden;background:var(--it-atmosphere-warm);height:320px;display:flex;align-items:center;justify-content:center">
+    <div style="width:440px;background:var(--it-semantic-bg-glass-light);backdrop-filter:blur(var(--it-blur-glass));-webkit-backdrop-filter:blur(var(--it-blur-glass));border-radius:var(--it-radius-2xl);padding:28px;box-shadow:var(--it-elevation-focus-card);text-align:center">
+      <div style="font:var(--it-typography-style-title3);margin-bottom:6px">Start your first project</div>
+      <p style="margin:0 0 18px;color:var(--it-semantic-text-secondary);font:var(--it-typography-style-body-sm)">Add a brief, a meeting recording or your notes. Intellitask turns it into a plan you can review.</p>
+      <button class="btn ai"><span class="dot" style="background:#fff"></span>Create with Intelligence</button>
+    </div>
+  </div>
+</div>
+</body>
+</html>
