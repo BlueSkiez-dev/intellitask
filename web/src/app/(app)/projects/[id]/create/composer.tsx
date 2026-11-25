@@ -6,6 +6,7 @@ import { useRouter } from "next/navigation";
 import { Upload, Type, Mic, FileText, X, Plus, Check, Folder, AlertCircle, ClipboardType } from "lucide-react";
 import { createClient } from "@/lib/supabase/client";
 import { checkFile, extensionOf } from "@/lib/sources";
+import type { GenerateEvent } from "@/app/api/projects/[id]/generate/route";
 
 type Item = {
   localId: string;
@@ -20,6 +21,24 @@ type Item = {
 type Mode = "upload" | "paste" | "record";
 
 const icon = { size: 16, strokeWidth: 1.5, "aria-hidden": true } as const;
+
+const trimName = (n: string) => n.replace(/(…|\.\.\.)$/, "");
+
+/** Plain-language progress for each streamed generation event. */
+function progressText(e: GenerateEvent): string {
+  if (e.type !== "progress") return "";
+  switch (e.stage) {
+    case "reading":
+      return `Reading ${trimName(e.source)}…`;
+    case "analysing":
+      return e.mode === "changes" ? `Comparing with the ${e.existing} tasks already in this project…` : "Finding the work, owners and dates…";
+    case "drafting":
+      if (e.count === 0) return e.mode === "changes" ? "Working out what's new or different…" : "Shaping the plan…";
+      return e.mode === "changes" ? `Drafting changes · ${e.count} so far…` : `Drafting tasks · ${e.count} so far…`;
+    case "saving":
+      return "Checking owners and dates, then saving the draft…";
+  }
+}
 
 function bytes(n: number) {
   if (n < 1024) return `${n} B`;
@@ -112,27 +131,41 @@ export function Composer(props: { projectId: string; projectName: string; userId
     }
     setError(null);
     setPhase("generating");
-    const steps = [...ready.map((r) => `Reading ${r.name}…`), "Finding the work, owners and dates…", "Checking what's unclear…"];
-    let i = 0;
-    setProgress(steps[0]);
-    const timer = setInterval(() => {
-      i = Math.min(i + 1, steps.length - 1);
-      setProgress(steps[i]);
-    }, 6000);
+    setProgress(`Preparing ${ready.length === 1 ? trimName(ready[0].name) : `${ready.length} sources`}…`);
     try {
       const res = await fetch(`/api/projects/${projectId}/generate`, {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({ sourceIds: ready.map((r) => r.sourceId), context: context.trim() || null }),
       });
-      const body = await res.json().catch(() => ({}));
-      if (!res.ok) throw new Error(body.error ?? "Plan generation failed. Try again.");
-      router.push(body.kind === "changes" ? `/projects/${projectId}/changes/${body.proposalId}` : `/projects/${projectId}/review/${body.proposalId}`);
+      if (!res.ok || !res.body) {
+        const body = await res.json().catch(() => ({}));
+        throw new Error(body.error ?? "Plan generation failed. Try again.");
+      }
+      // The server streams one JSON event per line (see GenerateEvent in the generate route).
+      const reader = res.body.pipeThrough(new TextDecoderStream()).getReader();
+      let buffer = "";
+      let done: GenerateEvent | null = null;
+      for (;;) {
+        const { value, done: end } = await reader.read();
+        if (end) break;
+        buffer += value;
+        const lines = buffer.split("\n");
+        buffer = lines.pop() ?? "";
+        for (const line of lines) {
+          if (!line.trim()) continue;
+          const e = JSON.parse(line) as GenerateEvent;
+          if (e.type === "error") throw new Error(e.error);
+          if (e.type === "done") done = e;
+          else setProgress(progressText(e));
+        }
+      }
+      if (!done || done.type !== "done") throw new Error("The connection closed before the plan was ready. Try again.");
+      setProgress("Opening your draft…");
+      router.push(done.kind === "changes" ? `/projects/${projectId}/changes/${done.proposalId}` : `/projects/${projectId}/review/${done.proposalId}`);
     } catch (e) {
       setError(e instanceof Error ? e.message : "Plan generation failed. Try again.");
       setPhase("idle");
-    } finally {
-      clearInterval(timer);
     }
   }
 
@@ -162,7 +195,7 @@ export function Composer(props: { projectId: string; projectName: string; userId
               <i />
             </div>
             <p className="it-caption" style={{ margin: "var(--it-space-3) 0 0" }}>
-              This usually takes under a minute. You&apos;ll review everything before anyone sees it.
+              This can take a minute or two. You&apos;ll review everything before anyone sees it.
             </p>
           </div>
         ) : (

@@ -38,16 +38,39 @@ export async function setTaskStatus(projectId: string, taskId: string, status: S
   return { ok: true };
 }
 
-export async function setTaskFields(projectId: string, taskId: string, fields: { due_date?: string | null; completion_note?: string | null; status_reason?: string | null }) {
+const isoDate = (v: string | null | undefined) => (v && /^\d{4}-\d{2}-\d{2}$/.test(v) && !Number.isNaN(Date.parse(v)) ? v : null);
+
+export async function setTaskFields(
+  projectId: string,
+  taskId: string,
+  fields: { due_date?: string | null; start_date?: string | null; is_milestone?: boolean; completion_note?: string | null; status_reason?: string | null },
+) {
   const supabase = await createClient();
   const patch: Record<string, unknown> = {};
-  if ("due_date" in fields) patch.due_date = fields.due_date && /^\d{4}-\d{2}-\d{2}$/.test(fields.due_date) ? fields.due_date : null;
+  if ("due_date" in fields) patch.due_date = isoDate(fields.due_date);
+  if ("start_date" in fields) patch.start_date = isoDate(fields.start_date);
+  if ("is_milestone" in fields) patch.is_milestone = !!fields.is_milestone;
   if ("completion_note" in fields) patch.completion_note = fields.completion_note?.trim() || null;
   if ("status_reason" in fields) patch.status_reason = fields.status_reason?.trim() || null;
   const { error } = await supabase.from("tasks").update(patch).eq("id", taskId).eq("project_id", projectId);
   revalidatePath(`/projects/${projectId}`);
   revalidatePath("/focus");
+  revalidatePath("/timeline");
   return { ok: !error };
+}
+
+/** Moves a task on the Timeline (PRD TIM-01): updates the task itself, so history follows. */
+export async function setTaskDates(projectId: string, taskId: string, start: string | null, due: string | null): Promise<{ ok: boolean; error?: string }> {
+  const s = isoDate(start);
+  const d = isoDate(due);
+  if (s && d && s > d) return { ok: false, error: "The start date must be on or before the due date." };
+  const supabase = await createClient();
+  const { data, error } = await supabase.from("tasks").update({ start_date: s, due_date: d }).eq("id", taskId).eq("project_id", projectId).select("id");
+  if (error || !data?.length) return { ok: false, error: "Couldn't change the dates. You may not have edit access." };
+  revalidatePath(`/projects/${projectId}`);
+  revalidatePath("/focus");
+  revalidatePath("/timeline");
+  return { ok: true };
 }
 
 export type TaskDetail = {
@@ -68,7 +91,7 @@ export type TaskDetail = {
     depends_on: { id: string; title: string; status: Status }[];
   };
   timeline: (
-    | { kind: "comment"; id: string; at: string; author: string | null; body: string; mentions: string[] }
+    | { kind: "comment"; id: string; at: string; author: string | null; body: string; mentions: string[]; edited: boolean }
     | { kind: "event"; id: string; at: string; actor: string | null; actorKind: string; type: string; payload: Record<string, unknown> }
   )[];
 };
@@ -85,7 +108,7 @@ export async function getTaskDetail(projectId: string, taskId: string): Promise<
   const [{ data: source }, { data: deps }, { data: comments }, { data: events }] = await Promise.all([
     t.source_id ? supabase.from("sources").select("name").eq("id", t.source_id).single() : Promise.resolve({ data: null }),
     supabase.from("task_dependencies").select("predecessor_id, tasks!task_dependencies_predecessor_id_fkey(id, title, status)").eq("successor_id", taskId),
-    supabase.from("task_comments").select("id, author_id, body, mentions, created_at").eq("task_id", taskId).order("created_at"),
+    supabase.from("task_comments").select("id, author_id, body, mentions, created_at, edited_at").eq("task_id", taskId).order("created_at"),
     supabase.from("activity_events").select("id, actor_id, actor_kind, event_type, payload, created_at").eq("task_id", taskId).neq("event_type", "comment_added").order("created_at"),
   ]);
   return {
@@ -96,7 +119,7 @@ export async function getTaskDetail(projectId: string, taskId: string): Promise<
       depends_on: (deps ?? []).map((d) => d.tasks as unknown as { id: string; title: string; status: Status }).filter(Boolean),
     },
     timeline: [
-      ...(comments ?? []).map((c) => ({ kind: "comment" as const, id: c.id, at: c.created_at, author: c.author_id, body: c.body, mentions: c.mentions ?? [] })),
+      ...(comments ?? []).map((c) => ({ kind: "comment" as const, id: c.id, at: c.created_at, author: c.author_id, body: c.body, mentions: c.mentions ?? [], edited: !!c.edited_at })),
       ...(events ?? []).map((e) => ({ kind: "event" as const, id: String(e.id), at: e.created_at, actor: e.actor_id, actorKind: e.actor_kind, type: e.event_type, payload: (e.payload ?? {}) as Record<string, unknown> })),
     ].sort((a, b) => a.at.localeCompare(b.at)),
   };
@@ -118,6 +141,24 @@ export async function addComment(projectId: string, taskId: string, body: string
     .from("task_comments")
     .insert({ task_id: taskId, project_id: projectId, author_id: user.id, body: text, mentions: [...new Set(mentions)].filter((m) => allowed.has(m)) });
   if (error) return { ok: false, error: "Couldn't post the comment. You may not have edit access." };
+  return { ok: true };
+}
+
+/** Edits the author's own comment (PRD COL-01). RLS and a trigger allow only text and mentions to change. */
+export async function editComment(projectId: string, commentId: string, body: string, mentions: string[]): Promise<{ ok: boolean; error?: string }> {
+  const text = body.trim();
+  if (!text) return { ok: false, error: "A comment can't be empty. Delete it instead." };
+  if (text.length > 5000) return { ok: false, error: "Keep comments under 5,000 characters." };
+  const supabase = await createClient();
+  const { data, error } = await supabase.from("task_comments").update({ body: text, mentions: [...new Set(mentions)] }).eq("id", commentId).eq("project_id", projectId).select("id");
+  if (error || !data?.length) return { ok: false, error: "Couldn't save the edit. You can only edit your own comments." };
+  return { ok: true };
+}
+
+export async function deleteComment(projectId: string, commentId: string): Promise<{ ok: boolean; error?: string }> {
+  const supabase = await createClient();
+  const { data, error } = await supabase.from("task_comments").delete().eq("id", commentId).eq("project_id", projectId).select("id");
+  if (error || !data?.length) return { ok: false, error: "Couldn't delete the comment. You can only delete your own comments." };
   return { ok: true };
 }
 

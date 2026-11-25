@@ -29,6 +29,7 @@ export async function generateChanges(opts: {
   members: Member[];
   context: string | null;
   today: string;
+  onText?: (snapshot: string) => void;
 }): Promise<{ changes: ChangeSet; model: string }> {
   const plan = opts.existing
     .map((t) => `- task_id: ${t.id} | ${t.title} | status: ${t.status} | owner: ${t.owner ?? "unassigned"} | due: ${t.due_date ?? "none"} | workstream: ${t.workstream ?? "none"}${t.description ? ` | ${t.description}` : ""}`)
@@ -38,6 +39,7 @@ export async function generateChanges(opts: {
     system: SYSTEM,
     schema: ChangeSetSchema,
     effort: "medium",
+    onText: opts.onText,
     content: [
       ...sourceBlocks(opts.sources),
       {

@@ -2,13 +2,27 @@
 
 import { useRef, useState, useTransition } from "react";
 import { Avatar } from "@/components/status";
-import { addComment } from "./actions";
+import { addComment, editComment } from "./actions";
 
 type Member = { id: string; name: string };
 
-/** Comment box with @mentions (PRD COL-02). Suggestions only include people with access to the project. */
-export function CommentComposer({ projectId, taskId, members, onPosted }: { projectId: string; taskId: string; members: Member[]; onPosted: () => void }) {
-  const [body, setBody] = useState("");
+/** Comment box with @mentions (PRD COL-02). Suggestions only include people with access to the project. With `edit`, it edits an existing comment in place. */
+export function CommentComposer({
+  projectId,
+  taskId,
+  members,
+  onPosted,
+  edit,
+  onCancel,
+}: {
+  projectId: string;
+  taskId: string;
+  members: Member[];
+  onPosted: () => void;
+  edit?: { commentId: string; body: string };
+  onCancel?: () => void;
+}) {
+  const [body, setBody] = useState(edit?.body ?? "");
   const [query, setQuery] = useState<string | null>(null);
   const [active, setActive] = useState(0);
   const [error, setError] = useState<string | null>(null);
@@ -43,9 +57,9 @@ export function CommentComposer({ projectId, taskId, members, onPosted }: { proj
     const mentions = members.filter((m) => body.includes(`@${m.name}`)).map((m) => m.id);
     setError(null);
     start(async () => {
-      const r = await addComment(projectId, taskId, body, mentions);
+      const r = edit ? await editComment(projectId, edit.commentId, body, mentions) : await addComment(projectId, taskId, body, mentions);
       if (!r.ok) return setError(r.error ?? "Couldn't post the comment.");
-      setBody("");
+      if (!edit) setBody("");
       onPosted();
     });
   }
@@ -73,11 +87,12 @@ export function CommentComposer({ projectId, taskId, members, onPosted }: { proj
           ))}
         </div>
       )}
-      <label className="sr-only" htmlFor={`c-${taskId}`}>
-        Comment
+      <label className="sr-only" htmlFor={edit ? `e-${edit.commentId}` : `c-${taskId}`}>
+        {edit ? "Edit comment" : "Comment"}
       </label>
       <textarea
-        id={`c-${taskId}`}
+        id={edit ? `e-${edit.commentId}` : `c-${taskId}`}
+        autoFocus={!!edit}
         ref={ref}
         className="it-input"
         style={{ minHeight: 72 }}
@@ -98,6 +113,7 @@ export function CommentComposer({ projectId, taskId, members, onPosted }: { proj
             } else if (e.key === "Escape") setQuery(null);
             return;
           }
+          if (e.key === "Escape" && onCancel) onCancel();
           if (e.key === "Enter" && (e.metaKey || e.ctrlKey)) submit();
         }}
       />
@@ -108,12 +124,19 @@ export function CommentComposer({ projectId, taskId, members, onPosted }: { proj
       )}
       <div className="it-row-flex" style={{ justifyContent: "space-between", marginTop: "var(--it-space-2)" }}>
         <span className="it-caption">
-          <span className="it-kbd">Ctrl</span> <span className="it-kbd">Enter</span> to post
+          <span className="it-kbd">Ctrl</span> <span className="it-kbd">Enter</span> to {edit ? "save" : "post"}
         </span>
-        <button className="it-btn it-btn--sm it-btn--primary" onClick={submit} aria-busy={pending} disabled={pending}>
-          {pending && <span className="it-spinner" />}
-          Comment
-        </button>
+        <span className="it-row-flex">
+          {onCancel && (
+            <button className="it-btn it-btn--sm it-btn--ghost" onClick={onCancel} disabled={pending}>
+              Cancel
+            </button>
+          )}
+          <button className="it-btn it-btn--sm it-btn--primary" onClick={submit} aria-busy={pending} disabled={pending}>
+            {pending && <span className="it-spinner" />}
+            {edit ? "Save" : "Comment"}
+          </button>
+        </span>
       </div>
     </div>
   );

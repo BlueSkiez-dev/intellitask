@@ -2,11 +2,15 @@ import "server-only";
 import { cache } from "react";
 import { redirect } from "next/navigation";
 import { connection } from "next/server";
+import { cookies } from "next/headers";
 import { createClient } from "@/lib/supabase/server";
 
 export type Member = { id: string; name: string; role: string };
 
-/** Signed-in user, their profile and their first workspace. Redirects when either is missing. */
+/** Cookie holding the workspace the person last chose. Only an id; membership is checked on every read. */
+export const WORKSPACE_COOKIE = "it_workspace";
+
+/** Signed-in user, their profile and their current workspace (the one they chose, else their first). */
 export const getSession = cache(async () => {
   // Everything behind sign-in is per-user, so render at request time.
   await connection();
@@ -21,9 +25,11 @@ export const getSession = cache(async () => {
     supabase.from("workspace_members").select("workspace_id, role, workspaces(id, name)").eq("user_id", user.id).order("created_at"),
   ]);
 
-  const first = memberships?.[0];
-  const workspace = first?.workspaces as unknown as { id: string; name: string } | undefined;
-  return { supabase, user, profile, workspace: workspace ?? null, role: first?.role ?? null };
+  const all = (memberships ?? []).map((m) => ({ ...(m.workspaces as unknown as { id: string; name: string }), role: m.role as string }));
+  const chosen = (await cookies()).get(WORKSPACE_COOKIE)?.value;
+  const current = all.find((w) => w.id === chosen) ?? all[0];
+  const workspace = current ? { id: current.id, name: current.name } : null;
+  return { supabase, user, profile, workspace, role: current?.role ?? null, workspaces: all };
 });
 
 export const requireWorkspace = cache(async () => {

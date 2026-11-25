@@ -7,10 +7,10 @@ import { StatusRing, Avatar, formatShortDate, STATUS_LABEL, type TaskStatus } fr
 import { StatusMenu } from "@/components/status-menu";
 import { TaskOwner } from "./task-owner";
 import { CommentComposer } from "./comment-composer";
-import { setTaskStatus, setTaskFields, getTaskDetail, type TaskDetail } from "./actions";
+import { setTaskStatus, setTaskFields, getTaskDetail, deleteComment, type TaskDetail } from "./actions";
 
 type Member = { id: string; name: string };
-type Task = { id: string; title: string; status: TaskStatus; owner_id: string | null; due_date: string | null; workstream_id: string | null; status_reason: string | null };
+type Task = { id: string; title: string; status: TaskStatus; owner_id: string | null; due_date: string | null; start_date: string | null; is_milestone: boolean; workstream_id: string | null; status_reason: string | null };
 type Workstream = { id: string; name: string };
 
 const icon = { size: 14, strokeWidth: 1.5, "aria-hidden": true } as const;
@@ -24,8 +24,9 @@ export function ProjectTasks(props: {
   canEdit: boolean;
   today: string;
   initialTaskId?: string | null;
+  me: string;
 }) {
-  const { projectId, workstreams, tasks, members, projectMemberIds, canEdit, today, initialTaskId } = props;
+  const { projectId, workstreams, tasks, members, projectMemberIds, canEdit, today, initialTaskId, me } = props;
   const router = useRouter();
   const [selected, setSelected] = useState<string | null>(initialTaskId ?? null);
   const [optimistic, setOptimistic] = useOptimistic(tasks, (state, patch: { id: string; status: TaskStatus }) => state.map((t) => (t.id === patch.id ? { ...t, status: patch.status } : t)));
@@ -82,6 +83,7 @@ export function ProjectTasks(props: {
                     >
                       <StatusMenu status={t.status} disabled={!canEdit} onSelect={(s) => changeStatus(t, s)} />
                       <span className="it-row__title">{t.title}</span>
+                      {t.is_milestone && <span className="it-tag">Milestone</span>}
                       {(t.status === "blocked" || t.status === "waiting") && t.status_reason && (
                         <span className="it-tag it-tag--attention" style={{ maxWidth: 220, overflow: "hidden", textOverflow: "ellipsis" }} title={t.status_reason}>
                           {t.status_reason}
@@ -112,6 +114,7 @@ export function ProjectTasks(props: {
           canEdit={canEdit}
           ownerName={nameOf(selectedTask.owner_id)}
           refreshKey={refreshKey}
+          me={me}
           askReason={reasonFor?.id === selectedTask.id ? reasonFor.status : null}
           onReasonDone={() => setReasonFor(null)}
           onStatus={(s) => changeStatus(selectedTask, s)}
@@ -142,12 +145,15 @@ function TaskPanel(props: {
   onStatus: (s: TaskStatus) => void;
   onClose: () => void;
   onChanged: () => void;
+  me: string;
 }) {
-  const { projectId, task, members, projectMemberIds, canEdit, refreshKey, askReason, onReasonDone, onStatus, onClose, onChanged } = props;
+  const { me, projectId, task, members, projectMemberIds, canEdit, refreshKey, askReason, onReasonDone, onStatus, onClose, onChanged } = props;
   const [detail, setDetail] = useState<TaskDetail | null>(null);
   const [reason, setReason] = useState("");
   const [note, setNote] = useState<string | null>(null);
   const [saving, start] = useTransition();
+  const [editingId, setEditingId] = useState<string | null>(null);
+  const [confirmId, setConfirmId] = useState<string | null>(null);
 
   useEffect(() => {
     let live = true;
@@ -247,6 +253,24 @@ function TaskPanel(props: {
           </dd>
         </div>
         <div>
+          <dt>Start</dt>
+          <dd>
+            {canEdit ? (
+              <input
+                type="date"
+                className="it-input"
+                aria-label="Start date"
+                style={{ height: 30, width: 150, padding: "0 var(--it-space-2)" }}
+                defaultValue={task.start_date ?? ""}
+                max={task.due_date ?? undefined}
+                onChange={(e) => setTaskFields(projectId, task.id, { start_date: e.target.value || null }).then(onChanged)}
+              />
+            ) : (
+              formatShortDate(task.start_date) || "Not set"
+            )}
+          </dd>
+        </div>
+        <div>
           <dt>Due</dt>
           <dd>
             {canEdit ? (
@@ -260,6 +284,25 @@ function TaskPanel(props: {
               />
             ) : (
               formatShortDate(task.due_date) || "Not set"
+            )}
+          </dd>
+        </div>
+        <div>
+          <dt>Milestone</dt>
+          <dd>
+            {canEdit ? (
+              <label className="it-row-flex" style={{ gap: 6, cursor: "pointer" }}>
+                <input
+                  type="checkbox"
+                  defaultChecked={task.is_milestone}
+                  onChange={(e) => setTaskFields(projectId, task.id, { is_milestone: e.target.checked }).then(onChanged)}
+                />
+                <span className="it-body-sm">Show as a milestone</span>
+              </label>
+            ) : task.is_milestone ? (
+              "Yes"
+            ) : (
+              "No"
             )}
           </dd>
         </div>
@@ -310,10 +353,60 @@ function TaskPanel(props: {
             <div key={item.id} className="it-comment">
               <Avatar id={item.author ?? "x"} name={nameOf(item.author)} />
               <div className="it-comment__body">
-                <div className="it-caption">
-                  <b style={{ color: "var(--it-semantic-text-primary)", fontWeight: 600 }}>{nameOf(item.author)}</b> · {timeAgo(item.at)}
+                <div className="it-caption it-comment__meta">
+                  <span>
+                    <b style={{ color: "var(--it-semantic-text-primary)", fontWeight: 600 }}>{nameOf(item.author)}</b> · {timeAgo(item.at)}
+                    {item.edited && " · edited"}
+                  </span>
+                  {item.author === me && editingId !== item.id && confirmId !== item.id && (
+                    <span className="it-comment__actions">
+                      <button className="it-btn it-btn--ghost it-btn--xs" onClick={() => setEditingId(item.id)}>
+                        Edit
+                      </button>
+                      <button className="it-btn it-btn--ghost it-btn--xs" onClick={() => setConfirmId(item.id)}>
+                        Delete
+                      </button>
+                    </span>
+                  )}
                 </div>
-                <p className="it-comment__text">{renderMentions(item.body, members)}</p>
+                {editingId === item.id ? (
+                  <CommentComposer
+                    projectId={projectId}
+                    taskId={task.id}
+                    members={members.filter((m) => projectMemberIds.includes(m.id))}
+                    edit={{ commentId: item.id, body: item.body }}
+                    onCancel={() => setEditingId(null)}
+                    onPosted={() => {
+                      setEditingId(null);
+                      onChanged();
+                    }}
+                  />
+                ) : (
+                  <p className="it-comment__text">{renderMentions(item.body, members)}</p>
+                )}
+                {confirmId === item.id && (
+                  <div className="it-comment__confirm" role="alert">
+                    <span>Delete this comment? This can&apos;t be undone.</span>
+                    <span className="it-row-flex">
+                      <button className="it-btn it-btn--ghost it-btn--sm" onClick={() => setConfirmId(null)} disabled={saving}>
+                        Cancel
+                      </button>
+                      <button
+                        className="it-btn it-btn--danger it-btn--sm"
+                        disabled={saving}
+                        onClick={() =>
+                          start(async () => {
+                            await deleteComment(projectId, item.id);
+                            setConfirmId(null);
+                            onChanged();
+                          })
+                        }
+                      >
+                        Delete
+                      </button>
+                    </span>
+                  </div>
+                )}
               </div>
             </div>
           ) : (
@@ -334,7 +427,7 @@ function TaskPanel(props: {
 
 function eventIcon(type: string) {
   if (type === "task_assigned") return <UserRound {...icon} />;
-  if (type === "task_due_changed") return <CalendarClock {...icon} />;
+  if (type === "task_due_changed" || type === "task_start_changed" || type === "task_milestone_changed") return <CalendarClock {...icon} />;
   if (type === "task_status_changed") return <ArrowRightLeft {...icon} />;
   return <Sparkles {...icon} />;
 }
@@ -348,6 +441,10 @@ function describeEvent(type: string, p: Record<string, unknown>, nameOf: (id: st
       return `moved it to ${statusName(p.to)}${p.reason ? `: ${p.reason}` : ""}`;
     case "task_due_changed":
       return p.to ? `set the due date to ${formatShortDate(p.to as string)}` : "cleared the due date";
+    case "task_start_changed":
+      return p.to ? `set the start date to ${formatShortDate(p.to as string)}` : "cleared the start date";
+    case "task_milestone_changed":
+      return p.to ? "marked it as a milestone" : "unmarked it as a milestone";
     default:
       return type.replace(/_/g, " ");
   }

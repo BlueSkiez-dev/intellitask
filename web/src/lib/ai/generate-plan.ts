@@ -1,7 +1,7 @@
 import "server-only";
-import Anthropic from "@anthropic-ai/sdk";
-import { betaZodOutputFormat } from "@anthropic-ai/sdk/helpers/beta/zod";
+import type Anthropic from "@anthropic-ai/sdk";
 import { PlanSchema, type GeneratedPlan } from "@/lib/plan";
+import { callStructured } from "@/lib/ai/claude";
 
 export const PLAN_MODEL = "claude-opus-5-5";
 
@@ -37,8 +37,8 @@ export async function generatePlan(opts: {
   sources: SourceInput[];
   members: Member[];
   today: string;
+  onText?: (snapshot: string) => void;
 }): Promise<{ plan: GeneratedPlan; model: string }> {
-  const client = new Anthropic();
 
   const content: Anthropic.Beta.BetaContentBlockParam[] = [];
   for (const s of opts.sources) {
@@ -68,29 +68,8 @@ export async function generatePlan(opts: {
       .join("\n\n"),
   });
 
-  let response;
-  try {
-    response = await client.beta.messages.parse({
-      model: PLAN_MODEL,
-      max_tokens: 16000,
-      betas: ["server-side-fallback-2026-07-01"],
-      fallbacks: "default",
-      system: SYSTEM,
-      output_config: { effort: "medium", format: betaZodOutputFormat(PlanSchema) },
-      messages: [{ role: "user", content }],
-    });
-  } catch (error) {
-    if (error instanceof Anthropic.AuthenticationError) throw new PlanGenerationError("The Anthropic API key was rejected. Check ANTHROPIC_API_KEY in web/.env.local.");
-    if (error instanceof Anthropic.RateLimitError) throw new PlanGenerationError("The AI service is busy right now. Try again in a minute.");
-    if (error instanceof Anthropic.BadRequestError) throw new PlanGenerationError("The sources couldn't be processed. A file may be too large or unreadable.");
-    if (error instanceof Anthropic.APIError) throw new PlanGenerationError(`The AI service returned an error (${error.status}). Try again.`);
-    throw new PlanGenerationError("Couldn't reach the AI service. Check your connection and try again.");
-  }
-
-  if (response.stop_reason === "refusal") throw new PlanGenerationError("The AI declined to process these sources. Try different material.");
-  if (response.stop_reason === "max_tokens") throw new PlanGenerationError("The sources produced more work than fits in one plan. Try fewer sources at a time.");
-  if (!response.parsed_output) throw new PlanGenerationError("The AI returned a plan that couldn't be read. Try again.");
-  return { plan: response.parsed_output, model: response.model };
+  const { data, model } = await callStructured({ system: SYSTEM, schema: PlanSchema, effort: "medium", content, onText: opts.onText });
+  return { plan: data, model };
 }
 
 /** Removes anything the model referenced that doesn't exist: unknown member ids, unknown sources, broken dependencies. */

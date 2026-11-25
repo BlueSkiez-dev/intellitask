@@ -273,6 +273,7 @@ export function ReviewWorkspace(props: {
                           <DraftRing confirmed={t.confirmed} />
                         </button>
                         <span className="it-row__title">{t.title}</span>
+                        {t.milestone && <span className="it-tag">Milestone</span>}
                         <OwnerMenu
                           members={members}
                           ownerId={ownerName ? t.owner.member_id : null}

@@ -1,0 +1,538 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Intellitask — Timeline proposal (slice 5)</title>
+<link href="https://fonts.googleapis.com/css2?family=Literata:opsz,wght@7..72,400;7..72,500;7..72,600&family=Instrument+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* GENERATED FILE: do not edit.
+ * Source: design-system/intellitask.design-system.json (v1.5.0)
+ * Regenerate: node design-system/build-css.mjs
+ */
+:root {
+  --it-color-neutral-0: #FFFFFF;
+  --it-color-neutral-25: #F6F5F2;
+  --it-color-neutral-50: #EFEDE8;
+  --it-color-neutral-75: #ECEAE5;
+  --it-color-neutral-100: #E7E4DE;
+  --it-color-neutral-300: #A3A1A8;
+  --it-color-neutral-400: #838188;
+  --it-color-neutral-500: #6B6970;
+  --it-color-neutral-700: #47454D;
+  --it-color-neutral-800: #2E2D33;
+  --it-color-neutral-900: #1B1A1F;
+  --it-color-dusk-50: #EEEAF6;
+  --it-color-dusk-100: #D9D1EC;
+  --it-color-dusk-200: #C9BCF0;
+  --it-color-dusk-500: #5B4B8A;
+  --it-color-dusk-600: #4D3F78;
+  --it-color-dusk-800: #3D3266;
+  --it-color-dusk-900: #241C46;
+  --it-color-amber-50: #F6ECD9;
+  --it-color-amber-700: #8A5A12;
+  --it-color-green-50: #E4EFE8;
+  --it-color-green-700: #2F6B4F;
+  --it-color-red-50: #F7E4E1;
+  --it-color-red-700: #A3372F;
+  --it-color-avatar-clay: #C9785B;
+  --it-color-avatar-sage: #5E8C7A;
+  --it-color-avatar-slate: #7A88B8;
+  --it-color-avatar-plum: #8E6F9E;
+  --it-color-avatar-ochre: #B08A3E;
+  --it-color-avatar-teal: #4F8A8B;
+  --it-semantic-bg-canvas: var(--it-color-neutral-25);
+  --it-semantic-bg-sunken: var(--it-color-neutral-50);
+  --it-semantic-bg-sunken-strong: var(--it-color-neutral-100);
+  --it-semantic-bg-surface: var(--it-color-neutral-0);
+  --it-semantic-bg-hover: var(--it-color-neutral-75);
+  --it-semantic-bg-selected: var(--it-color-neutral-100);
+  --it-semantic-bg-selected-ai: var(--it-color-dusk-50);
+  --it-semantic-bg-inverse: var(--it-color-neutral-900);
+  --it-semantic-bg-glass-light: rgba(255,255,255,0.80);
+  --it-semantic-bg-glass-dark: rgba(22,18,40,0.62);
+  --it-semantic-bg-scrim: rgba(27,26,31,0.40);
+  --it-semantic-text-primary: var(--it-color-neutral-900);
+  --it-semantic-text-secondary: var(--it-color-neutral-700);
+  --it-semantic-text-muted: var(--it-color-neutral-500);
+  --it-semantic-text-disabled: var(--it-color-neutral-300);
+  --it-semantic-text-inverse: var(--it-color-neutral-0);
+  --it-semantic-text-inverse-muted: rgba(255,255,255,0.66);
+  --it-semantic-text-ai: var(--it-color-dusk-800);
+  --it-semantic-text-link: var(--it-color-neutral-900);
+  --it-semantic-action-primary-bg: var(--it-color-neutral-900);
+  --it-semantic-action-primary-bg-hover: var(--it-color-neutral-800);
+  --it-semantic-action-primary-fg: var(--it-color-neutral-0);
+  --it-semantic-action-secondary-bg: var(--it-color-neutral-50);
+  --it-semantic-action-secondary-bg-hover: var(--it-color-neutral-100);
+  --it-semantic-action-secondary-fg: var(--it-color-neutral-900);
+  --it-semantic-action-ghost-bg-hover: var(--it-color-neutral-75);
+  --it-semantic-action-ghost-fg: var(--it-color-neutral-700);
+  --it-semantic-action-ai-bg: var(--it-color-dusk-500);
+  --it-semantic-action-ai-bg-hover: var(--it-color-dusk-600);
+  --it-semantic-action-ai-fg: var(--it-color-neutral-0);
+  --it-semantic-action-danger-fg: var(--it-color-red-700);
+  --it-semantic-line-focus: var(--it-color-neutral-900);
+  --it-semantic-line-control: var(--it-color-neutral-400);
+  --it-semantic-line-subtle: rgba(27,26,31,0.08);
+  --it-semantic-ai-solid: var(--it-color-dusk-500);
+  --it-semantic-ai-tint: var(--it-color-dusk-50);
+  --it-semantic-ai-tint-strong: var(--it-color-dusk-100);
+  --it-semantic-ai-text: var(--it-color-dusk-800);
+  --it-semantic-ai-on-dark: var(--it-color-dusk-200);
+  --it-semantic-feedback-attention-bg: var(--it-color-amber-50);
+  --it-semantic-feedback-attention-fg: var(--it-color-amber-700);
+  --it-semantic-feedback-success-bg: var(--it-color-green-50);
+  --it-semantic-feedback-success-fg: var(--it-color-green-700);
+  --it-semantic-feedback-danger-bg: var(--it-color-red-50);
+  --it-semantic-feedback-danger-fg: var(--it-color-red-700);
+  --it-semantic-status-ready: var(--it-color-neutral-400);
+  --it-semantic-status-in-motion: var(--it-color-neutral-900);
+  --it-semantic-status-waiting: var(--it-color-amber-700);
+  --it-semantic-status-blocked: var(--it-color-red-700);
+  --it-semantic-status-in-review: var(--it-color-green-700);
+  --it-semantic-status-completed: var(--it-color-neutral-900);
+  --it-semantic-status-cancelled: var(--it-color-neutral-300);
+  --it-semantic-status-overdue: var(--it-color-red-700);
+  --it-atmosphere-warm: radial-gradient(60% 55% at 78% 92%, rgba(255,214,190,.95) 0%, rgba(255,214,190,0) 60%), radial-gradient(70% 60% at 15% 10%, rgba(92,72,150,.95) 0%, rgba(92,72,150,0) 60%), linear-gradient(165deg,#6B5A9C 0%,#9A7AA8 38%,#CF9DA3 70%,#EBC2AE 100%);
+  --it-atmosphere-cool: radial-gradient(55% 50% at 82% 88%, rgba(186,170,236,.85) 0%, rgba(186,170,236,0) 60%), radial-gradient(60% 60% at 10% 0%, rgba(40,32,82,1) 0%, rgba(40,32,82,0) 70%), linear-gradient(170deg,#2E2756 0%,#4A3D80 45%,#7A68AE 78%,#A996C9 100%);
+  --it-atmosphere-grain-opacity: 0.18;
+  --it-typography-family-serif: Literata, Georgia, serif;
+  --it-typography-family-sans: "Instrument Sans", system-ui, sans-serif;
+  --it-typography-weight-regular: 400;
+  --it-typography-weight-medium: 500;
+  --it-typography-weight-semibold: 600;
+  --it-typography-style-display-size: 40px;
+  --it-typography-style-display-line-height: 1.1;
+  --it-typography-style-display-weight: 500;
+  --it-typography-style-display-tracking: -0.02em;
+  --it-typography-style-display-family: var(--it-typography-family-serif);
+  --it-typography-style-display: 500 var(--it-typography-style-display-size)/1.1 var(--it-typography-family-serif);
+  --it-typography-style-title1-size: 30px;
+  --it-typography-style-title1-line-height: 1.15;
+  --it-typography-style-title1-weight: 500;
+  --it-typography-style-title1-tracking: -0.015em;
+  --it-typography-style-title1-family: var(--it-typography-family-serif);
+  --it-typography-style-title1: 500 var(--it-typography-style-title1-size)/1.15 var(--it-typography-family-serif);
+  --it-typography-style-title2-size: 24px;
+  --it-typography-style-title2-line-height: 1.2;
+  --it-typography-style-title2-weight: 500;
+  --it-typography-style-title2-tracking: -0.01em;
+  --it-typography-style-title2-family: var(--it-typography-family-serif);
+  --it-typography-style-title2: 500 var(--it-typography-style-title2-size)/1.2 var(--it-typography-family-serif);
+  --it-typography-style-title3-size: 20px;
+  --it-typography-style-title3-line-height: 1.25;
+  --it-typography-style-title3-weight: 500;
+  --it-typography-style-title3-tracking: -0.005em;
+  --it-typography-style-title3-family: var(--it-typography-family-serif);
+  --it-typography-style-title3: 500 var(--it-typography-style-title3-size)/1.25 var(--it-typography-family-serif);
+  --it-typography-style-reading-size: 16px;
+  --it-typography-style-reading-line-height: 1.6;
+  --it-typography-style-reading-weight: 400;
+  --it-typography-style-reading-tracking: 0;
+  --it-typography-style-reading-family: var(--it-typography-family-serif);
+  --it-typography-style-reading: 400 var(--it-typography-style-reading-size)/1.6 var(--it-typography-family-serif);
+  --it-typography-style-quote-size: 15px;
+  --it-typography-style-quote-line-height: 1.6;
+  --it-typography-style-quote-weight: 400;
+  --it-typography-style-quote-tracking: 0;
+  --it-typography-style-quote-family: var(--it-typography-family-serif);
+  --it-typography-style-quote: 400 var(--it-typography-style-quote-size)/1.6 var(--it-typography-family-serif);
+  --it-typography-style-body-lg-size: 15px;
+  --it-typography-style-body-lg-line-height: 1.5;
+  --it-typography-style-body-lg-weight: 400;
+  --it-typography-style-body-lg-tracking: 0;
+  --it-typography-style-body-lg-family: var(--it-typography-family-sans);
+  --it-typography-style-body-lg: 400 var(--it-typography-style-body-lg-size)/1.5 var(--it-typography-family-sans);
+  --it-typography-style-body-size: 14.5px;
+  --it-typography-style-body-line-height: 1.45;
+  --it-typography-style-body-weight: 400;
+  --it-typography-style-body-tracking: 0;
+  --it-typography-style-body-family: var(--it-typography-family-sans);
+  --it-typography-style-body: 400 var(--it-typography-style-body-size)/1.45 var(--it-typography-family-sans);
+  --it-typography-style-body-sm-size: 13.5px;
+  --it-typography-style-body-sm-line-height: 1.45;
+  --it-typography-style-body-sm-weight: 400;
+  --it-typography-style-body-sm-tracking: 0;
+  --it-typography-style-body-sm-family: var(--it-typography-family-sans);
+  --it-typography-style-body-sm: 400 var(--it-typography-style-body-sm-size)/1.45 var(--it-typography-family-sans);
+  --it-typography-style-label-size: 13px;
+  --it-typography-style-label-line-height: 1.3;
+  --it-typography-style-label-weight: 500;
+  --it-typography-style-label-tracking: 0;
+  --it-typography-style-label-family: var(--it-typography-family-sans);
+  --it-typography-style-label: 500 var(--it-typography-style-label-size)/1.3 var(--it-typography-family-sans);
+  --it-typography-style-caption-size: 12.5px;
+  --it-typography-style-caption-line-height: 1.4;
+  --it-typography-style-caption-weight: 400;
+  --it-typography-style-caption-tracking: 0;
+  --it-typography-style-caption-family: var(--it-typography-family-sans);
+  --it-typography-style-caption: 400 var(--it-typography-style-caption-size)/1.4 var(--it-typography-family-sans);
+  --it-typography-style-tag-size: 12px;
+  --it-typography-style-tag-line-height: 1.3;
+  --it-typography-style-tag-weight: 500;
+  --it-typography-style-tag-tracking: 0;
+  --it-typography-style-tag-family: var(--it-typography-family-sans);
+  --it-typography-style-tag: 500 var(--it-typography-style-tag-size)/1.3 var(--it-typography-family-sans);
+  --it-space-0: 0px;
+  --it-space-1: 4px;
+  --it-space-2: 8px;
+  --it-space-3: 12px;
+  --it-space-4: 16px;
+  --it-space-5: 20px;
+  --it-space-6: 24px;
+  --it-space-7: 28px;
+  --it-space-8: 32px;
+  --it-space-10: 40px;
+  --it-space-12: 48px;
+  --it-space-16: 64px;
+  --it-space-20: 80px;
+  --it-space-0-5: 2px;
+  --it-space-1-5: 6px;
+  --it-space-2-5: 10px;
+  --it-space-3-5: 14px;
+  --it-layout-sidebar-width: 248px;
+  --it-layout-rail-width: 64px;
+  --it-layout-side-panel-width: 340px;
+  --it-layout-page-padding-x: var(--it-space-8);
+  --it-layout-page-padding-top: var(--it-space-6);
+  --it-layout-section-gap: var(--it-space-7);
+  --it-layout-reading-max-width: 620px;
+  --it-layout-content-max-width: 1120px;
+  --it-layout-focus-card-width: 620px;
+  --it-layout-dialog-width-sm: 420px;
+  --it-layout-dialog-width-md: 560px;
+  --it-layout-row-height-compact: 36px;
+  --it-layout-row-height-default: 44px;
+  --it-layout-row-height-touch: 52px;
+  --it-layout-control-height-sm: 30px;
+  --it-layout-control-height-md: 36px;
+  --it-layout-control-height-lg: 44px;
+  --it-layout-min-target: 24px;
+  --it-radius-none: 0px;
+  --it-radius-xs: 6px;
+  --it-radius-sm: 10px;
+  --it-radius-md: 12px;
+  --it-radius-lg: 14px;
+  --it-radius-xl: 16px;
+  --it-radius-2xl: 20px;
+  --it-radius-3xl: 24px;
+  --it-radius-pill: 999px;
+  --it-radius-round: 50%;
+  --it-border-width-none: 0px;
+  --it-border-width-hairline: 1px;
+  --it-border-width-control: 1.5px;
+  --it-border-width-focus: 2px;
+  --it-focus-ring: 0 0 0 2px var(--it-color-neutral-25), 0 0 0 4px var(--it-color-neutral-900);
+  --it-elevation-flat: none;
+  --it-elevation-lift1: 0 1px 2px rgba(20,16,30,.04), 0 6px 20px rgba(20,16,30,.06);
+  --it-elevation-lift2: 0 2px 6px rgba(20,16,30,.05), 0 16px 40px rgba(20,16,30,.10);
+  --it-elevation-floating: 0 12px 32px rgba(20,16,30,.22);
+  --it-elevation-focus-card: 0 20px 60px rgba(40,20,60,.25);
+  --it-z-index-base: 0;
+  --it-z-index-sticky: 10;
+  --it-z-index-side-panel: 20;
+  --it-z-index-floating-bar: 30;
+  --it-z-index-dropdown: 40;
+  --it-z-index-overlay: 50;
+  --it-z-index-dialog: 60;
+  --it-z-index-toast: 70;
+  --it-z-index-tooltip: 80;
+  --it-blur-glass: 22px;
+  --it-opacity-grain: 0.18;
+  --it-opacity-scrim: 0.4;
+  --it-motion-duration-instant: 80ms;
+  --it-motion-duration-fast: 120ms;
+  --it-motion-duration-base: 180ms;
+  --it-motion-duration-slow: 300ms;
+  --it-motion-duration-cinematic: 520ms;
+  --it-motion-easing-standard: cubic-bezier(0.2, 0, 0, 1);
+  --it-motion-easing-emphasized: cubic-bezier(0.16, 1, 0.3, 1);
+  --it-motion-easing-exit: cubic-bezier(0.4, 0, 1, 1);
+  --it-breakpoints-sm: 640px;
+  --it-breakpoints-md: 768px;
+  --it-breakpoints-lg: 1024px;
+  --it-breakpoints-xl: 1280px;
+  --it-breakpoints-2xl: 1536px;
+}
+
+@media (max-width: 768px) {
+  :root {
+    --it-typography-style-display-size: 32px;
+    --it-typography-style-title1-size: 26px;
+    --it-typography-style-title2-size: 21px;
+    --it-typography-style-body-size: 15px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :root {
+    --it-motion-duration-base: 120ms;
+    --it-motion-duration-slow: 120ms;
+    --it-motion-duration-cinematic: 120ms;
+  }
+}
+
+</style>
+<style>
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--it-semantic-bg-canvas); color: var(--it-semantic-text-primary); font: var(--it-typography-style-body); }
+  .doc { max-width: 1400px; margin: 0 auto; padding: 40px 32px 80px; }
+  .doc > h1 { font: var(--it-typography-style-title1); margin: 0 0 6px; }
+  .lede { font: var(--it-typography-style-reading); color: var(--it-semantic-text-secondary); max-width: 720px; margin: 0 0 28px; }
+
+  .app { display: grid; grid-template-columns: 232px 1fr; background: var(--it-semantic-bg-canvas); border-radius: var(--it-radius-2xl); box-shadow: var(--it-elevation-lift1); overflow: hidden; }
+  .side { background: var(--it-semantic-bg-sunken); padding: 16px 12px; }
+  .ws { display: flex; gap: 10px; align-items: center; font-weight: 600; padding: 4px 6px 16px; }
+  .logo { width: 26px; height: 26px; border-radius: 8px; background: var(--it-semantic-action-primary-bg); color: #fff; display: grid; place-items: center; font-family: var(--it-typography-family-serif); }
+  .nav { display: flex; align-items: center; gap: 10px; height: 36px; padding: 0 10px; border-radius: var(--it-radius-md); color: var(--it-semantic-text-secondary); font-weight: 500; }
+  .nav.on { background: var(--it-semantic-bg-surface); color: var(--it-semantic-text-primary); }
+  .nav i { width: 14px; height: 14px; border: 1.5px solid currentColor; border-radius: 4px; }
+
+  .main { padding: 28px 28px 32px; min-width: 0; }
+  .head { display: flex; align-items: flex-end; justify-content: space-between; gap: 16px; margin-bottom: 18px; }
+  .head h2 { font: var(--it-typography-style-title1); margin: 0; }
+  .head p { margin: 4px 0 0; color: var(--it-semantic-text-secondary); font: var(--it-typography-style-body-sm); }
+  .controls { display: flex; gap: 8px; align-items: center; }
+  .select, .btn { height: 34px; padding: 0 12px; border-radius: var(--it-radius-md); background: var(--it-semantic-action-secondary-bg); display: inline-flex; align-items: center; gap: 8px; font: var(--it-typography-style-label); }
+  .seg { display: inline-flex; background: var(--it-semantic-bg-sunken); border-radius: var(--it-radius-pill); padding: 3px; }
+  .seg span { padding: 5px 12px; border-radius: var(--it-radius-pill); font: var(--it-typography-style-label); color: var(--it-semantic-text-secondary); }
+  .seg span.on { background: var(--it-semantic-bg-surface); color: var(--it-semantic-text-primary); box-shadow: var(--it-elevation-flat); }
+
+  .summary { display: flex; gap: 8px; margin-bottom: 16px; flex-wrap: wrap; }
+  .chip { display: inline-flex; align-items: center; gap: 6px; padding: 5px 10px; border-radius: var(--it-radius-pill); font: var(--it-typography-style-label); }
+  .chip.danger { background: var(--it-semantic-feedback-danger-bg); color: var(--it-semantic-feedback-danger-fg); }
+  .chip.attn { background: var(--it-semantic-feedback-attention-bg); color: var(--it-semantic-feedback-attention-fg); }
+  .chip.muted { background: var(--it-semantic-bg-sunken); color: var(--it-semantic-text-secondary); }
+
+  .board { background: var(--it-semantic-bg-surface); border-radius: var(--it-radius-xl); display: grid; grid-template-columns: 220px 1fr; overflow: hidden; }
+  .labels { border-right: 1px solid var(--it-semantic-line-subtle); }
+  .scroll { overflow-x: auto; }
+  .track-wrap { position: relative; width: 784px; }
+  .dates { height: 44px; display: grid; grid-template-columns: repeat(7, 112px); }
+  .dates div { padding: 14px 10px 0; font: var(--it-typography-style-caption); color: var(--it-semantic-text-muted); }
+  .labels .dates { display: block; padding: 14px 16px 0; font: var(--it-typography-style-caption); color: var(--it-semantic-text-muted); }
+  .grp { height: 36px; display: flex; align-items: center; padding: 0 16px; font: var(--it-typography-style-label); color: var(--it-semantic-text-secondary); }
+  .row { height: 44px; display: flex; align-items: center; gap: 10px; padding: 0 16px; }
+  .row .t { flex: 1; min-width: 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .row.ms .t { font-weight: 500; }
+  .av { width: 22px; height: 22px; border-radius: 50%; display: grid; place-items: center; font: 600 10px/1 var(--it-typography-family-sans); color: #fff; flex: none; }
+  .clay { background: var(--it-color-avatar-clay); } .sage { background: var(--it-color-avatar-sage); } .plum { background: var(--it-color-avatar-plum); } .none { background: transparent; box-shadow: inset 0 0 0 1.5px var(--it-color-neutral-300); }
+
+  .canvas { position: relative; height: 520px; }
+  .weekbg { position: absolute; inset: 0; display: grid; grid-template-columns: repeat(7, 112px); }
+  .weekbg div:nth-child(odd) { background: color-mix(in srgb, var(--it-semantic-bg-sunken) 45%, transparent); }
+  .today { position: absolute; top: -44px; bottom: 0; left: 344px; width: 0; border-left: 1.5px solid var(--it-semantic-text-primary); }
+  .today span { position: absolute; top: 12px; left: -24px; background: var(--it-semantic-text-primary); color: var(--it-semantic-text-inverse); font: var(--it-typography-style-tag); padding: 2px 8px; border-radius: var(--it-radius-pill); white-space: nowrap; }
+
+  .bar { position: absolute; height: 26px; border-radius: var(--it-radius-pill); display: flex; align-items: center; padding: 0 10px; font: var(--it-typography-style-tag); white-space: nowrap; overflow: hidden; cursor: grab; }
+  .bar::after { content: ""; position: absolute; right: 4px; top: 7px; bottom: 7px; width: 3px; border-radius: 2px; background: currentColor; opacity: 0; }
+  .bar:hover::after, .bar.sel::after { opacity: .35; }
+  .s-done { background: var(--it-semantic-status-completed); color: #fff; }
+  .s-motion { background: color-mix(in srgb, var(--it-semantic-status-in-motion) 22%, var(--it-semantic-bg-surface)); color: var(--it-semantic-text-primary); box-shadow: inset 3px 0 0 var(--it-semantic-status-in-motion); }
+  .s-ready { background: var(--it-semantic-bg-sunken-strong); color: var(--it-semantic-text-primary); }
+  .s-waiting { background: color-mix(in srgb, var(--it-semantic-status-waiting) 20%, var(--it-semantic-bg-surface)); color: var(--it-semantic-text-primary); box-shadow: inset 3px 0 0 var(--it-semantic-status-waiting); }
+  .s-review { background: color-mix(in srgb, var(--it-semantic-status-in-review) 20%, var(--it-semantic-bg-surface)); color: var(--it-semantic-text-primary); box-shadow: inset 3px 0 0 var(--it-semantic-status-in-review); }
+  .overdue { background: var(--it-semantic-feedback-danger-bg); color: var(--it-semantic-feedback-danger-fg); box-shadow: inset 0 0 0 1.5px var(--it-semantic-status-overdue); }
+  .conflict { box-shadow: inset 3px 0 0 var(--it-semantic-status-waiting), 0 0 0 1.5px var(--it-semantic-feedback-attention-fg); }
+  .sel { outline: 2px solid var(--it-semantic-line-focus); outline-offset: 2px; }
+  .dot { position: absolute; width: 12px; height: 12px; border-radius: 50%; background: var(--it-semantic-bg-surface); box-shadow: inset 0 0 0 2px var(--it-semantic-text-secondary); }
+  .ms { }
+  .diamond { position: absolute; width: 14px; height: 14px; transform: rotate(45deg); background: var(--it-semantic-text-primary); border-radius: 3px; }
+  .flag { position: absolute; font: var(--it-typography-style-tag); color: var(--it-semantic-text-secondary); white-space: nowrap; }
+  .flag.danger { color: var(--it-semantic-feedback-danger-fg); }
+  .flag.attn { color: var(--it-semantic-feedback-attention-fg); }
+  svg.links { position: absolute; inset: 0; pointer-events: none; overflow: visible; }
+
+  .pop { position: absolute; left: 470px; top: 286px; width: 272px; background: var(--it-semantic-bg-surface); border-radius: var(--it-radius-lg); box-shadow: var(--it-elevation-lift2); padding: 14px; z-index: 3; }
+  .pop h4 { margin: 0 0 2px; font: var(--it-typography-style-label); font-size: 14px; }
+  .pop .cap { font: var(--it-typography-style-caption); color: var(--it-semantic-text-muted); }
+  .pop .fields { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin: 12px 0; }
+  .pop label { font: var(--it-typography-style-caption); color: var(--it-semantic-text-secondary); display: grid; gap: 4px; }
+  .pop .in { height: 32px; border-radius: var(--it-radius-sm); background: var(--it-semantic-bg-sunken); display: flex; align-items: center; padding: 0 10px; font: var(--it-typography-style-body-sm); color: var(--it-semantic-text-primary); }
+  .pop .warn { background: var(--it-semantic-feedback-attention-bg); color: var(--it-semantic-feedback-attention-fg); border-radius: var(--it-radius-sm); padding: 8px 10px; font: var(--it-typography-style-body-sm); margin-bottom: 12px; }
+  .pop .act { display: flex; justify-content: space-between; align-items: center; }
+  .pop .link { font: var(--it-typography-style-label); color: var(--it-semantic-text-link); }
+  .pop .primary { background: var(--it-semantic-action-primary-bg); color: var(--it-semantic-action-primary-fg); height: 30px; padding: 0 12px; border-radius: var(--it-radius-md); display: inline-flex; align-items: center; font: var(--it-typography-style-label); }
+
+  .tray { margin-top: 16px; background: var(--it-semantic-bg-surface); border-radius: var(--it-radius-xl); padding: 14px 16px; }
+  .tray h3 { margin: 0 0 4px; font: var(--it-typography-style-title3); }
+  .tray p { margin: 0 0 10px; font: var(--it-typography-style-body-sm); color: var(--it-semantic-text-secondary); }
+  .tray .row { padding: 0; height: 40px; }
+  .tray .row .set { font: var(--it-typography-style-label); color: var(--it-semantic-text-link); }
+  .tray .row .ws { padding: 0; font: var(--it-typography-style-caption); color: var(--it-semantic-text-muted); font-weight: 400; }
+
+  .legend { display: flex; gap: 18px; flex-wrap: wrap; margin: 14px 0 0; font: var(--it-typography-style-caption); color: var(--it-semantic-text-secondary); }
+  .legend span { display: inline-flex; align-items: center; gap: 6px; }
+  .legend b { display: inline-block; width: 18px; height: 10px; border-radius: 5px; }
+
+  .notes { display: grid; grid-template-columns: repeat(2, 1fr); gap: 16px; margin-top: 36px; }
+  .note { background: var(--it-semantic-bg-surface); border-radius: var(--it-radius-xl); padding: 18px 20px; }
+  .note h3 { margin: 0 0 8px; font: var(--it-typography-style-title3); }
+  .note ul { margin: 0; padding-left: 18px; color: var(--it-semantic-text-secondary); }
+  .note li { margin: 4px 0; }
+  .q { background: var(--it-semantic-bg-sunken); }
+</style>
+</head>
+<body>
+<div class="doc">
+  <h1>Timeline</h1>
+  <p class="lede">Slice 5 proposal. One page that shows when work happens, what it waits on, and where dates don't add up. It follows PRD TIM-01: dates, milestones, dependencies, overdue and conflicting dates easy to tell apart, undated tasks never hidden, and every change made to the task itself.</p>
+
+  <div class="app">
+    <aside class="side">
+      <div class="ws"><span class="logo">N</span>Northwind</div>
+      <div class="nav"><i></i>My Focus</div>
+      <div class="nav"><i></i>Projects</div>
+      <div class="nav"><i></i>Team Pulse</div>
+      <div class="nav"><i></i>All tasks</div>
+      <div class="nav on"><i></i>Timeline</div>
+      <div class="nav"><i></i>People</div>
+      <div class="nav"><i></i>Sources</div>
+    </aside>
+
+    <section class="main">
+      <div class="head">
+        <div>
+          <h2>Timeline</h2>
+          <p>Spring offsite · 9 dated tasks, 2 milestones</p>
+        </div>
+        <div class="controls">
+          <span class="select">Spring offsite ▾</span>
+          <span class="seg"><span class="on">Weeks</span><span>Months</span></span>
+          <span class="btn">Today</span>
+        </div>
+      </div>
+
+      <div class="summary">
+        <span class="chip danger">1 overdue</span>
+        <span class="chip attn">1 date conflict</span>
+        <span class="chip muted">3 without dates</span>
+      </div>
+
+      <div class="board">
+        <div class="labels">
+          <div class="dates">Task</div>
+          <div class="grp">Venue</div>
+          <div class="row"><span class="t">Shortlist venues</span><span class="av sage">SS</span></div>
+          <div class="row"><span class="t">Pay venue deposit</span><span class="av clay">DT</span></div>
+          <div class="row ms"><span class="t">◆ Venue confirmed</span></div>
+          <div class="grp">Programme</div>
+          <div class="row"><span class="t">Draft agenda</span><span class="av clay">DT</span></div>
+          <div class="row"><span class="t">Book speakers</span><span class="av plum">AK</span></div>
+          <div class="row"><span class="t">Print materials</span><span class="av none"></span></div>
+          <div class="grp">Travel</div>
+          <div class="row"><span class="t">Collect travel preferences</span><span class="av sage">SS</span></div>
+          <div class="row"><span class="t">Book flights</span><span class="av sage">SS</span></div>
+          <div class="row ms"><span class="t">◆ Offsite</span></div>
+        </div>
+
+        <div class="scroll">
+          <div class="track-wrap">
+            <div class="dates"><div>4 Nov</div><div>11 Nov</div><div>18 Nov</div><div>25 Nov</div><div>2 Dec</div><div>9 Dec</div><div>16 Dec</div></div>
+            <div class="canvas">
+              <div class="weekbg"><div></div><div></div><div></div><div></div><div></div><div></div><div></div></div>
+              <div class="today"><span>Today</span></div>
+
+              <svg class="links" width="784" height="504">
+                <path d="M272 102 h10 V146 H366" fill="none" stroke="var(--it-color-neutral-300)" stroke-width="1.5"/>
+                <path d="M464 226 h10 V248 H342 V270 h8" fill="none" stroke="var(--it-semantic-feedback-attention-fg)" stroke-width="1.5" stroke-dasharray="4 3"/>
+                <path d="M448 394 h8 V416 H440 V438 h6" fill="none" stroke="var(--it-color-neutral-300)" stroke-width="1.5"/>
+                <path d="M592 438 h10 V482 H662" fill="none" stroke="var(--it-color-neutral-300)" stroke-width="1.5"/>
+              </svg>
+
+              <!-- Venue -->
+              <div class="bar s-done" style="left:0;width:144px;top:45px">Done</div>
+              <div class="bar overdue" style="left:192px;width:80px;top:89px">Due 20 Nov</div>
+              <span class="flag danger" style="left:282px;top:95px">Overdue 5 days</span>
+              <div class="diamond" style="left:369px;top:139px"></div>
+              <span class="flag" style="left:390px;top:139px">27 Nov</span>
+
+              <!-- Programme -->
+              <div class="bar s-motion" style="left:224px;width:240px;top:213px">In motion</div>
+              <div class="bar s-waiting conflict sel" style="left:352px;width:224px;top:257px">Waiting</div>
+              <span class="flag attn" style="left:586px;top:263px">Starts before Draft agenda ends</span>
+              <div class="dot" style="left:642px;top:308px"></div>
+              <span class="flag" style="left:662px;top:307px">Due 14 Dec</span>
+
+              <!-- Travel -->
+              <div class="bar s-review" style="left:304px;width:144px;top:381px">In review</div>
+              <div class="bar s-ready" style="left:448px;width:144px;top:425px">Ready</div>
+              <div class="diamond" style="left:657px;top:475px"></div>
+              <span class="flag" style="left:678px;top:475px">15 Dec</span>
+
+              <div class="pop">
+                <h4>Book speakers</h4>
+                <div class="cap">Programme · Waiting · Amara K.</div>
+                <div class="fields">
+                  <label>Start<span class="in">26 Nov</span></label>
+                  <label>Due<span class="in">9 Dec</span></label>
+                </div>
+                <div class="warn">Starts before <b>Draft agenda</b> is due (2 Dec), which it depends on.</div>
+                <div class="act"><span class="link">Open task</span><span class="primary">Save dates</span></div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="legend">
+        <span><b style="background:var(--it-semantic-status-completed)"></b>Done</span>
+        <span><b style="background:color-mix(in srgb, var(--it-semantic-status-in-motion) 30%, white);box-shadow:inset 3px 0 0 var(--it-semantic-status-in-motion)"></b>Status colour on the left edge</span>
+        <span><b style="background:var(--it-semantic-feedback-danger-bg);box-shadow:inset 0 0 0 1.5px var(--it-semantic-status-overdue)"></b>Overdue</span>
+        <span><b style="box-shadow:0 0 0 1.5px var(--it-semantic-feedback-attention-fg)"></b>Date conflict</span>
+        <span><i style="width:10px;height:10px;border-radius:50%;box-shadow:inset 0 0 0 2px var(--it-semantic-text-secondary);display:inline-block"></i>Due date only</span>
+        <span><i style="width:10px;height:10px;transform:rotate(45deg);background:var(--it-semantic-text-primary);border-radius:2px;display:inline-block"></i>Milestone</span>
+        <span>── depends on</span>
+      </div>
+
+      <div class="tray">
+        <h3>Without dates</h3>
+        <p>These stay in the project's task list too. Give them a date to place them on the timeline.</p>
+        <div class="row"><span class="t">Arrange catering tasting</span><span class="ws">Venue</span><span class="av clay">DT</span><span class="set">Set dates</span></div>
+        <div class="row"><span class="t">Write welcome note</span><span class="ws">Programme</span><span class="av none"></span><span class="set">Set dates</span></div>
+        <div class="row"><span class="t">Confirm dietary needs</span><span class="ws">Travel</span><span class="av sage">SS</span><span class="set">Set dates</span></div>
+      </div>
+    </section>
+  </div>
+
+  <div class="notes">
+    <div class="note">
+      <h3>How it works</h3>
+      <ul>
+        <li><b>One project at a time</b>, picked at the top. It opens on the project you last viewed. Weeks or Months zoom; Today scrolls to the today line.</li>
+        <li><b>Rows follow workstreams</b>, in the same order as the project page. Owner avatar on each row.</li>
+        <li><b>Bars</b> run from start to due date. A task with only a due date is a hollow dot on that day.</li>
+        <li><b>Milestones</b> are diamonds. They're tasks with a milestone flag, so they keep an owner, status and history.</li>
+        <li><b>Dependencies</b> are thin connectors. A connector turns amber and dashed when a task starts before the task it waits on is due.</li>
+        <li><b>Overdue</b> bars use the danger tint and say by how much. Conflicts get an amber outline and a plain-language reason.</li>
+      </ul>
+    </div>
+    <div class="note">
+      <h3>Editing</h3>
+      <ul>
+        <li><b>Drag</b> a bar to move it, or drag its right edge to change the due date. Dates snap to whole days.</li>
+        <li><b>Click</b> a bar for the small date card shown above: exact dates, any conflict explained, and Open task.</li>
+        <li>Every change updates the task itself and lands in its activity history (PRD: no separate schedule).</li>
+        <li>Only people who can edit the project can move bars; others see the same view read-only.</li>
+        <li>On small screens the board becomes a dated list (grouped by week), since dragging isn't practical there.</li>
+      </ul>
+    </div>
+    <div class="note q">
+      <h3>Not included (deliberately)</h3>
+      <ul>
+        <li>No AI on this page. Nothing here is generated, so no dusk colour.</li>
+        <li>No percentages, workload or per-person charts (design system data-viz rules).</li>
+        <li>No automatic rescheduling of dependent tasks; conflicts are shown, people decide.</li>
+      </ul>
+    </div>
+    <div class="note q">
+      <h3>Needs a small database change</h3>
+      <ul>
+        <li>A milestone flag on tasks. The AI plan step can mark milestones it finds in sources (PRD AI-01), and anyone can mark one by hand.</li>
+      </ul>
+    </div>
+  </div>
+</div>
+</body>
+</html>

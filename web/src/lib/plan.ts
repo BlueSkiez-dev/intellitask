@@ -28,6 +28,7 @@ export const TaskSchema = z.object({
     options: z.array(z.string()).describe("For ambiguous dates, the candidate YYYY-MM-DD dates; otherwise empty."),
   }),
   depends_on: z.array(z.string()).describe("Keys of tasks that must finish before this one can proceed."),
+  milestone: z.boolean().describe("true only for a checkpoint the source names as a milestone, launch, deadline event or go/no-go moment (e.g. 'Venue confirmed', 'Offsite day'); false for ordinary work."),
   evidence: EvidenceSchema,
   reasoning: z.string().describe("One sentence explaining why this is a task and how fields were derived, written for the reviewer."),
 });

@@ -15,26 +15,33 @@ export function sourceBlocks(sources: SourceInput[]): Anthropic.Beta.BetaContent
   );
 }
 
-/** One structured-output call with refusal fallback and readable errors. */
+/**
+ * One structured-output call with refusal fallback and readable errors.
+ * Streams, so long answers don't hit HTTP timeouts and callers can report progress:
+ * onText receives the JSON written so far.
+ */
 export async function callStructured<T extends z.ZodType>(opts: {
   system: string;
   content: Anthropic.Beta.BetaContentBlockParam[];
   schema: T;
   effort: "low" | "medium" | "high";
   maxTokens?: number;
+  onText?: (snapshot: string) => void;
 }): Promise<{ data: z.infer<T>; model: string }> {
   const client = new Anthropic();
   let response;
   try {
-    response = await client.beta.messages.parse({
+    const stream = client.beta.messages.stream({
       model: MODEL,
-      max_tokens: opts.maxTokens ?? 16000,
+      max_tokens: opts.maxTokens ?? 32000,
       betas: ["server-side-fallback-2026-07-01"],
       fallbacks: "default",
       system: opts.system,
       output_config: { effort: opts.effort, format: betaZodOutputFormat(opts.schema) },
       messages: [{ role: "user", content: opts.content }],
     });
+    if (opts.onText) stream.on("text", (_delta, snapshot) => opts.onText!(snapshot));
+    response = await stream.finalMessage();
   } catch (error) {
     if (error instanceof Anthropic.AuthenticationError) throw new PlanGenerationError("The Anthropic API key was rejected. Check ANTHROPIC_API_KEY in web/.env.local.");
     if (error instanceof Anthropic.RateLimitError) throw new PlanGenerationError("The AI service is busy right now. Try again in a minute.");

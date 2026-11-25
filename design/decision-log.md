@@ -7,7 +7,7 @@
 | 3. Concept exploration | ✅ Concept A selected, with B's task rows |
 | 4. Direction refinement | ✅ Direction approved (24 Nov 2026) |
 | 5. Design system | ✅ Approved v1.0.0 (24 Nov 2026) |
-| 6. Implementation | ⏳ Slices 1–4 done (source-to-plan; execute and collaborate; team visibility; change proposals and AI Q&A) |
+| 6. Implementation | ⏳ Slices 1–5 and most of 7 done (source-to-plan; execute and collaborate; team visibility; change proposals and AI Q&A; Timeline and speed; workspace switcher and comment editing). Email notifications wait on an email provider decision; slice 6 (more source types) deferred by the product owner |
 
 ## Confirmed preferences (Phase 2, batch 1, 24 Nov 2026)
 - **Top 3 references: Superlist, Manus, Linear.**
@@ -155,12 +155,28 @@ _(All Phase 2 questions are resolved; see the sections above.)_
   3. Grant the Vercel GitHub app access to the repo for auto-deploys (`vercel git connect` failed without it).
 - ⚠️ The deployed app uses the same Supabase project as local development, including the two test accounts. Before real users: create a separate production Supabase project, or delete the test accounts.
 
+### Slice 5 delivered: Timeline and speed (25 Nov 2026)
+- **Order agreed with the product owner:** slice 5 (Timeline and speed), then slice 7 (team polish). Slice 6 (audio, XLSX, PPTX, PDFs in Ask) is a later update.
+- **Timeline design approved** (design/07-timeline.html) with these decisions: one project at a time with a picker; drag and click editing; a milestone flag on tasks.
+- **Timeline** (PRD TIM-01): bars, due-date dots and milestone diamonds by workstream; dependency connectors; overdue and date-conflict marking with plain-language reasons; summary chips; Weeks/Months zoom; drag to move or resize, plus a date card for exact dates; an undated tray with Set dates; a week list on phones. Every change updates the task and is logged.
+- **Milestones:** migration `0007` adds `tasks.is_milestone`, logs start-date and milestone changes, and lets plan publishing carry the AI's milestone flag (the plan schema now asks for one). The task panel has Start, Due and a milestone checkbox; rows and plan review show a Milestone tag. The project page has a Timeline button.
+- **Speed:**
+  - Plan and change generation now stream. The composer shows real progress (which source is being read, how many tasks or changes are drafted so far) instead of timed messages. A follow-up note against a 6-task project took about 30 seconds.
+  - Signed-in pages are partially prerendered: the layout no longer blocks on the session (the sidebar streams in behind Suspense), and a page skeleton shows within about 60 ms of a click. Locally a full page then arrives in about 3 seconds, most of it database round trips.
+  - Vercel functions are pinned to Dublin (`dub1`, `web/vercel.json`) to sit next to the Supabase database in eu-west-1.
+- Verified in the browser: setting dates, dragging a bar's edge (database and history checked), conflict detection, milestone toggle, Months zoom, the phone layout, a real streamed change analysis, and skeleton timing on a production build.
+- **Design system v1.6.0** documents the Timeline and milestones.
+
+### Slice 7 (part 1) delivered: team polish (25 Nov 2026)
+- **Workspace switcher** (PRD WS-01): the sidebar workspace header opens a menu of the person's workspaces plus "New workspace". The current workspace comes from a cookie holding only its id, checked against membership on every request (else the first workspace). Creating a workspace or accepting an invite switches to it. My Focus is now scoped to the current workspace; notifications stay personal across workspaces.
+- **Comment edit and delete** (PRD COL-01): authors can edit or delete their own comments. Migration `0008` adds a guard trigger (only text and mentions can change; `edited_at` is set; mentions are limited to project members; newly mentioned people are notified) and a delete policy for authors. This also closed a gap: the earlier update policy would have let an author move a comment to another task.
+- **Verified in the browser:** post, edit ("· edited" shown), delete with inline confirmation; create a second workspace ("Switcher Test" on the test account), switch back, and check that projects and My Focus follow the workspace.
+- **Email notifications not built yet:** they need an email provider (for example Resend or Postmark) and a verified sending domain. That is the product owner's decision.
+- **Design system v1.7.0** documents the switcher and comment actions.
+
 ### Known gaps and follow-ups
 - Audio transcription, XLSX and PPTX need a speech-to-text provider or parser decision (PRD SRC-01 and SRC-04 MUST items). The Record tab says so honestly.
 - The composer doesn't yet list sources added in an earlier visit.
-- Timeline is the only remaining placeholder page.
-- Users in several workspaces always see their first one (no workspace switcher yet).
-- Comments can't be edited or deleted in the UI yet (the database allows authors to). Email notifications are not built (in-app only).
-- Streaming signed-in pages with Suspense (performance).
+- Email notifications are not built (in-app only); they need an email provider decision.
 - Before real users: set up custom SMTP in Supabase. The built-in sender is for testing only, so confirmation emails may not arrive. (On 24 Nov 2026 the user's own account was confirmed manually at their request.)
 - **User action:** turn on leaked-password protection in Supabase (Auth settings). The security advisor flags it.

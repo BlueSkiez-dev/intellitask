@@ -5,6 +5,7 @@ import type { TaskStatus } from "@/components/status";
 import { ProjectTasks } from "./project-tasks";
 import { MembersDialog } from "./members-dialog";
 import { AskPanel } from "./ask-panel";
+import { RememberProject } from "@/components/remember-project";
 
 export default async function ProjectPage({ params, searchParams }: { params: Promise<{ id: string }>; searchParams: Promise<{ published?: string; task?: string; applied?: string }> }) {
   const { id } = await params;
@@ -16,7 +17,7 @@ export default async function ProjectPage({ params, searchParams }: { params: Pr
 
   const [{ data: workstreams }, { data: tasks }, { data: drafts }, members] = await Promise.all([
     supabase.from("workstreams").select("id, name, sort_order").eq("project_id", id).order("sort_order"),
-    supabase.from("tasks").select("id, title, status, owner_id, due_date, workstream_id, sort_order, origin, status_reason").eq("project_id", id).order("sort_order"),
+    supabase.from("tasks").select("id, title, status, owner_id, due_date, start_date, is_milestone, workstream_id, sort_order, origin, status_reason").eq("project_id", id).order("sort_order"),
     supabase.from("ai_proposals").select("id, kind, status, created_at").eq("project_id", id).in("status", ["draft", "generating"]).order("created_at", { ascending: false }),
     getWorkspaceMembers(workspace.id),
   ]);
@@ -53,6 +54,7 @@ export default async function ProjectPage({ params, searchParams }: { params: Pr
 
   return (
     <main className="it-page">
+      <RememberProject id={id} />
       <div className="it-page-head">
         <h1 className="it-title1">{project.name}</h1>
         <span style={{ marginLeft: "auto" }}>
@@ -64,6 +66,9 @@ export default async function ProjectPage({ params, searchParams }: { params: Pr
             me={user.id}
           />
         </span>
+        <Link href={`/timeline?project=${id}`} className="it-btn">
+          Timeline
+        </Link>
         <AskPanel projectId={id} projectName={project.name} />
         <Link href={`/projects/${id}/create`} className="it-btn">
           <span className="it-ai-dot" aria-hidden="true" />
@@ -96,12 +101,13 @@ export default async function ProjectPage({ params, searchParams }: { params: Pr
       <ProjectTasks
         projectId={id}
         workstreams={(workstreams ?? []).map((w) => ({ id: w.id, name: w.name }))}
-        tasks={(tasks ?? []).map((t) => ({ id: t.id, title: t.title, status: t.status as TaskStatus, owner_id: t.owner_id, due_date: t.due_date, workstream_id: t.workstream_id, status_reason: t.status_reason }))}
+        tasks={(tasks ?? []).map((t) => ({ id: t.id, title: t.title, status: t.status as TaskStatus, owner_id: t.owner_id, due_date: t.due_date, start_date: t.start_date, is_milestone: t.is_milestone, workstream_id: t.workstream_id, status_reason: t.status_reason }))}
         members={memberList}
         projectMemberIds={(pm ?? []).map((m) => m.user_id)}
         canEdit={!!canEdit}
         today={today}
         initialTaskId={focusTask ?? null}
+        me={user.id}
       />
       {applied && (
         <div className="it-toast" role="status">

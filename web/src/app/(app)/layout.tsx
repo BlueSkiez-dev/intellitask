@@ -1,20 +1,27 @@
+import { Suspense } from "react";
 import { requireWorkspace, getProjects } from "@/lib/data";
 import { Sidebar } from "@/components/sidebar";
 
-// Every signed-in page reads the session, so it renders at request time.
-// Streaming behind <Suspense> (Next.js "authentication with Cache Components") is a later optimisation.
+// The shell renders at once; everything that reads the session streams in behind <Suspense>
+// (Next.js "authentication with Cache Components"), so navigating shows the page skeleton immediately.
 export const instant = false;
 
-export default async function AppLayout({ children }: { children: React.ReactNode }) {
-  const { workspace, supabase, user, profile } = await requireWorkspace();
+export default function AppLayout({ children }: { children: React.ReactNode }) {
+  return (
+    <div className="it-shell">
+      <Suspense fallback={<nav className="it-sidebar" aria-label="Main" aria-busy="true" />}>
+        <SidebarLoader />
+      </Suspense>
+      <div className="it-main">{children}</div>
+    </div>
+  );
+}
+
+async function SidebarLoader() {
+  const { workspace, workspaces, supabase, user, profile } = await requireWorkspace();
   const [projects, { count: unread }] = await Promise.all([
     getProjects(workspace.id),
     supabase.from("notifications").select("id", { count: "exact", head: true }).eq("user_id", user.id).is("read_at", null),
   ]);
-  return (
-    <div className="it-shell">
-      <Sidebar workspaceName={workspace.name} projects={projects} unread={unread ?? 0} me={{ id: user.id, name: profile?.display_name || user.email || "You" }} />
-      <div className="it-main">{children}</div>
-    </div>
-  );
+  return <Sidebar workspace={workspace} workspaces={workspaces} projects={projects} unread={unread ?? 0} me={{ id: user.id, name: profile?.display_name || user.email || "You" }} />;
 }

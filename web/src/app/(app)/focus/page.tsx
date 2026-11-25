@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { requireWorkspace } from "@/lib/data";
+import { requireWorkspace, getProjects } from "@/lib/data";
 import type { TaskStatus } from "@/components/status";
 import { FocusList, type FocusTask } from "./focus-list";
 import { focusWindow } from "@/lib/dates";
@@ -8,11 +8,14 @@ export const metadata = { title: "My Focus · Intellitask" };
 export const instant = false;
 
 export default async function FocusPage() {
-  const { supabase, user, profile } = await requireWorkspace();
+  const { supabase, user, profile, workspace } = await requireWorkspace();
+  // Scoped to the current workspace (people in several workspaces switch between them).
+  const projectIds = (await getProjects(workspace.id)).map((p) => p.id);
   const { data } = await supabase
     .from("tasks")
     .select("id, title, status, due_date, status_reason, project_id, completed_at, projects(name, color)")
     .eq("owner_id", user.id)
+    .in("project_id", projectIds.length ? projectIds : ["00000000-0000-0000-0000-000000000000"])
     .order("due_date", { ascending: true, nullsFirst: false });
 
   const { today, weekOut, weekAgo } = focusWindow();

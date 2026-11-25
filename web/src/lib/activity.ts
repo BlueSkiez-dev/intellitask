@@ -36,6 +36,10 @@ export function describeEvent(type: string, p: Record<string, unknown>, nameOf: 
       return p.to ? `assigned ${t} to ${nameOf(p.to as string)}` : `removed the owner of ${t}`;
     case "task_due_changed":
       return p.to ? `set ${t} due ${shortDate(String(p.to))}` : `cleared the due date of ${t}`;
+    case "task_start_changed":
+      return p.to ? `set ${t} to start ${shortDate(String(p.to))}` : `cleared the start date of ${t}`;
+    case "task_milestone_changed":
+      return p.to ? `marked ${t} as a milestone` : `unmarked ${t} as a milestone`;
     case "comment_added":
       return `commented on ${t}`;
     case "plan_published":

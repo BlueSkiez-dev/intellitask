@@ -5,6 +5,7 @@ import { usePathname } from "next/navigation";
 import { Target, Folder, Activity, ListChecks, CalendarRange, Users, FileStack, Plus, Bell, LogOut, type LucideIcon } from "lucide-react";
 import { Avatar } from "@/components/status";
 import { signOut } from "@/app/(app)/account-actions";
+import { WorkspaceSwitcher } from "@/components/workspace-switcher";
 
 const NAV: { href: string; label: string; icon: LucideIcon }[] = [
   { href: "/focus", label: "My Focus", icon: Target },
@@ -17,16 +18,11 @@ const NAV: { href: string; label: string; icon: LucideIcon }[] = [
   { href: "/notifications", label: "Notifications", icon: Bell },
 ];
 
-export function Sidebar({ workspaceName, projects, unread, me }: { workspaceName: string; projects: { id: string; name: string; color: string }[]; unread: number; me: { id: string; name: string } }) {
+export function Sidebar({ workspace, workspaces, projects, unread, me }: { workspace: { id: string; name: string }; workspaces: { id: string; name: string; role: string }[]; projects: { id: string; name: string; color: string }[]; unread: number; me: { id: string; name: string } }) {
   const pathname = usePathname();
   return (
     <nav className="it-sidebar" aria-label="Main">
-      <div className="it-ws">
-        <span className="it-ws__logo" aria-hidden="true">
-          {workspaceName.charAt(0).toUpperCase()}
-        </span>
-        <span className="it-ws__name">{workspaceName}</span>
-      </div>
+      <WorkspaceSwitcher current={workspace} workspaces={workspaces} />
       {NAV.map(({ href, label, icon: Icon }) => {
         const active = href === "/projects" ? pathname === "/projects" : pathname.startsWith(href);
         return (

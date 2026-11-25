@@ -3,8 +3,8 @@
   "$description": "Intellitask design system: the single source of truth for all design and implementation work. Token values use the W3C Design Tokens (DTCG) format; aliases use {path.to.token}. CSS and framework tokens are generated from this file (see build-css.mjs). Do not edit the generated files.",
   "meta": {
     "name": "Intellitask Design System",
-    "version": "1.5.0",
-    "status": "Approved 2026-11-25 (v1.5.0: slice 4 patterns: change review, Ask panel)",
+    "version": "1.7.0",
+    "status": "Approved 2026-11-25 (v1.7.0: slice 7: workspace switcher, comment edit and delete)",
     "updated": "2026-11-24",
     "direction": "Quiet ledger, refined (approved 2026-11-24)",
     "themes": [
@@ -1052,7 +1052,11 @@
       },
       "workspaceSwitcher": {
         "logoTile": "26px, radius 8px, ink bg, Literata initial",
-        "label": "semibold body"
+        "label": "semibold body",
+        "trigger": "The sidebar workspace header (logo tile + name) is a button with a muted chevrons icon; hover and open states use bg.hover.",
+        "menu": "Left-aligned menu: one menuitemradio per workspace (20px logo tile, name, check on the current one), then 'New workspace' in secondary text. Escape or an outside click closes it.",
+        "behaviour": "Switching opens My Focus in the chosen workspace. The choice is remembered per browser; membership is checked on every request. Accepting an invite or creating a workspace switches to it. Notifications stay personal across workspaces.",
+        "approved": "2026-11-25 (slice 7)"
       },
       "item": {
         "height": "36px",
@@ -1584,7 +1588,9 @@
       "layout": "One chronological activity list per task: comments (avatar, name, relative time, body) interleaved with system events (16px line icon + caption sentence).",
       "composer": "Field shell, 72px min height. Typing @ opens a mention menu anchored above the field, limited to project members; arrow keys and Enter pick. Ctrl/Cmd+Enter posts.",
       "mentions": "Rendered in text.primary at weight 600. Mentioned people are notified.",
-      "approved": "2026-11-25 (slice 2)"
+      "approved": "2026-11-25 (slice 2)",
+      "ownActions": "On the author's own comments, ghost xs 'Edit' and 'Delete' buttons appear on hover or focus (always visible on touch). Edit swaps the text for the composer in place (Save / Cancel, Ctrl+Enter, Escape). Delete asks inline in a danger-tint strip: 'Delete this comment? This can't be undone.' Edited comments show '· edited' after the time.",
+      "rules": "Only the author can edit or delete. Only the text and mentions can change; people newly mentioned in an edit are notified."
     },
     "invite": {
       "page": "Full-screen warm focus moment with a solid card: \"Join {workspace}\", who invited which email and with what role, one primary Accept button. Unavailable invites explain why in the same card.",
@@ -1628,7 +1634,19 @@
       "composer": "Field with an AI icon-button (arrow up) inside; Enter sends, Shift+Enter adds a line.",
       "rules": "Answers use only data the asker can see (queries run under their own permissions). No performance judgements of people. Conversation is kept for the open panel only, not stored.",
       "approved": "2026-11-25 (slice 4)"
-    }
+    },
+    "timeline": {
+      "reference": "design/07-timeline.html (approved 2026-11-25)",
+      "layout": "One project at a time, chosen with a picker (opens on ?project=, else the project last viewed, else the first). Summary chips: overdue (danger), date conflicts (attention), without dates (neutral, links to the tray). Weeks or Months zoom (segmented) and a Today button.",
+      "board": "Surface card: 240px label column (workstream group headers in label style, task rows 44px with owner avatar or an empty ring) and a horizontally scrolling track. Alternate weeks banded in canvas at 55% opacity; ink today line with a pill label.",
+      "marks": "Bars (pill, 26px) run start to due: completed is solid ink; other statuses are a tint with the status colour as a 3px left edge. A task with one date is a 14px hollow dot; milestones are 16px ink diamonds. Overdue uses the danger tint and outline and says by how much; a date conflict (a task starting before something it depends on is due) gets an attention outline, a dashed attention connector and a plain-language reason. Dependencies are 1.5px neutral elbow connectors.",
+      "editing": "Editors drag a bar to move it and drag its right edge to change the due date (whole days). Clicking or pressing Enter opens a date card (lift2): exact start and due inputs, conflict and overdue explanations, Open task, Save dates. Changes update the task itself and its history; viewers see the same view read-only.",
+      "undated": "A 'Without dates' tray lists every undated task, with a Set dates control, so nothing is silently left off (PRD TIM-01).",
+      "mobile": "Under 768px the board becomes a dated list grouped by week.",
+      "rules": "No AI on this page, so no dusk. No percentages, workload or per-person charts. Conflicts are shown, never auto-rescheduled.",
+      "approved": "2026-11-25 (slice 5)"
+    },
+    "taskPanelDates": "Task panel shows Start, Due and a 'Show as a milestone' checkbox; milestone tasks show a neutral 'Milestone' tag in task rows and plan review. Approved 2026-11-25 (slice 5)."
   },
   "principles": {
     "color": [
