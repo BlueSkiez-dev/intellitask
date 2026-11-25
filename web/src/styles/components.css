@@ -454,3 +454,9 @@ button.it-ws:hover, button.it-ws[aria-expanded="true"] { background: var(--it-se
 .it-email-settings__row { display: flex; align-items: flex-start; gap: var(--it-space-2-5); padding: var(--it-space-2); border-radius: var(--it-radius-sm); cursor: pointer; }
 .it-email-settings__row:hover { background: var(--it-semantic-bg-hover); }
 .it-email-settings__row input { margin-top: 3px; }
+
+/* ---------- Sign in with Google (design system: auth.google) ---------- */
+.it-btn-google { width: 100%; background: var(--it-semantic-bg-surface); color: var(--it-semantic-text-primary); box-shadow: inset 0 0 0 1px var(--it-semantic-line-control); gap: var(--it-space-2-5); }
+.it-btn-google:hover { background: var(--it-semantic-bg-hover); }
+.it-or { display: flex; align-items: center; gap: var(--it-space-3); color: var(--it-semantic-text-muted); font: var(--it-typography-style-caption); }
+.it-or::before, .it-or::after { content: ""; flex: 1; border-top: 1px solid var(--it-semantic-line-subtle); }

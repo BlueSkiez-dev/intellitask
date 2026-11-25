@@ -3,8 +3,8 @@
   "$description": "Intellitask design system: the single source of truth for all design and implementation work. Token values use the W3C Design Tokens (DTCG) format; aliases use {path.to.token}. CSS and framework tokens are generated from this file (see build-css.mjs). Do not edit the generated files.",
   "meta": {
     "name": "Intellitask Design System",
-    "version": "1.8.0",
-    "status": "Approved 2026-11-25 (v1.8.0: email settings and email layout)",
+    "version": "1.9.0",
+    "status": "Approved 2026-11-25 (v1.9.0: Continue with Google)",
     "updated": "2026-11-24",
     "direction": "Quiet ledger, refined (approved 2026-11-24)",
     "themes": [
@@ -1651,6 +1651,10 @@
       "emailSettings": "Ghost 'Email settings' button (mail icon) in the Notifications header opens a 320px menu: 'Email me about', a note that everything stays in Notifications, four checkbox rows (label + caption hint), and a status line (Saving… / Saved / email not switched on). Changes save immediately.",
       "email": "One calm email layout: small serif 'Intellitask' line, Literata title (the event sentence), a muted context line, one ink pill button, and a muted footer explaining why it was sent with a link to change settings. Hex values mirror the tokens because email clients can't read CSS variables.",
       "emailRules": "Defaults: assignments and mentions on, status changes and comments off. In-app notifications are always on. Each notification is emailed at most once."
+    },
+    "auth": {
+      "google": "Sign-in card: a full-width lg secondary button 'Continue with Google' with Google's multicolour G mark (required by Google's branding guidelines) above the email form, then a hairline divider captioned 'or with email'. The same card serves sign-in and sign-up. A failed or cancelled Google sign-in returns to the card with a plain-language alert.",
+      "approvedGoogle": "2026-11-25"
     }
   },
   "principles": {

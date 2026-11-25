@@ -183,6 +183,12 @@ _(All Phase 2 questions are resolved; see the sections above.)_
 - **Verified locally:** the email settings menu saves to the database. End-to-end sending can only be checked after the key is added.
 - **Design system v1.8.0** documents the email settings and the email layout.
 
+### Google sign-in (25 Nov 2026)
+- **Why:** the product owner wants people to sign up and get going the way they do with Notion or ClickUp. "Continue with Google" skips passwords and confirmation emails (which the built-in Supabase sender delivers unreliably).
+- **Built:** the button on the sign-in and sign-up card; the OAuth round trip through `/auth/callback`, which keeps `?next=` so invite links still work; a readable error when Google sign-in is cancelled or fails; and migration `0010`, so new profiles take Google's name.
+- **Owner actions:** create an OAuth client in Google Cloud, then turn on the Google provider in Supabase with its client ID and secret.
+- **Self-serve today:** anyone who signs up gets their own workspace and can use everything. Joining a colleague's workspace still needs an invite; "join by company domain" is a possible next step.
+
 ### Known gaps and follow-ups
 - Audio transcription, XLSX and PPTX need a speech-to-text provider or parser decision (PRD SRC-01 and SRC-04 MUST items). The Record tab says so honestly.
 - The composer doesn't yet list sources added in an earlier visit.
