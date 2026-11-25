@@ -1,12 +1,10 @@
 import { headers } from "next/headers";
 import { requireWorkspace, getWorkspaceMembers } from "@/lib/data";
-import { Avatar } from "@/components/status";
 import { InvitePanel } from "./invite-panel";
+import { MemberList } from "./member-list";
 
 export const metadata = { title: "People · Intellitask" };
 export const instant = false;
-
-const ROLE_LABEL: Record<string, string> = { owner: "Owner", admin: "Admin", member: "Member", guest: "Guest" };
 
 export default async function PeoplePage() {
   const { supabase, workspace, role, user } = await requireWorkspace();
@@ -34,18 +32,7 @@ export default async function PeoplePage() {
       </p>
 
       <div style={{ display: "grid", gridTemplateColumns: isAdmin ? "minmax(0, 1fr) 380px" : "minmax(0, 1fr)", gap: "var(--it-space-8)", alignItems: "start" }}>
-        <section aria-label="Members">
-          {members.map((m) => (
-            <div key={m.id} className="it-row" style={{ cursor: "default" }}>
-              <Avatar id={m.id} name={m.name} size="md" />
-              <span className="it-row__title">
-                {m.name}
-                {m.id === user.id && <span className="it-muted"> · you</span>}
-              </span>
-              <span className="it-tag">{ROLE_LABEL[m.role] ?? m.role}</span>
-            </div>
-          ))}
-        </section>
+        <MemberList members={members.map((m) => ({ id: m.id, name: m.name, role: m.role as "owner" | "admin" | "member" | "guest" }))} me={user.id} myRole={(role ?? "member") as "owner" | "admin" | "member" | "guest"} />
 
         {isAdmin && (
           <InvitePanel

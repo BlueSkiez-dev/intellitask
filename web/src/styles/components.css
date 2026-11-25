@@ -474,3 +474,12 @@ button.it-ws:hover, button.it-ws[aria-expanded="true"] { background: var(--it-se
 .it-legal__body a, .it-legal__foot a, .it-auth-foot a { color: var(--it-semantic-text-link); }
 .it-legal__foot { display: flex; gap: var(--it-space-4); margin-top: var(--it-space-12); padding-top: var(--it-space-4); border-top: 1px solid var(--it-semantic-line-subtle); }
 .it-auth-foot { text-align: center; margin: var(--it-space-2) 0 0; color: var(--it-semantic-text-muted); }
+
+/* ---------- Workspace members (design system: people.memberControls) ---------- */
+.it-member__role { height: 30px; width: auto; padding: 0 var(--it-space-2); font: var(--it-typography-style-body-sm); }
+.it-member__confirm { display: flex; align-items: center; justify-content: space-between; gap: var(--it-space-3); flex-wrap: wrap; margin: var(--it-space-1) 0 var(--it-space-3); padding: var(--it-space-2-5) var(--it-space-3-5); border-radius: var(--it-radius-md); background: var(--it-semantic-feedback-danger-bg); color: var(--it-semantic-feedback-danger-fg); font: var(--it-typography-style-body-sm); }
+.it-member__confirm b { font-weight: 600; }
+.it-member__leave { display: flex; align-items: center; gap: var(--it-space-3); flex-wrap: wrap; margin-top: var(--it-space-6); padding-top: var(--it-space-4); border-top: 1px solid var(--it-semantic-line-subtle); }
+.it-member__leave .it-member__confirm { flex: 1; margin: 0; }
+.it-btn--danger-solid { background: var(--it-semantic-feedback-danger-fg); color: var(--it-semantic-text-inverse); }
+.it-btn--danger-solid:hover { filter: brightness(0.92); }

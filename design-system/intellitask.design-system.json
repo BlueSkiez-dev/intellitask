@@ -3,8 +3,8 @@
   "$description": "Intellitask design system: the single source of truth for all design and implementation work. Token values use the W3C Design Tokens (DTCG) format; aliases use {path.to.token}. CSS and framework tokens are generated from this file (see build-css.mjs). Do not edit the generated files.",
   "meta": {
     "name": "Intellitask Design System",
-    "version": "1.9.0",
-    "status": "Approved 2026-11-25 (v1.9.0: Continue with Google)",
+    "version": "1.10.0",
+    "status": "Approved 2026-11-25 (v1.10.0: workspace member roles and removal)",
     "updated": "2026-11-24",
     "direction": "Quiet ledger, refined (approved 2026-11-24)",
     "themes": [
@@ -1655,6 +1655,10 @@
     "auth": {
       "google": "Sign-in card: a full-width lg secondary button 'Continue with Google' with Google's multicolour G mark (required by Google's branding guidelines) above the email form, then a hairline divider captioned 'or with email'. The same card serves sign-in and sign-up. A failed or cancelled Google sign-in returns to the card with a plain-language alert.",
       "approvedGoogle": "2026-11-25"
+    },
+    "people": {
+      "memberControls": "On the People page, owners and admins see a compact role select (Owner, Admin, Member; admins don't see Owner) and a ghost danger 'Remove' on each row they may manage; others see a neutral role tag. Remove opens an inline danger-tint confirmation that says what happens (access lost at once, open tasks unassigned, completed work keeps the name) with Cancel and a solid danger Remove. 'Leave workspace' sits below the list behind the same confirmation, disabled with an explanation for the only owner.",
+      "approvedMembers": "2026-11-25"
     }
   },
   "principles": {

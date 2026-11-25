@@ -189,6 +189,17 @@ _(All Phase 2 questions are resolved; see the sections above.)_
 - **Owner actions:** create an OAuth client in Google Cloud, then turn on the Google provider in Supabase with its client ID and secret.
 - **Self-serve today:** anyone who signs up gets their own workspace and can use everything. Joining a colleague's workspace still needs an invite; "join by company domain" is a possible next step.
 
+### Workspace roles and removal (25 Nov 2026, PRD WS-03)
+- **Asked for by the product owner:** edit people's roles and remove people from the workspace.
+- **Rules** (migration `0011`, enforced in the database):
+  - Owners manage everyone. Admins manage members and admins, but can't touch owners or make anyone an owner.
+  - Anyone can leave a workspace.
+  - The last owner can't be demoted, removed or leave.
+- **Removal** takes effect at once. The person leaves every project in the workspace, and their open tasks become unassigned (completed work keeps their name). Any project they led alone gets a new lead: the person who removed them, or the longest-standing owner when someone leaves.
+- **History:** every change is logged (`workspace_role_changed`, `workspace_member_removed`, `workspace_member_left`).
+- **Tightened:** the old "Admins manage membership" policy let admins write membership rows directly (for example, removing an owner). It's gone; all changes go through the two functions.
+- **Verified:** role changes in the browser (database and history checked), the remove confirmation, and the rules by running as both test accounts in a rolled-back transaction. A member is refused, the last owner is blocked, and removal unassigned 3 open tasks, left no project without a lead and was logged.
+
 ### Known gaps and follow-ups
 - Audio transcription, XLSX and PPTX need a speech-to-text provider or parser decision (PRD SRC-01 and SRC-04 MUST items). The Record tab says so honestly.
 - The composer doesn't yet list sources added in an earlier visit.

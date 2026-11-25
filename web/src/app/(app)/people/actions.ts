@@ -1,7 +1,9 @@
 "use server";
 
 import { revalidatePath } from "next/cache";
-import { requireWorkspace } from "@/lib/data";
+import { redirect } from "next/navigation";
+import { cookies } from "next/headers";
+import { requireWorkspace, WORKSPACE_COOKIE } from "@/lib/data";
 import { sendInviteEmail, emailConfigured } from "@/lib/email";
 
 export async function createInvite(
@@ -43,4 +45,41 @@ export async function revokeInvite(id: string) {
   const { supabase } = await requireWorkspace();
   await supabase.from("workspace_invitations").update({ revoked_at: new Date().toISOString() }).eq("id", id);
   revalidatePath("/people");
+}
+
+const MEMBER_ERRORS: Record<string, string> = {
+  last_owner: "A workspace needs at least one owner. Make someone else an owner first.",
+  owner_only: "Only an owner can change or remove an owner, or make someone an owner.",
+  not_allowed: "Only owners and admins can change roles or remove people.",
+  not_member: "That person isn't in this workspace any more.",
+};
+const memberError = (message?: string) => MEMBER_ERRORS[Object.keys(MEMBER_ERRORS).find((k) => message?.includes(k)) ?? ""] ?? "Couldn't make that change. Try again.";
+
+/** Changes someone's workspace role (PRD WS-03). Rules are enforced in set_workspace_role. */
+export async function changeWorkspaceRole(userId: string, role: "owner" | "admin" | "member"): Promise<{ ok: boolean; error?: string }> {
+  if (!["owner", "admin", "member"].includes(role)) return { ok: false, error: "Unknown role." };
+  const { supabase, workspace } = await requireWorkspace();
+  const { error } = await supabase.rpc("set_workspace_role", { p_workspace: workspace.id, p_user: userId, p_role: role });
+  revalidatePath("/people");
+  return error ? { ok: false, error: memberError(error.message) } : { ok: true };
+}
+
+/** Removes someone from the workspace and all its projects; their open tasks become unassigned. */
+export async function removeWorkspaceMember(userId: string): Promise<{ ok: boolean; error?: string }> {
+  const { supabase, workspace } = await requireWorkspace();
+  const { error } = await supabase.rpc("remove_workspace_member", { p_workspace: workspace.id, p_user: userId });
+  revalidatePath("/", "layout");
+  return error ? { ok: false, error: memberError(error.message) } : { ok: true };
+}
+
+/** Leaves the current workspace, then opens another one (or onboarding if none is left). */
+export async function leaveWorkspace(): Promise<{ ok: boolean; error?: string }> {
+  const { supabase, workspace, user } = await requireWorkspace();
+  const { error } = await supabase.rpc("remove_workspace_member", { p_workspace: workspace.id, p_user: user.id });
+  if (error) return { ok: false, error: memberError(error.message) };
+  const jar = await cookies();
+  jar.delete(WORKSPACE_COOKIE);
+  jar.delete("it_last_project");
+  revalidatePath("/", "layout");
+  redirect("/focus");
 }

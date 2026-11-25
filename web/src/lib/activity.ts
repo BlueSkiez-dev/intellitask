@@ -15,7 +15,7 @@ export type FeedCategory = "progress" | "blockers" | "plans" | "people";
 export function categoryOf(type: string, payload: Record<string, unknown>): FeedCategory {
   if (type === "task_status_changed") return payload.to === "blocked" || payload.to === "waiting" ? "blockers" : "progress";
   if (type === "plan_published" || type === "project_created") return "plans";
-  if (type.startsWith("member_") || type === "workspace_created") return "people";
+  if (type.startsWith("member_") || type.startsWith("workspace_")) return "people";
   return "progress";
 }
 
@@ -56,6 +56,12 @@ export function describeEvent(type: string, p: Record<string, unknown>, nameOf: 
       return `joined the workspace`;
     case "workspace_created":
       return `created the workspace`;
+    case "workspace_role_changed":
+      return `made ${nameOf(p.user_id as string)} ${p.to === "admin" ? "an admin" : p.to === "owner" ? "an owner" : "a member"} of the workspace`;
+    case "workspace_member_removed":
+      return `removed ${nameOf(p.user_id as string)} from the workspace`;
+    case "workspace_member_left":
+      return `left the workspace`;
     default:
       return type.replace(/_/g, " ");
   }
