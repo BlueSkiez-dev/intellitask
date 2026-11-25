@@ -30,7 +30,7 @@ export async function proxy(request: NextRequest) {
 
   const path = request.nextUrl.pathname;
   // /api/hooks/* is called by the database, not a browser; each hook verifies its own secret.
-  const isPublic = path.startsWith("/login") || path.startsWith("/auth") || path.startsWith("/api/hooks/");
+  const isPublic = path.startsWith("/login") || path.startsWith("/auth") || path.startsWith("/api/hooks/") || path === "/privacy" || path === "/terms";
   if (!user && !isPublic) {
     const url = request.nextUrl.clone();
     url.pathname = "/login";

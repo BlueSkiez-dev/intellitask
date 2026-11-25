@@ -460,3 +460,17 @@ button.it-ws:hover, button.it-ws[aria-expanded="true"] { background: var(--it-se
 .it-btn-google:hover { background: var(--it-semantic-bg-hover); }
 .it-or { display: flex; align-items: center; gap: var(--it-space-3); color: var(--it-semantic-text-muted); font: var(--it-typography-style-caption); }
 .it-or::before, .it-or::after { content: ""; flex: 1; border-top: 1px solid var(--it-semantic-line-subtle); }
+
+/* ---------- Legal pages (Privacy, Terms) ---------- */
+.it-legal { max-width: var(--it-layout-reading-max-width); margin: 0 auto; padding: var(--it-space-12) var(--it-space-5) var(--it-space-16); }
+.it-legal__brand { display: inline-block; margin-bottom: var(--it-space-8); font: 500 17px / 1 var(--it-typography-family-serif); color: var(--it-semantic-text-primary); text-decoration: none; }
+.it-legal .it-title1 { margin: 0 0 var(--it-space-1); }
+.it-legal__body { font: var(--it-typography-style-body); color: var(--it-semantic-text-secondary); margin-top: var(--it-space-6); }
+.it-legal__body h2 { font: var(--it-typography-style-title3); color: var(--it-semantic-text-primary); margin: var(--it-space-8) 0 var(--it-space-2); }
+.it-legal__body p, .it-legal__body li { line-height: 1.6; }
+.it-legal__body ul { padding-left: var(--it-space-5); }
+.it-legal__body li { margin: var(--it-space-1-5) 0; }
+.it-legal__body b { color: var(--it-semantic-text-primary); font-weight: 600; }
+.it-legal__body a, .it-legal__foot a, .it-auth-foot a { color: var(--it-semantic-text-link); }
+.it-legal__foot { display: flex; gap: var(--it-space-4); margin-top: var(--it-space-12); padding-top: var(--it-space-4); border-top: 1px solid var(--it-semantic-line-subtle); }
+.it-auth-foot { text-align: center; margin: var(--it-space-2) 0 0; color: var(--it-semantic-text-muted); }

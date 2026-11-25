@@ -162,6 +162,9 @@ export function LoginForm() {
         >
           {mode === "signin" ? "New to Intellitask? Create an account" : "Already have an account? Sign in"}
         </button>
+        <p className="it-caption it-auth-foot">
+          By continuing you agree to the <a href="/terms">Terms</a> and <a href="/privacy">Privacy policy</a>.
+        </p>
       </div>
     </form>
   );
