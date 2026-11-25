@@ -7,7 +7,7 @@
 | 3. Concept exploration | ✅ Concept A selected, with B's task rows |
 | 4. Direction refinement | ✅ Direction approved (24 Nov 2026) |
 | 5. Design system | ✅ Approved v1.0.0 (24 Nov 2026) |
-| 6. Implementation | ⏳ Slices 1–5 and most of 7 done (source-to-plan; execute and collaborate; team visibility; change proposals and AI Q&A; Timeline and speed; workspace switcher and comment editing). Email notifications wait on an email provider decision; slice 6 (more source types) deferred by the product owner |
+| 6. Implementation | ⏳ Slices 1–5 and 7 built (source-to-plan; execute and collaborate; team visibility; change proposals and AI Q&A; Timeline and speed; workspace switcher, comment editing, email). Email goes live once the owner adds a Resend key; slice 6 (more source types) deferred by the product owner |
 
 ## Confirmed preferences (Phase 2, batch 1, 24 Nov 2026)
 - **Top 3 references: Superlist, Manus, Linear.**
@@ -174,9 +174,18 @@ _(All Phase 2 questions are resolved; see the sections above.)_
 - **Email notifications not built yet:** they need an email provider (for example Resend or Postmark) and a verified sending domain. That is the product owner's decision.
 - **Design system v1.7.0** documents the switcher and comment actions.
 
+### Slice 7 (part 2): email through Resend (25 Nov 2026)
+- **Provider:** Resend, chosen by the product owner.
+- **Notification emails:** migration `0009` adds `notification_settings` (per person: assignments and mentions on by default, status changes and comments off) and `notifications.emailed_at`. When a notification is created, a database trigger checks the preference and uses pg_net to call `/api/hooks/notification-email` with a secret generated inside the database (kept in Vault). The route calls `claim_notification_email`, which checks the secret, marks the row emailed (at most one email each) and returns what to send. The app then sends through Resend. If sending fails, the claim is released. The route holds no database privileges.
+- **Invite emails:** "Send invite" now emails the invitation when email is set up; the link stays available to copy either way.
+- **Email settings:** a menu on the Notifications page (PRD NTF-02). In-app notifications always stay on.
+- **Owner actions:** create a Resend account and API key; add `RESEND_API_KEY` (and `EMAIL_FROM` once a domain is verified) on Vercel, then redeploy. Without a verified domain, Resend only delivers to the account owner's own address. The same Resend domain can be used as Supabase's custom SMTP for sign-up and password emails.
+- **Verified locally:** the email settings menu saves to the database. End-to-end sending can only be checked after the key is added.
+- **Design system v1.8.0** documents the email settings and the email layout.
+
 ### Known gaps and follow-ups
 - Audio transcription, XLSX and PPTX need a speech-to-text provider or parser decision (PRD SRC-01 and SRC-04 MUST items). The Record tab says so honestly.
 - The composer doesn't yet list sources added in an earlier visit.
-- Email notifications are not built (in-app only); they need an email provider decision.
+- Email notifications need the owner's Resend key (and a verified domain for anyone but the owner).
 - Before real users: set up custom SMTP in Supabase. The built-in sender is for testing only, so confirmation emails may not arrive. (On 24 Nov 2026 the user's own account was confirmed manually at their request.)
 - **User action:** turn on leaked-password protection in Supabase (Auth settings). The security advisor flags it.

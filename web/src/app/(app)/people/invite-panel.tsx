@@ -11,6 +11,7 @@ export function InvitePanel({ origin, invites }: { workspaceId: string; origin: 
   const [role, setRole] = useState<"member" | "admin">("member");
   const [error, setError] = useState<string | null>(null);
   const [link, setLink] = useState<string | null>(null);
+  const [sent, setSent] = useState<{ to: string; emailed: boolean; note?: string } | null>(null);
   const [copied, setCopied] = useState<string | null>(null);
   const [pending, start] = useTransition();
 
@@ -37,6 +38,7 @@ export function InvitePanel({ origin, invites }: { workspaceId: string; origin: 
             const r = await createInvite(email, role);
             if (!r.ok) return setError(r.error);
             setLink(`${origin}/invite/${r.token}`);
+            setSent({ to: email.trim(), emailed: r.emailed, note: r.emailError });
             setEmail("");
           });
         }}
@@ -55,15 +57,18 @@ export function InvitePanel({ origin, invites }: { workspaceId: string; origin: 
         </label>
         <button className="it-btn it-btn--primary" type="submit" aria-busy={pending} style={{ justifySelf: "start" }}>
           {pending && <span className="it-spinner" />}
-          Create invite link
+          Send invite
         </button>
       </form>
 
       {link && (
         <div className="it-card it-card--sunken" style={{ marginTop: "var(--it-space-4)" }} role="status">
           <div className="it-label" style={{ marginBottom: "var(--it-space-1-5)" }}>
-            Invite link ready
+            {sent?.emailed ? `Invitation emailed to ${sent.to}` : "Invite link ready"}
           </div>
+          <p className="it-caption" style={{ margin: "0 0 var(--it-space-2)" }}>
+            {sent?.emailed ? "You can also share the link yourself:" : (sent?.note ?? "Email isn't set up yet, so share this link with them:")}
+          </p>
           <div className="it-row-flex">
             <span className="it-caption" style={{ flex: 1, minWidth: 0, overflow: "hidden", textOverflow: "ellipsis", whiteSpace: "nowrap" }} title={link}>
               {link}

@@ -2,13 +2,15 @@ import Link from "next/link";
 import { requireWorkspace, getWorkspaceMembers } from "@/lib/data";
 import { Avatar } from "@/components/status";
 import { markAllRead, markRead } from "./actions";
+import { EmailSettingsMenu } from "./email-settings";
+import { emailConfigured } from "@/lib/email";
 
 export const metadata = { title: "Notifications · Intellitask" };
 export const instant = false;
 
 export default async function NotificationsPage() {
   const { supabase, workspace, user } = await requireWorkspace();
-  const [{ data: items }, members] = await Promise.all([
+  const [{ data: items }, members, { data: prefs }] = await Promise.all([
     supabase
       .from("notifications")
       .select("id, kind, actor_id, project_id, task_id, summary, read_at, created_at, projects(name)")
@@ -16,6 +18,7 @@ export default async function NotificationsPage() {
       .order("created_at", { ascending: false })
       .limit(100),
     getWorkspaceMembers(workspace.id),
+    supabase.from("notification_settings").select("email_assigned, email_mentioned, email_status, email_comments").eq("user_id", user.id).maybeSingle(),
   ]);
   const nameOf = (id: string | null) => members.find((m) => m.id === id)?.name ?? "Someone";
   const unread = (items ?? []).filter((n) => !n.read_at).length;
@@ -24,8 +27,13 @@ export default async function NotificationsPage() {
     <main className="it-page">
       <div className="it-page-head">
         <h1 className="it-title1">Notifications</h1>
+        <span style={{ marginLeft: "auto" }} />
+        <EmailSettingsMenu
+          initial={prefs ?? { email_assigned: true, email_mentioned: true, email_status: false, email_comments: false }}
+          emailReady={emailConfigured()}
+        />
         {unread > 0 && (
-          <form action={markAllRead} style={{ marginLeft: "auto" }}>
+          <form action={markAllRead}>
             <button className="it-btn it-btn--ghost">Mark all as read</button>
           </form>
         )}

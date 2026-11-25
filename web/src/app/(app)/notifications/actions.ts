@@ -22,3 +22,23 @@ export async function markAllRead() {
   await supabase.from("notifications").update({ read_at: new Date().toISOString() }).eq("user_id", user.id).is("read_at", null);
   revalidatePath("/", "layout");
 }
+
+export type EmailSettings = { email_assigned: boolean; email_mentioned: boolean; email_status: boolean; email_comments: boolean };
+
+/** Saves the signed-in person's email preferences (PRD NTF-02). RLS limits the row to its owner. */
+export async function saveEmailSettings(s: EmailSettings): Promise<{ ok: boolean }> {
+  const supabase = await createClient();
+  const {
+    data: { user },
+  } = await supabase.auth.getUser();
+  if (!user) return { ok: false };
+  const { error } = await supabase.from("notification_settings").upsert({
+    user_id: user.id,
+    email_assigned: !!s.email_assigned,
+    email_mentioned: !!s.email_mentioned,
+    email_status: !!s.email_status,
+    email_comments: !!s.email_comments,
+    updated_at: new Date().toISOString(),
+  });
+  return { ok: !error };
+}

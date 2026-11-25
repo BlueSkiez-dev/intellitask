@@ -448,3 +448,9 @@ button.it-ws:hover, button.it-ws[aria-expanded="true"] { background: var(--it-se
 .it-btn--xs { height: 22px; padding: 0 var(--it-space-1-5); font: var(--it-typography-style-caption); border-radius: var(--it-radius-sm); }
 .it-comment__confirm { display: flex; align-items: center; justify-content: space-between; gap: var(--it-space-2); flex-wrap: wrap; margin-top: var(--it-space-2); padding: var(--it-space-2) var(--it-space-2-5); border-radius: var(--it-radius-sm); background: var(--it-semantic-feedback-danger-bg); color: var(--it-semantic-feedback-danger-fg); font: var(--it-typography-style-body-sm); }
 .it-comment .it-composer-box { margin-top: var(--it-space-1-5); }
+
+/* ---------- Email settings (design system: notifications.emailSettings) ---------- */
+.it-email-settings { width: 320px; padding: var(--it-space-2); }
+.it-email-settings__row { display: flex; align-items: flex-start; gap: var(--it-space-2-5); padding: var(--it-space-2); border-radius: var(--it-radius-sm); cursor: pointer; }
+.it-email-settings__row:hover { background: var(--it-semantic-bg-hover); }
+.it-email-settings__row input { margin-top: 3px; }
