@@ -163,7 +163,7 @@ _(All Phase 2 questions are resolved; see the sections above.)_
 - **Speed:**
   - Plan and change generation now stream. The composer shows real progress (which source is being read, how many tasks or changes are drafted so far) instead of timed messages. A follow-up note against a 6-task project took about 30 seconds.
   - Signed-in pages are partially prerendered: the layout no longer blocks on the session (the sidebar streams in behind Suspense), and a page skeleton shows within about 60 ms of a click. Locally a full page then arrives in about 3 seconds, most of it database round trips.
-  - Vercel functions are pinned to Dublin (`dub1`, `web/vercel.json`) to sit next to the Supabase database in eu-west-1.
+  - Vercel functions are pinned to Dublin (`dub1`, root `vercel.json`; deploys run from the repo root) to sit next to the Supabase database in eu-west-1.
 - Verified in the browser: setting dates, dragging a bar's edge (database and history checked), conflict detection, milestone toggle, Months zoom, the phone layout, a real streamed change analysis, and skeleton timing on a production build.
 - **Design system v1.6.0** documents the Timeline and milestones.
 
