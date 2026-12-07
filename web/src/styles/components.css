@@ -531,3 +531,35 @@ button.it-ws:hover, button.it-ws[aria-expanded="true"] { background: var(--it-se
 /* ---------- Links in comments ---------- */
 .it-comment__link { color: var(--it-semantic-text-primary); text-decoration: underline; text-decoration-color: var(--it-semantic-line-control); text-underline-offset: 2px; overflow-wrap: anywhere; }
 .it-comment__link:hover { text-decoration-color: currentColor; }
+
+/* ---------- Unread notifications: red count, glowing bell (design system navigation.unreadAlert) ---------- */
+.it-nav .it-nav__count {
+  min-width: 18px; height: 18px; padding: 0 5px; border-radius: var(--it-radius-pill);
+  background: var(--it-semantic-status-blocked); color: var(--it-semantic-text-inverse);
+  font: 600 11px/18px var(--it-typography-family-sans); text-align: center; font-variant-numeric: tabular-nums;
+}
+.it-bell { position: relative; display: inline-flex; flex: none; }
+.it-bell--alert { color: var(--it-semantic-status-blocked); transform-origin: 50% 2px; animation: it-bell-ring 7s ease-in-out infinite, it-bell-glow 7s ease-in-out infinite; }
+/* The ring is the first 0.8s of each 7s cycle; the rest of the time it rests with a soft glow. */
+@keyframes it-bell-ring {
+  0%, 12%, 100% { transform: rotate(0); }
+  1.5% { transform: rotate(16deg); }
+  3% { transform: rotate(-14deg); }
+  4.5% { transform: rotate(11deg); }
+  6% { transform: rotate(-8deg); }
+  7.5% { transform: rotate(5deg); }
+  9% { transform: rotate(-2deg); }
+}
+@keyframes it-bell-glow {
+  0%, 14%, 100% { filter: drop-shadow(0 0 2px color-mix(in srgb, var(--it-semantic-status-blocked) 45%, transparent)); }
+  4% { filter: drop-shadow(0 0 6px color-mix(in srgb, var(--it-semantic-status-blocked) 85%, transparent)); }
+}
+/* Collapsed sidebar hides the number, so the bell carries a small red dot instead. */
+.it-bell--alert::after {
+  content: ""; position: absolute; top: -2px; right: -3px; width: 7px; height: 7px; border-radius: var(--it-radius-round);
+  background: var(--it-semantic-status-blocked); box-shadow: 0 0 0 2px var(--it-semantic-bg-sunken); display: none;
+}
+@media (max-width: 1023px) { .it-sidebar .it-bell--alert::after { display: block; } }
+@media (prefers-reduced-motion: reduce) {
+  .it-bell--alert { animation: none; filter: drop-shadow(0 0 3px color-mix(in srgb, var(--it-semantic-status-blocked) 60%, transparent)); }
+}

@@ -27,7 +27,14 @@ export function Sidebar({ workspace, workspaces, projects, unread, me }: { works
         const active = href === "/projects" ? pathname === "/projects" : pathname.startsWith(href);
         return (
           <Link key={href} href={href} className={`it-nav${href === "/timeline" || href === "/people" || href === "/sources" ? " it-nav--desktop-only" : ""}`} aria-current={active ? "page" : undefined} title={label}>
-            <Icon size={16} strokeWidth={1.5} aria-hidden="true" />
+            {href === "/notifications" && unread > 0 ? (
+              // Unread: the bell glows red and gives a short shake every few seconds (still when reduced motion is on).
+              <span className="it-bell it-bell--alert" aria-hidden="true">
+                <Icon size={16} strokeWidth={1.75} />
+              </span>
+            ) : (
+              <Icon size={16} strokeWidth={1.5} aria-hidden="true" />
+            )}
             <span className="it-nav__label">{label}</span>
             {href === "/notifications" && unread > 0 && (
               <span className="it-nav__count" aria-label={`${unread} unread`}>

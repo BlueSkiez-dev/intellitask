@@ -3,8 +3,8 @@
   "$description": "Intellitask design system: the single source of truth for all design and implementation work. Token values use the W3C Design Tokens (DTCG) format; aliases use {path.to.token}. CSS and framework tokens are generated from this file (see build-css.mjs). Do not edit the generated files.",
   "meta": {
     "name": "Intellitask Design System",
-    "version": "1.12.0",
-    "status": "Approved 2026-12-07 (v1.12.0: completion approvals, wider resizable task panel, comment links)",
+    "version": "1.12.1",
+    "status": "Approved 2026-12-07 (v1.12.1: unread notification alert)",
     "updated": "2026-11-24",
     "direction": "Quiet ledger, refined (approved 2026-11-24)",
     "themes": [
@@ -1111,7 +1111,8 @@
         "width": "{layout.railWidth}",
         "item": "40px square, radius md, icon only, tooltip with label"
       },
-      "account": "Bottom of the sidebar: avatar + name + ghost icon sign-out button. Hidden on mobile."
+      "account": "Bottom of the sidebar: avatar + name + ghost icon sign-out button. Hidden on mobile.",
+      "unreadAlert": "With unread notifications, the Notifications count is an 18px pill filled with status.blocked red and white 11px semibold numbers. The bell turns the same red with a soft red glow, and every 7s it gives a 0.8s ring (a damped swing from the top) as its glow briefly brightens. In the collapsed sidebar the number is hidden and a 7px red dot sits on the bell. Reduced motion: no ring, a steady glow. Approved 2026-12-07."
     },
     "pageHeader": {
       "anatomy": [
