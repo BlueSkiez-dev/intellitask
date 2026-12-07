@@ -65,6 +65,9 @@ export default async function PulsePage({ searchParams }: { searchParams: Promis
       .filter((t) => t.status === "in_review")
       .map((t) => ({ key: `r-${t.id}`, kind: "review" as const, title: t.title, why: "Waiting for someone to review and accept it.", href: taskHref(t.project_id, t.id), project: projectName(t.project_id), reported: true })),
     ...open
+      .filter((t) => t.status === "pending_approval")
+      .map((t) => ({ key: `a-${t.id}`, kind: "review" as const, title: t.title, why: "Marked completed and waiting for approval from the others on it.", href: taskHref(t.project_id, t.id), project: projectName(t.project_id), reported: true })),
+    ...open
       .filter((t) => !t.owner_id)
       .map((t) => ({ key: `u-${t.id}`, kind: "unassigned" as const, title: t.title, why: "Nobody owns this yet.", href: taskHref(t.project_id, t.id), project: projectName(t.project_id), reported: false })),
   ];

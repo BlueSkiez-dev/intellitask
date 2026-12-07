@@ -46,7 +46,7 @@ export async function removeCollaborator(projectId: string, taskId: string, user
   return { ok: true };
 }
 
-const STATUSES = ["ready", "in_motion", "waiting", "blocked", "in_review", "completed", "cancelled"] as const;
+const STATUSES = ["ready", "in_motion", "waiting", "blocked", "in_review", "pending_approval", "completed", "cancelled"] as const;
 type Status = (typeof STATUSES)[number];
 
 /** Changes execution status (PRD TSK-03). Waiting and Blocked carry a reason; triggers log history and notify. */
@@ -57,6 +57,34 @@ export async function setTaskStatus(projectId: string, taskId: string, status: S
   if (status === "waiting" || status === "blocked") patch.status_reason = reason?.trim() || null;
   const { error } = await supabase.from("tasks").update(patch).eq("id", taskId).eq("project_id", projectId);
   if (error) return { ok: false, error: "Couldn't change the status. You may not have edit access." };
+  revalidatePath(`/projects/${projectId}`);
+  revalidatePath("/focus");
+  return { ok: true };
+}
+
+const APPROVAL_ERRORS: Record<string, string> = {
+  not_pending: "This task isn't waiting for approval any more.",
+  not_approver: "Only people on the task can approve it.",
+  reason_required: "Say what needs to change.",
+};
+const approvalError = (message: string | undefined, fallback: string) => APPROVAL_ERRORS[Object.keys(APPROVAL_ERRORS).find((k) => message?.includes(k)) ?? ""] ?? fallback;
+
+/** Approves a task someone marked as completed. The last approval completes it (migration 0014). */
+export async function approveCompletion(projectId: string, taskId: string): Promise<{ ok: boolean; completed?: boolean; error?: string }> {
+  const supabase = await createClient();
+  const { data, error } = await supabase.rpc("approve_task_completion", { p_task: taskId });
+  if (error) return { ok: false, error: approvalError(error.message, "Couldn't approve the task.") };
+  revalidatePath(`/projects/${projectId}`);
+  revalidatePath("/focus");
+  return { ok: true, completed: data === "completed" };
+}
+
+/** Sends a task back to In motion with a reason for the person who marked it completed. */
+export async function requestChanges(projectId: string, taskId: string, reason: string): Promise<{ ok: boolean; error?: string }> {
+  if (!reason.trim()) return { ok: false, error: APPROVAL_ERRORS.reason_required };
+  const supabase = await createClient();
+  const { error } = await supabase.rpc("request_task_changes", { p_task: taskId, p_reason: reason.trim().slice(0, 1000) });
+  if (error) return { ok: false, error: approvalError(error.message, "Couldn't send the task back.") };
   revalidatePath(`/projects/${projectId}`);
   revalidatePath("/focus");
   return { ok: true };
@@ -113,7 +141,10 @@ export type TaskDetail = {
     source_locator: string | null;
     source_name: string | null;
     depends_on: { id: string; title: string; status: Status }[];
+    approval_requested_by: string | null;
+    approval_requested_at: string | null;
   };
+  approvals: { user_id: string; approved_at: string | null }[];
   timeline: (
     | { kind: "comment"; id: string; at: string; author: string | null; body: string; mentions: string[]; edited: boolean }
     | { kind: "event"; id: string; at: string; actor: string | null; actorKind: string; type: string; payload: Record<string, unknown> }
@@ -124,16 +155,17 @@ export async function getTaskDetail(projectId: string, taskId: string): Promise<
   const supabase = await createClient();
   const { data: t } = await supabase
     .from("tasks")
-    .select("id, title, description, expected_outcome, status, status_reason, completion_note, due_date, owner_id, origin, source_quote, source_locator, source_id")
+    .select("id, title, description, expected_outcome, status, status_reason, completion_note, due_date, owner_id, origin, source_quote, source_locator, source_id, approval_requested_by, approval_requested_at")
     .eq("id", taskId)
     .eq("project_id", projectId)
     .single();
   if (!t) return null;
-  const [{ data: source }, { data: deps }, { data: comments }, { data: events }] = await Promise.all([
+  const [{ data: source }, { data: deps }, { data: comments }, { data: events }, { data: approvals }] = await Promise.all([
     t.source_id ? supabase.from("sources").select("name").eq("id", t.source_id).single() : Promise.resolve({ data: null }),
     supabase.from("task_dependencies").select("predecessor_id, tasks!task_dependencies_predecessor_id_fkey(id, title, status)").eq("successor_id", taskId),
     supabase.from("task_comments").select("id, author_id, body, mentions, created_at, edited_at").eq("task_id", taskId).order("created_at"),
     supabase.from("activity_events").select("id, actor_id, actor_kind, event_type, payload, created_at").eq("task_id", taskId).neq("event_type", "comment_added").order("created_at"),
+    supabase.from("task_approvals").select("user_id, approved_at, created_at").eq("task_id", taskId).order("created_at"),
   ]);
   return {
     task: {
@@ -142,6 +174,7 @@ export async function getTaskDetail(projectId: string, taskId: string): Promise<
       source_name: (source as { name: string } | null)?.name ?? null,
       depends_on: (deps ?? []).map((d) => d.tasks as unknown as { id: string; title: string; status: Status }).filter(Boolean),
     },
+    approvals: (approvals ?? []).map((a) => ({ user_id: a.user_id, approved_at: a.approved_at })),
     timeline: [
       ...(comments ?? []).map((c) => ({ kind: "comment" as const, id: c.id, at: c.created_at, author: c.author_id, body: c.body, mentions: c.mentions ?? [], edited: !!c.edited_at })),
       ...(events ?? []).map((e) => ({ kind: "event" as const, id: String(e.id), at: e.created_at, actor: e.actor_id, actorKind: e.actor_kind, type: e.event_type, payload: (e.payload ?? {}) as Record<string, unknown> })),

@@ -1,5 +1,5 @@
 /* GENERATED FILE: do not edit.
- * Source: design-system/intellitask.design-system.json (v1.11.0)
+ * Source: design-system/intellitask.design-system.json (v1.12.0)
  * Regenerate: node design-system/build-css.mjs
  */
 :root {
@@ -83,6 +83,7 @@
   --it-semantic-status-waiting: var(--it-color-amber-700);
   --it-semantic-status-blocked: var(--it-color-red-700);
   --it-semantic-status-in-review: var(--it-color-green-700);
+  --it-semantic-status-pending-approval: var(--it-color-neutral-900);
   --it-semantic-status-completed: var(--it-color-neutral-900);
   --it-semantic-status-cancelled: var(--it-color-neutral-300);
   --it-semantic-status-overdue: var(--it-color-red-700);
@@ -201,6 +202,9 @@
   --it-layout-control-height-md: 36px;
   --it-layout-control-height-lg: 44px;
   --it-layout-min-target: 24px;
+  --it-layout-task-panel-width: 480px;
+  --it-layout-task-panel-min-width: 360px;
+  --it-layout-task-panel-max-width: 960px;
   --it-radius-none: 0px;
   --it-radius-xs: 6px;
   --it-radius-sm: 10px;

@@ -8,7 +8,7 @@ import { AllTasksList } from "./all-tasks-list";
 export const metadata = { title: "All tasks · Intellitask" };
 export const instant = false;
 
-const STATUSES = ["ready", "in_motion", "waiting", "blocked", "in_review", "completed", "cancelled"];
+const STATUSES = ["ready", "in_motion", "waiting", "blocked", "in_review", "pending_approval", "completed", "cancelled"];
 
 export default async function AllTasksPage({ searchParams }: { searchParams: Promise<Filters> }) {
   const f = await searchParams;

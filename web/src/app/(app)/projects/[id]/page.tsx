@@ -7,9 +7,9 @@ import { MembersDialog } from "./members-dialog";
 import { AskPanel } from "./ask-panel";
 import { RememberProject } from "@/components/remember-project";
 
-export default async function ProjectPage({ params, searchParams }: { params: Promise<{ id: string }>; searchParams: Promise<{ published?: string; task?: string; applied?: string }> }) {
+export default async function ProjectPage({ params, searchParams }: { params: Promise<{ id: string }>; searchParams: Promise<{ published?: string; applied?: string }> }) {
   const { id } = await params;
-  const { published, task: focusTask, applied } = await searchParams;
+  const { published, applied } = await searchParams;
   const { supabase, workspace, user } = await requireWorkspace();
 
   const { data: project } = await supabase.from("projects").select("id, name, summary, status").eq("id", id).single();
@@ -108,7 +108,6 @@ export default async function ProjectPage({ params, searchParams }: { params: Pr
         projectMemberIds={(pm ?? []).map((m) => m.user_id)}
         canEdit={!!canEdit}
         today={today}
-        initialTaskId={focusTask ?? null}
         me={user.id}
       />
       {applied && (

@@ -6,6 +6,7 @@ const STATUS: Record<string, string> = {
   waiting: "Waiting",
   blocked: "Blocked",
   in_review: "In Review",
+  pending_approval: "Pending approval",
   completed: "Completed",
   cancelled: "Cancelled",
 };
@@ -31,6 +32,7 @@ export function describeEvent(type: string, p: Record<string, unknown>, nameOf: 
     case "task_status_changed":
       if (p.to === "completed") return `completed ${t}`;
       if (p.to === "in_motion") return `started ${t}`;
+      if (p.to === "pending_approval") return `marked ${t} as completed, pending approval`;
       return `moved ${t} to ${STATUS[String(p.to)] ?? p.to}${p.reason ? `: ${p.reason}` : ""}`;
     case "task_assigned":
       return p.to ? `assigned ${t} to ${nameOf(p.to as string)}` : `removed the owner of ${t}`;
@@ -44,6 +46,10 @@ export function describeEvent(type: string, p: Record<string, unknown>, nameOf: 
       return p.to ? `set ${t} to start ${shortDate(String(p.to))}` : `cleared the start date of ${t}`;
     case "task_milestone_changed":
       return p.to ? `marked ${t} as a milestone` : `unmarked ${t} as a milestone`;
+    case "task_completion_approved":
+      return `approved ${t} as completed`;
+    case "task_completion_changes_requested":
+      return `requested changes on ${t}${p.reason ? `: ${p.reason}` : ""}`;
     case "comment_added":
       return `commented on ${t}`;
     case "plan_published":

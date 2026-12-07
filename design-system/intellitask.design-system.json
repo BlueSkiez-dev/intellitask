@@ -3,8 +3,8 @@
   "$description": "Intellitask design system: the single source of truth for all design and implementation work. Token values use the W3C Design Tokens (DTCG) format; aliases use {path.to.token}. CSS and framework tokens are generated from this file (see build-css.mjs). Do not edit the generated files.",
   "meta": {
     "name": "Intellitask Design System",
-    "version": "1.11.0",
-    "status": "Approved 2026-11-25 (v1.11.0: task collaborators)",
+    "version": "1.12.0",
+    "status": "Approved 2026-12-07 (v1.12.0: completion approvals, wider resizable task panel, comment links)",
     "updated": "2026-11-24",
     "direction": "Quiet ledger, refined (approved 2026-11-24)",
     "themes": [
@@ -323,6 +323,10 @@
       "inReview": {
         "$value": "{color.green.700}"
       },
+      "pendingApproval": {
+        "$value": "{color.neutral.900}",
+        "$description": "Marked completed, waiting for everyone else on the task to approve. Glyph: open ring with a stroked check (Completed is the filled ring)."
+      },
       "completed": {
         "$value": "{color.neutral.900}"
       },
@@ -636,6 +640,17 @@
     "minTarget": {
       "$value": "24px",
       "$description": "WCAG 2.2 target size minimum; 44px on touch"
+    },
+    "taskPanelWidth": {
+      "$value": "480px",
+      "$description": "Default width of the task detail panel; people can drag it wider or narrower and it's remembered per browser."
+    },
+    "taskPanelMinWidth": {
+      "$value": "360px"
+    },
+    "taskPanelMaxWidth": {
+      "$value": "960px",
+      "$description": "Also capped at 70% of the viewport."
     }
   },
   "radius": {
@@ -1246,7 +1261,8 @@
       },
       "overdue": "Derived, not a status. The due date turns {semantic.status.overdue} and gains a 6px red dot; the ring keeps its status.",
       "interaction": "Clicking the ring opens a status menu (not a direct toggle) once the plan is published. In draft review, clicking confirms the task.",
-      "dashedReservation": "Dashed strokes are reserved for AI. Statuses never use dashes."
+      "dashedReservation": "Dashed strokes are reserved for AI. Statuses never use dashes.",
+      "pendingApproval": "Pending approval: an open 18px ring with a stroked check, in status.pendingApproval (Completed is the filled ring). It isn't chosen by hand. Choosing Completed on a task other people are on leads there, and the status menu labels that choice 'Completed · needs approval'. While a task is pending, the menu lists Pending approval above Completed."
     },
     "avatar": {
       "sizes": {
@@ -1661,7 +1677,17 @@
       "memberControls": "On the People page, owners and admins see a compact role select (Owner, Admin, Member; admins don't see Owner) and a ghost danger 'Remove' on each row they may manage; others see a neutral role tag. Remove opens an inline danger-tint confirmation that says what happens (access lost at once, open tasks unassigned, completed work keeps the name) with Cancel and a solid danger Remove. 'Leave workspace' sits below the list behind the same confirmation, disabled with an explanation for the only owner.",
       "approvedMembers": "2026-11-25"
     },
-    "taskPanelCollaborators": "Task panel 'Collaborators' row: the collaborators' avatars plus a ghost xs 'Add' (or 'Edit') button that opens a menu of workspace members (the owner excluded) as menuitemcheckbox rows with a check on selected people. The caption reads 'Collaborators help; the owner stays accountable.' Changes save immediately. My Focus lists collaborations in a separate 'Collaborating on' group. Approved 2026-11-25."
+    "taskPanelCollaborators": "Task panel 'Collaborators' row: the collaborators' avatars plus a ghost xs 'Add' (or 'Edit') button that opens a menu of workspace members (the owner excluded) as menuitemcheckbox rows with a check on selected people. The caption reads 'Collaborators help; the owner stays accountable.' Changes save immediately. My Focus lists collaborations in a separate 'Collaborating on' group. Approved 2026-11-25.",
+    "taskPanel": {
+      "width": "Task detail panel: 480px by default (layout.taskPanelWidth). A 10px handle on its left edge resizes it between 360px and 960px (also capped at 70% of the viewport). The handle shows a 3px grip on hover and focus, and works by dragging or with the arrow keys (32px steps); double-click resets it. The width is remembered per browser. On phones the panel is full width with no handle.",
+      "openState": "The open task is part of the page address (?task=), so links from notifications, My Focus, Pulse and the Timeline always open it, and the row scrolls into view.",
+      "approvals": "When a task is Pending approval, a sunken card sits under the status line. It shows 'Waiting for approval' and 'N of M approved', who marked it completed, and one row per approver (avatar, name, 'Approved' with a check or a muted 'Waiting'). People still to decide see a primary 'Approve' and a ghost 'Request changes'. Request changes opens a required 'What needs to change?' field and a 'Send back to In Motion' button. The person who asked sees 'To withdraw, change the status.'",
+      "commentLinks": "Web addresses in comments (http(s):// or www.) become underlined links in the text colour with a control-line underline. They open in a new tab with noopener and noreferrer, and trailing punctuation stays outside the link.",
+      "approved": "2026-12-07"
+    },
+    "focus": {
+      "awaitingApproval": "My Focus lists 'Awaiting your approval' first. A task appears once, in that group, while it waits on you."
+    }
   },
   "principles": {
     "color": [

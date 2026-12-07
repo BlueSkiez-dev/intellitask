@@ -1,7 +1,7 @@
 // Status and draft rings (design-system components.checkboxAndStatus).
 // One 18px circle; every status has its own glyph so colour is never the only signal.
 
-export type TaskStatus = "ready" | "in_motion" | "waiting" | "blocked" | "in_review" | "completed" | "cancelled";
+export type TaskStatus = "ready" | "in_motion" | "waiting" | "blocked" | "in_review" | "pending_approval" | "completed" | "cancelled";
 
 export const STATUS_LABEL: Record<TaskStatus, string> = {
   ready: "Ready",
@@ -9,6 +9,7 @@ export const STATUS_LABEL: Record<TaskStatus, string> = {
   waiting: "Waiting",
   blocked: "Blocked",
   in_review: "In Review",
+  pending_approval: "Pending approval",
   completed: "Completed",
   cancelled: "Cancelled",
 };
@@ -19,6 +20,7 @@ const C = {
   waiting: "var(--it-semantic-status-waiting)",
   blocked: "var(--it-semantic-status-blocked)",
   in_review: "var(--it-semantic-status-in-review)",
+  pending_approval: "var(--it-semantic-status-pending-approval)",
   completed: "var(--it-semantic-status-completed)",
   cancelled: "var(--it-semantic-status-cancelled)",
 };
@@ -45,6 +47,7 @@ export function StatusRing({ status }: { status: TaskStatus }) {
       )}
       {status === "blocked" && <path d="M5.5 9h7" stroke={c} strokeWidth="2" strokeLinecap="round" />}
       {status === "in_review" && <path d="M9 9 L9 4 A5 5 0 1 1 4 9 Z" fill={c} />}
+      {status === "pending_approval" && <path d="M5.8 9.2 8 11.3 12.3 6.8" fill="none" stroke={c} strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" />}
       {status === "cancelled" && <path d="M5.6 12.4 12.4 5.6" stroke={c} strokeWidth="1.5" strokeLinecap="round" />}
     </svg>
   );

@@ -5,7 +5,7 @@ import { Mail } from "lucide-react";
 import { saveEmailSettings, type EmailSettings } from "./actions";
 
 const OPTIONS: { key: keyof EmailSettings; label: string; hint: string }[] = [
-  { key: "email_assigned", label: "Work assigned to me", hint: "When someone makes you the owner of a task" },
+  { key: "email_assigned", label: "Work assigned to me", hint: "When you become a task's owner, or someone asks you to approve a task" },
   { key: "email_mentioned", label: "Mentions", hint: "When someone @mentions you in a comment" },
   { key: "email_status", label: "Status changes on my work", hint: "Blocked, in review or completed" },
   { key: "email_comments", label: "Comments on my tasks", hint: "Replies on tasks you own" },

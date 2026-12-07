@@ -4,10 +4,11 @@ import { useEffect, useRef, useState } from "react";
 import { Check } from "lucide-react";
 import { StatusRing, STATUS_LABEL, type TaskStatus } from "@/components/status";
 
+// Pending approval isn't picked by hand: choosing Completed on a shared task leads there. It's listed only while a task is in it.
 const ORDER: TaskStatus[] = ["ready", "in_motion", "waiting", "blocked", "in_review", "completed", "cancelled"];
 
 /** Status ring as a button that opens the status menu (design system components.checkboxAndStatus.interaction). */
-export function StatusMenu({ status, onSelect, disabled = false }: { status: TaskStatus; onSelect: (s: TaskStatus) => void; disabled?: boolean }) {
+export function StatusMenu({ status, onSelect, disabled = false, needsApproval = false }: { status: TaskStatus; onSelect: (s: TaskStatus) => void; disabled?: boolean; needsApproval?: boolean }) {
   const [open, setOpen] = useState(false);
   const wrap = useRef<HTMLSpanElement>(null);
 
@@ -40,7 +41,7 @@ export function StatusMenu({ status, onSelect, disabled = false }: { status: Tas
       </button>
       {open && (
         <div className="it-menu it-menu--left" role="menu" aria-label="Change status">
-          {ORDER.map((s) => (
+          {(status === "pending_approval" ? ORDER.flatMap((s) => (s === "completed" ? (["pending_approval", s] as TaskStatus[]) : [s])) : ORDER).map((s) => (
             <button
               key={s}
               type="button"
@@ -53,7 +54,10 @@ export function StatusMenu({ status, onSelect, disabled = false }: { status: Tas
               }}
             >
               <StatusRing status={s} />
-              <span style={{ flex: 1 }}>{STATUS_LABEL[s]}</span>
+              <span style={{ flex: 1 }}>
+                {STATUS_LABEL[s]}
+                {s === "completed" && needsApproval && status !== "completed" && status !== "pending_approval" && <span className="it-caption it-muted"> · needs approval</span>}
+              </span>
               {s === status && <Check size={16} strokeWidth={1.5} aria-hidden="true" />}
             </button>
           ))}

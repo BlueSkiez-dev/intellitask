@@ -25,6 +25,14 @@ export default async function FocusPage() {
     .eq("user_id", user.id)
     .in("project_id", projectIds.length ? projectIds : ["00000000-0000-0000-0000-000000000000"]);
 
+  // Tasks someone marked as completed that are waiting on my approval (migration 0014).
+  const { data: approvalRows } = await supabase
+    .from("task_approvals")
+    .select("tasks(id, title, status, due_date, status_reason, project_id, completed_at, projects(name, color))")
+    .eq("user_id", user.id)
+    .is("approved_at", null)
+    .in("project_id", projectIds.length ? projectIds : ["00000000-0000-0000-0000-000000000000"]);
+
   const { today, weekOut, weekAgo } = focusWindow();
 
   const tasks: FocusTask[] = (data ?? []).map((t) => {
@@ -38,28 +46,36 @@ export default async function FocusPage() {
     .sort((a, b) => (a.due_date ?? "9999").localeCompare(b.due_date ?? "9999"))
     .map((t) => ({ id: t.id, title: t.title, status: t.status as TaskStatus, due_date: t.due_date, status_reason: t.status_reason, project_id: t.project_id, project_name: t.projects?.name ?? "", project_color: t.projects?.color ?? "clay", completed_at: t.completed_at }));
 
-  const open = tasks.filter((t) => t.status !== "completed" && t.status !== "cancelled");
+  const toApprove: FocusTask[] = (approvalRows ?? [])
+    .map((c) => c.tasks as unknown as { id: string; title: string; status: string; due_date: string | null; status_reason: string | null; project_id: string; completed_at: string | null; projects: { name: string; color: string } | null } | null)
+    .filter((t): t is NonNullable<typeof t> => !!t && t.status === "pending_approval")
+    .map((t) => ({ id: t.id, title: t.title, status: t.status as TaskStatus, due_date: t.due_date, status_reason: t.status_reason, project_id: t.project_id, project_name: t.projects?.name ?? "", project_color: t.projects?.color ?? "clay", completed_at: t.completed_at }));
+  const approvalIds = new Set(toApprove.map((t) => t.id));
+
+  const open = tasks.filter((t) => t.status !== "completed" && t.status !== "cancelled" && !approvalIds.has(t.id));
   // Each task appears once, in the most urgent group it qualifies for (PRD FOC-01).
   const overdue = open.filter((t) => t.due_date && t.due_date < today);
   const stuck = open.filter((t) => !overdue.includes(t) && (t.status === "blocked" || t.status === "waiting"));
   const dueSoon = open.filter((t) => !overdue.includes(t) && !stuck.includes(t) && t.due_date && t.due_date <= weekOut);
-  const inMotion = open.filter((t) => ![...overdue, ...stuck, ...dueSoon].includes(t) && (t.status === "in_motion" || t.status === "in_review"));
+  const inMotion = open.filter((t) => ![...overdue, ...stuck, ...dueSoon].includes(t) && (t.status === "in_motion" || t.status === "in_review" || t.status === "pending_approval"));
   const later = open.filter((t) => ![...overdue, ...stuck, ...dueSoon, ...inMotion].includes(t));
   const doneRecently = tasks.filter((t) => t.status === "completed" && t.completed_at && t.completed_at >= weekAgo);
 
   const first = profile?.display_name?.split(" ")[0];
   const groups = [
+    { key: "approve", title: "Awaiting your approval", tasks: toApprove },
     { key: "overdue", title: "Overdue", tasks: overdue },
     { key: "soon", title: "Due this week", tasks: dueSoon },
     { key: "stuck", title: "Waiting and blocked", tasks: stuck },
     { key: "motion", title: "In motion", tasks: inMotion },
     { key: "later", title: "Later", tasks: later },
-    { key: "collab", title: "Collaborating on", tasks: collaborating },
+    { key: "collab", title: "Collaborating on", tasks: collaborating.filter((t) => !approvalIds.has(t.id)) },
     // Recently completed stays visible so finishing a task is seen, not vanished.
     { key: "done", title: "Completed this week", tasks: doneRecently },
   ].filter((g) => g.tasks.length > 0);
 
   const summary = [
+    toApprove.length && `${toApprove.length} awaiting your approval`,
     overdue.length && `${overdue.length} overdue`,
     dueSoon.length && `${dueSoon.length} due this week`,
     stuck.length && `${stuck.length} waiting or blocked`,
@@ -70,9 +86,9 @@ export default async function FocusPage() {
     <main className="it-page">
       <h1 className="it-title1">My Focus</h1>
       <p className="it-reading" style={{ marginTop: "var(--it-space-3)" }}>
-        {open.length === 0
+        {open.length + toApprove.length === 0
           ? `Nothing on your plate${first ? `, ${first}` : ""}.${doneRecently.length ? ` You completed ${doneRecently.length} ${doneRecently.length === 1 ? "task" : "tasks"} this week.` : ""} New assignments will show up here.`
-          : `${first ? `${first}, you` : "You"} have ${open.length} open ${open.length === 1 ? "task" : "tasks"}${summary.length ? `: ${summary.join(", ")}.` : "."}`}
+          : `${first ? `${first}, you` : "You"} have ${open.length + toApprove.length} open ${open.length + toApprove.length === 1 ? "task" : "tasks"}${summary.length ? `: ${summary.join(", ")}.` : "."}`}
       </p>
 
       {groups.length === 0 ? (

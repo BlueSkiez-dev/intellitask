@@ -55,6 +55,7 @@ export function TaskFilters({ filters, projects, members }: { filters: Filters; 
           <option value="waiting">Waiting</option>
           <option value="blocked">Blocked</option>
           <option value="in_review">In Review</option>
+          <option value="pending_approval">Pending approval</option>
           <option value="completed">Completed</option>
           <option value="cancelled">Cancelled</option>
         </select>

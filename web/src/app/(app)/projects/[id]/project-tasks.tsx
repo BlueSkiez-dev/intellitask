@@ -1,14 +1,14 @@
 "use client";
 
-import { useEffect, useOptimistic, useState, useTransition } from "react";
-import { useRouter } from "next/navigation";
-import { X, FileText, ArrowRightLeft, CalendarClock, UserRound, Sparkles } from "lucide-react";
+import { useEffect, useOptimistic, useRef, useState, useSyncExternalStore, useTransition } from "react";
+import { useRouter, useSearchParams } from "next/navigation";
+import { X, FileText, ArrowRightLeft, CalendarClock, UserRound, Sparkles, Check, CircleCheck } from "lucide-react";
 import { StatusRing, Avatar, formatShortDate, STATUS_LABEL, type TaskStatus } from "@/components/status";
 import { StatusMenu } from "@/components/status-menu";
 import { TaskOwner } from "./task-owner";
 import { CommentComposer } from "./comment-composer";
 import { TaskCollaborators, CollaboratorStack } from "./task-collaborators";
-import { setTaskStatus, setTaskFields, getTaskDetail, deleteComment, type TaskDetail } from "./actions";
+import { setTaskStatus, setTaskFields, getTaskDetail, deleteComment, approveCompletion, requestChanges, type TaskDetail } from "./actions";
 
 type Member = { id: string; name: string };
 type Task = { id: string; title: string; status: TaskStatus; owner_id: string | null; due_date: string | null; start_date: string | null; is_milestone: boolean; workstream_id: string | null; status_reason: string | null; collaborator_ids: string[] };
@@ -24,16 +24,32 @@ export function ProjectTasks(props: {
   projectMemberIds: string[];
   canEdit: boolean;
   today: string;
-  initialTaskId?: string | null;
   me: string;
 }) {
-  const { projectId, workstreams, tasks, members, projectMemberIds, canEdit, today, initialTaskId, me } = props;
+  const { projectId, workstreams, tasks, members, projectMemberIds, canEdit, today, me } = props;
   const router = useRouter();
-  const [selected, setSelected] = useState<string | null>(initialTaskId ?? null);
+  // The open task lives in the address (?task=), so links from notifications, My Focus and the Timeline always open it,
+  // even when this page was already open. Changing it uses the history API, which doesn't reload the page.
+  const selected = useSearchParams().get("task");
+  const setSelected = (id: string | null) => {
+    const params = new URLSearchParams(window.location.search);
+    if (id) params.set("task", id);
+    else params.delete("task");
+    const qs = params.toString();
+    window.history.replaceState(null, "", qs ? `?${qs}` : window.location.pathname);
+  };
   const [optimistic, setOptimistic] = useOptimistic(tasks, (state, patch: { id: string; status: TaskStatus }) => state.map((t) => (t.id === patch.id ? { ...t, status: patch.status } : t)));
   const [, start] = useTransition();
   const [reasonFor, setReasonFor] = useState<{ id: string; status: "waiting" | "blocked" } | null>(null);
   const [refreshKey, setRefreshKey] = useState(0);
+
+  // Arriving from a link: bring the task's row into view too.
+  useEffect(() => {
+    if (selected) document.getElementById(`task-row-${selected}`)?.scrollIntoView({ block: "nearest" });
+  }, [selected]);
+
+  // Completing a task other people are on needs their approval (migration 0014).
+  const needsApproval = (t: Task) => [t.owner_id, ...t.collaborator_ids].some((id) => id && id !== me);
 
   function changeStatus(t: Task, s: TaskStatus) {
     if (s === "waiting" || s === "blocked") {
@@ -43,7 +59,7 @@ export function ProjectTasks(props: {
       return;
     }
     start(async () => {
-      setOptimistic({ id: t.id, status: s });
+      setOptimistic({ id: t.id, status: s === "completed" && needsApproval(t) ? "pending_approval" : s });
       await setTaskStatus(projectId, t.id, s);
       setRefreshKey((k) => k + 1);
       router.refresh();
@@ -73,6 +89,7 @@ export function ProjectTasks(props: {
                   return (
                     <div
                       key={t.id}
+                      id={`task-row-${t.id}`}
                       role="option"
                       tabIndex={0}
                       aria-selected={selected === t.id}
@@ -82,7 +99,7 @@ export function ProjectTasks(props: {
                         if (e.key === "Enter") setSelected(t.id);
                       }}
                     >
-                      <StatusMenu status={t.status} disabled={!canEdit} onSelect={(s) => changeStatus(t, s)} />
+                      <StatusMenu status={t.status} disabled={!canEdit} needsApproval={needsApproval(t)} onSelect={(s) => changeStatus(t, s)} />
                       <span className="it-row__title">{t.title}</span>
                       {t.is_milestone && <span className="it-tag">Milestone</span>}
                       {(t.status === "blocked" || t.status === "waiting") && t.status_reason && (
@@ -117,6 +134,7 @@ export function ProjectTasks(props: {
           ownerName={nameOf(selectedTask.owner_id)}
           refreshKey={refreshKey}
           me={me}
+          needsApproval={needsApproval(selectedTask)}
           askReason={reasonFor?.id === selectedTask.id ? reasonFor.status : null}
           onReasonDone={() => setReasonFor(null)}
           onStatus={(s) => changeStatus(selectedTask, s)}
@@ -148,8 +166,10 @@ function TaskPanel(props: {
   onClose: () => void;
   onChanged: () => void;
   me: string;
+  needsApproval: boolean;
 }) {
-  const { me, projectId, task, members, projectMemberIds, canEdit, refreshKey, askReason, onReasonDone, onStatus, onClose, onChanged } = props;
+  const { me, projectId, task, members, projectMemberIds, canEdit, refreshKey, askReason, onReasonDone, onStatus, onClose, onChanged, needsApproval } = props;
+  const resize = usePanelWidth();
   const [detail, setDetail] = useState<TaskDetail | null>(null);
   const [reason, setReason] = useState("");
   const [note, setNote] = useState<string | null>(null);
@@ -169,7 +189,21 @@ function TaskPanel(props: {
   const d = detail?.task;
 
   return (
-    <aside className="it-panel" aria-label="Task details" style={{ position: "sticky", top: 0 }}>
+    <aside className="it-panel it-panel--task" aria-label="Task details" style={{ "--it-panel-w": `${resize.width}px` } as React.CSSProperties}>
+      <div
+        className="it-panel__resize"
+        role="separator"
+        aria-orientation="vertical"
+        aria-label="Resize task panel"
+        aria-valuenow={resize.width}
+        aria-valuemin={PANEL_MIN}
+        aria-valuemax={PANEL_MAX}
+        tabIndex={0}
+        title="Drag to resize. Double-click to reset."
+        onPointerDown={resize.onPointerDown}
+        onKeyDown={resize.onKeyDown}
+        onDoubleClick={resize.reset}
+      />
       <div className="it-row-flex" style={{ justifyContent: "space-between" }}>
         <span className="it-caption">Task</span>
         <button className="it-btn it-btn--ghost it-btn--icon it-btn--sm" aria-label="Close task" onClick={onClose}>
@@ -180,7 +214,7 @@ function TaskPanel(props: {
 
       <div className="it-row-flex" style={{ flexWrap: "wrap", marginBottom: "var(--it-space-4)" }}>
         <span className="it-row-flex" style={{ gap: "var(--it-space-1-5)" }}>
-          <StatusMenu status={task.status} disabled={!canEdit} onSelect={onStatus} />
+          <StatusMenu status={task.status} disabled={!canEdit} needsApproval={needsApproval} onSelect={onStatus} />
           <span className="it-body-sm">{STATUS_LABEL[task.status]}</span>
         </span>
         {d?.origin === "ai_inferred" && (
@@ -233,7 +267,11 @@ function TaskPanel(props: {
         </p>
       )}
 
-      {task.status === "completed" && canEdit && (
+      {task.status === "pending_approval" && detail && (
+        <ApprovalCard projectId={projectId} taskId={task.id} detail={detail} me={me} nameOf={nameOf} members={members} onChanged={onChanged} />
+      )}
+
+      {(task.status === "completed" || task.status === "pending_approval") && canEdit && (
         <label className="it-field" style={{ marginBottom: "var(--it-space-4)" }}>
           <span className="it-field__label">Completion note (optional)</span>
           <textarea
@@ -390,7 +428,7 @@ function TaskPanel(props: {
                     }}
                   />
                 ) : (
-                  <p className="it-comment__text">{renderMentions(item.body, members)}</p>
+                  <p className="it-comment__text">{renderCommentBody(item.body, members)}</p>
                 )}
                 {confirmId === item.id && (
                   <div className="it-comment__confirm" role="alert">
@@ -436,8 +474,170 @@ function TaskPanel(props: {
 function eventIcon(type: string) {
   if (type === "task_assigned" || type.startsWith("task_collaborator_")) return <UserRound {...icon} />;
   if (type === "task_due_changed" || type === "task_start_changed" || type === "task_milestone_changed") return <CalendarClock {...icon} />;
-  if (type === "task_status_changed") return <ArrowRightLeft {...icon} />;
+  if (type === "task_status_changed" || type === "task_completion_changes_requested") return <ArrowRightLeft {...icon} />;
+  if (type === "task_completion_approved") return <CircleCheck {...icon} />;
   return <Sparkles {...icon} />;
+}
+
+/** Who's approved a task marked as completed, with Approve / Request changes for people still to decide (migration 0014). */
+function ApprovalCard(props: { projectId: string; taskId: string; detail: TaskDetail; me: string; members: Member[]; nameOf: (id: string | null) => string; onChanged: () => void }) {
+  const { projectId, taskId, detail, me, nameOf, onChanged } = props;
+  const [asking, setAsking] = useState(false);
+  const [reason, setReason] = useState("");
+  const [error, setError] = useState<string | null>(null);
+  const [busy, start] = useTransition();
+  const approvals = detail.approvals;
+  const done = approvals.filter((a) => a.approved_at).length;
+  const mine = approvals.find((a) => a.user_id === me);
+  const requester = detail.task.approval_requested_by;
+
+  const run = (fn: () => Promise<{ ok: boolean; error?: string }>) =>
+    start(async () => {
+      setError(null);
+      const r = await fn();
+      if (!r.ok) setError(r.error ?? "Something went wrong.");
+      else {
+        setAsking(false);
+        setReason("");
+      }
+      onChanged();
+    });
+
+  return (
+    <section className="it-approval" aria-label="Approval">
+      <div className="it-approval__head">
+        <b>Waiting for approval</b>
+        <span className="it-caption">
+          {done} of {approvals.length} approved
+        </span>
+      </div>
+      <p className="it-body-sm it-secondary" style={{ margin: "var(--it-space-1) 0 var(--it-space-3)" }}>
+        {requester === me ? "You" : nameOf(requester)} marked this as completed. It&apos;s completed once everyone else on the task approves.
+      </p>
+      <ul className="it-approval__list">
+        {approvals.map((a) => (
+          <li key={a.user_id}>
+            <Avatar id={a.user_id} name={nameOf(a.user_id)} />
+            <span className="it-approval__name">{a.user_id === me ? "You" : nameOf(a.user_id)}</span>
+            {a.approved_at ? (
+              <span className="it-approval__state it-approval__state--done">
+                <Check size={14} strokeWidth={1.75} aria-hidden="true" /> Approved
+              </span>
+            ) : (
+              <span className="it-approval__state">Waiting</span>
+            )}
+          </li>
+        ))}
+      </ul>
+
+      {mine && !mine.approved_at && !asking && (
+        <div className="it-row-flex" style={{ marginTop: "var(--it-space-3)" }}>
+          <button className="it-btn it-btn--primary it-btn--sm" disabled={busy} aria-busy={busy} onClick={() => run(() => approveCompletion(projectId, taskId))}>
+            <Check size={14} strokeWidth={1.75} aria-hidden="true" />
+            Approve
+          </button>
+          <button className="it-btn it-btn--ghost it-btn--sm" disabled={busy} onClick={() => setAsking(true)}>
+            Request changes
+          </button>
+        </div>
+      )}
+      {mine && asking && (
+        <form
+          className="it-stack"
+          style={{ marginTop: "var(--it-space-3)" }}
+          onSubmit={(e) => {
+            e.preventDefault();
+            run(() => requestChanges(projectId, taskId, reason));
+          }}
+        >
+          <label className="it-field">
+            <span className="it-field__label">What needs to change?</span>
+            <textarea className="it-input" style={{ minHeight: 64, background: "var(--it-semantic-bg-surface)" }} value={reason} onChange={(e) => setReason(e.target.value)} placeholder="The receipt isn't attached yet" autoFocus />
+          </label>
+          <div className="it-row-flex">
+            <button className="it-btn it-btn--primary it-btn--sm" type="submit" disabled={busy || !reason.trim()} aria-busy={busy}>
+              Send back to In Motion
+            </button>
+            <button className="it-btn it-btn--ghost it-btn--sm" type="button" onClick={() => setAsking(false)}>
+              Cancel
+            </button>
+          </div>
+        </form>
+      )}
+      {requester === me && <p className="it-caption" style={{ margin: "var(--it-space-3) 0 0" }}>To withdraw, change the status.</p>}
+      {error && (
+        <p className="it-caption" role="alert" style={{ color: "var(--it-semantic-feedback-danger-fg)", margin: "var(--it-space-2) 0 0" }}>
+          {error}
+        </p>
+      )}
+    </section>
+  );
+}
+
+// Task panel width: dragged from its left edge, remembered per browser (design system layout.taskPanel*).
+const PANEL_DEFAULT = 480;
+const PANEL_MIN = 360;
+const PANEL_MAX = 960;
+const PANEL_KEY = "it-task-panel-width";
+const panelListeners = new Set<() => void>();
+const clampWidth = (w: number) => Math.round(Math.min(Math.max(w, PANEL_MIN), Math.min(PANEL_MAX, typeof window === "undefined" ? PANEL_MAX : window.innerWidth * 0.7)));
+const readWidth = () => {
+  const v = Number(window.localStorage.getItem(PANEL_KEY));
+  return v ? clampWidth(v) : PANEL_DEFAULT;
+};
+const saveWidth = (w: number) => {
+  window.localStorage.setItem(PANEL_KEY, String(w));
+  panelListeners.forEach((l) => l());
+};
+
+function usePanelWidth() {
+  const stored = useSyncExternalStore(
+    (l) => {
+      panelListeners.add(l);
+      return () => panelListeners.delete(l);
+    },
+    readWidth,
+    () => PANEL_DEFAULT,
+  );
+  const [dragging, setDragging] = useState<number | null>(null);
+  const start = useRef<{ x: number; w: number } | null>(null);
+  const width = dragging ?? stored;
+
+  return {
+    width,
+    onPointerDown(e: React.PointerEvent<HTMLDivElement>) {
+      e.preventDefault();
+      start.current = { x: e.clientX, w: width };
+      const el = e.currentTarget;
+      el.setPointerCapture(e.pointerId);
+      let last = width;
+      const move = (ev: PointerEvent) => {
+        if (!start.current) return;
+        last = clampWidth(start.current.w + (start.current.x - ev.clientX));
+        setDragging(last);
+      };
+      const up = () => {
+        el.removeEventListener("pointermove", move);
+        el.removeEventListener("pointerup", up);
+        el.removeEventListener("pointercancel", up);
+        start.current = null;
+        saveWidth(last);
+        setDragging(null);
+      };
+      el.addEventListener("pointermove", move);
+      el.addEventListener("pointerup", up);
+      el.addEventListener("pointercancel", up);
+    },
+    onKeyDown(e: React.KeyboardEvent) {
+      if (e.key === "ArrowLeft" || e.key === "ArrowRight") {
+        e.preventDefault();
+        saveWidth(clampWidth(width + (e.key === "ArrowLeft" ? 32 : -32)));
+      }
+    },
+    reset() {
+      saveWidth(PANEL_DEFAULT);
+    },
+  };
 }
 
 function describeEvent(type: string, p: Record<string, unknown>, nameOf: (id: string | null) => string) {
@@ -450,7 +650,12 @@ function describeEvent(type: string, p: Record<string, unknown>, nameOf: (id: st
     case "task_collaborator_removed":
       return `removed ${nameOf(p.user_id as string)} as a collaborator`;
     case "task_status_changed":
+      if (p.to === "pending_approval") return "marked it as completed, pending approval";
       return `moved it to ${statusName(p.to)}${p.reason ? `: ${p.reason}` : ""}`;
+    case "task_completion_approved":
+      return "approved it";
+    case "task_completion_changes_requested":
+      return `requested changes${p.reason ? `: ${p.reason}` : ""}`;
     case "task_due_changed":
       return p.to ? `set the due date to ${formatShortDate(p.to as string)}` : "cleared the due date";
     case "task_start_changed":
@@ -462,9 +667,25 @@ function describeEvent(type: string, p: Record<string, unknown>, nameOf: (id: st
   }
 }
 
-function renderMentions(body: string, members: Member[]) {
+// Web addresses in comments: http(s):// or www., ending before trailing punctuation.
+const URL_RE = /((?:https?:\/\/|www\.)[^\s<>"]+[^\s<>".,:;!?'")\]])/gi;
+
+/** Links open in a new tab, with no access back to Intellitask (noopener). Only web addresses become links. */
+function linkify(text: string, key: string) {
+  return text.split(URL_RE).map((part, i) => {
+    if (i % 2 === 0) return part;
+    const href = /^https?:\/\//i.test(part) ? part : `https://${part}`;
+    return (
+      <a key={`${key}-${i}`} href={href} target="_blank" rel="noopener noreferrer" className="it-comment__link">
+        {part}
+      </a>
+    );
+  });
+}
+
+function renderCommentBody(body: string, members: Member[]) {
   const names = members.map((m) => m.name).sort((a, b) => b.length - a.length);
-  if (!names.length) return body;
+  if (!names.length) return linkify(body, "t");
   const re = new RegExp(`(@(?:${names.map((n) => n.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")).join("|")}))`, "g");
   return body.split(re).map((part, i) =>
     part.startsWith("@") && names.includes(part.slice(1)) ? (
@@ -472,7 +693,7 @@ function renderMentions(body: string, members: Member[]) {
         {part}
       </span>
     ) : (
-      part
+      linkify(part, String(i))
     ),
   );
 }

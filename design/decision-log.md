@@ -209,7 +209,35 @@ _(All Phase 2 questions are resolved; see the sections above.)_
   - In the database, in a rolled-back trial: the owner can't be added as a collaborator, becoming owner drops the collaboration, and leaving the project drops it.
 - **Not yet:** collaborators aren't shown on the Timeline or All tasks, and aren't used in AI plans or Ask.
 
-### Known gaps and follow-ups
+### Completion approvals, task panel and comment links (7 Dec 2026)
+Asked for by the product owner:
+1. **Everyone on a task approves its completion.** When someone marks a task Completed and other people are on it (the owner and collaborators), it moves to a new **Pending approval** status. Everyone else on the task is notified and asked to approve; when all have approved, it becomes Completed.
+   - **Request changes:** an approver can send it back to In Motion with a required reason, which goes to the person who marked it completed.
+   - **Nobody else on the task:** Completed works immediately, as before.
+   - **Who gets the credit:** completion is credited to the person who did the work, not the last approver.
+   - **People join or leave while it's pending:** the approver list follows who's on the task (people added are asked; people removed drop off). If nobody is left to approve, it completes.
+   - **Where it's enforced:** in the database (migrations `0013`, `0014`), so a direct update can't skip outstanding approvals.
+   - **Emails:** approval requests and requested changes follow the "Work assigned to me" setting, which is on by default.
+   - **My Focus** has an "Awaiting your approval" group, and **Team Pulse** lists pending approvals under Needs attention.
+2. **Notifications open the task.** The panel used to stay shut when the project page was already open, because the page kept its earlier state. The open task is now part of the page address, so every link opens it.
+3. **Wider task panel:** 480px by default instead of 340px. It can be dragged between 360px and 960px (keyboard too), and the width is remembered.
+4. **Links in comments** are clickable and open in a new tab.
+
+**Verified:**
+- In a rolled-back database trial, as both test accounts:
+  - Alone, a task completes directly. With a collaborator, it goes to Pending and the collaborator is notified.
+  - A forced complete stays Pending, and the requester can't approve their own task.
+  - Approving completes the task and credits the requester.
+  - A blank reason is refused, and Request changes sends the task back to In Motion and notifies the requester.
+  - If the approver leaves, the task completes. When the owner changes, the new owner becomes the approver.
+- In the browser, the whole flow across both accounts:
+  - Sam received the request in My Focus and Notifications, requested changes, then marked the task completed himself.
+  - Dev approved from the notification and the task completed, credited to Sam.
+  - Notifications reopen the task even when the project page was already open.
+  - Resize: drag, the cap and reset. Comment links: href, new tab, trailing punctuation.
+- Production build passes.
+
+
 - Audio transcription, XLSX and PPTX need a speech-to-text provider or parser decision (PRD SRC-01 and SRC-04 MUST items). The Record tab says so honestly.
 - The composer doesn't yet list sources added in an earlier visit.
 - Email notifications need the owner's Resend key (and a verified domain for anyone but the owner).
