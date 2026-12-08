@@ -3,12 +3,13 @@
   "$description": "Intellitask design system: the single source of truth for all design and implementation work. Token values use the W3C Design Tokens (DTCG) format; aliases use {path.to.token}. CSS and framework tokens are generated from this file (see build-css.mjs). Do not edit the generated files.",
   "meta": {
     "name": "Intellitask Design System",
-    "version": "1.13.0",
-    "status": "Approved 2026-12-08 (v1.13.0: edit and delete tasks)",
+    "version": "1.14.0",
+    "status": "Approved 2026-12-09 (v1.14.0: dark theme)",
     "updated": "2026-11-24",
     "direction": "Quiet ledger, refined (approved 2026-11-24)",
     "themes": [
-      "light"
+      "light",
+      "dark"
     ],
     "themeNote": "Light mode only for V1. Every component consumes semantic tokens, so a dark theme can be added later by overriding the semantic layer alone.",
     "references": [
@@ -139,6 +140,108 @@
       "teal": {
         "$value": "#4F8A8B"
       }
+    },
+    "night": {
+      "50": {
+        "$value": "#FFFFFF",
+        "$description": "Dark primary hover"
+      },
+      "100": {
+        "$value": "#E9E6E0",
+        "$description": "Dark primary text, ink actions"
+      },
+      "300": {
+        "$value": "#BDBAB4",
+        "$description": "Dark secondary text"
+      },
+      "400": {
+        "$value": "#8E8C94",
+        "$description": "Dark muted text (5.2:1 on surface)"
+      },
+      "500": {
+        "$value": "#6E6C74",
+        "$description": "Dark control line, Ready ring"
+      },
+      "600": {
+        "$value": "#55535A",
+        "$description": "Dark disabled, cancelled"
+      },
+      "700": {
+        "$value": "#302F36",
+        "$description": "Dark secondary hover"
+      },
+      "750": {
+        "$value": "#26252B",
+        "$description": "Dark hover"
+      },
+      "800": {
+        "$value": "#2B2A30",
+        "$description": "Dark sunken strong, selected"
+      },
+      "850": {
+        "$value": "#232227",
+        "$description": "Dark sunken (sidebar, secondary buttons, sunken cards)"
+      },
+      "900": {
+        "$value": "#1A191E",
+        "$description": "Dark surface (panels, cards, menus)"
+      },
+      "950": {
+        "$value": "#131216",
+        "$description": "Dark canvas"
+      },
+      "$type": "color",
+      "$description": "Dark theme neutrals. Warm, slightly violet-leaning greys so dark mode keeps the ledger's paper warmth. Used only through themes.dark."
+    },
+    "nightDusk": {
+      "300": {
+        "$value": "#C9BCF0",
+        "$description": "AI text on dark"
+      },
+      "400": {
+        "$value": "#9C8AE6",
+        "$description": "AI solid (dots, outlines, bars) on dark"
+      },
+      "500": {
+        "$value": "#7A68C2",
+        "$description": "AI button hover on dark"
+      },
+      "600": {
+        "$value": "#6B58B5",
+        "$description": "AI button on dark (white text 5.4:1)"
+      },
+      "900": {
+        "$value": "#322A50",
+        "$description": "AI tint strong on dark"
+      },
+      "950": {
+        "$value": "#26213A",
+        "$description": "AI tint on dark"
+      },
+      "$type": "color",
+      "$description": "Dusk (AI) for the dark theme: lighter so it reads on dark surfaces."
+    },
+    "nightFeedback": {
+      "$type": "color",
+      "$description": "Feedback hues for the dark theme. Fg colours pass 4.5:1 on their Bg.",
+      "amberFg": {
+        "$value": "#E6B160"
+      },
+      "amberBg": {
+        "$value": "#33281A"
+      },
+      "greenFg": {
+        "$value": "#79C29C"
+      },
+      "greenBg": {
+        "$value": "#1A2C23"
+      },
+      "redFg": {
+        "$value": "#EF8B80"
+      },
+      "redBg": {
+        "$value": "#36201E"
+      }
     }
   },
   "semantic": {
@@ -209,6 +312,14 @@
       "link": {
         "$value": "{color.neutral.900}",
         "$description": "Links are ink and underlined, never coloured"
+      },
+      "onColor": {
+        "$value": "{color.neutral.0}",
+        "$description": "Text on avatars and the atmosphere. White in every theme."
+      },
+      "onColorMuted": {
+        "$value": "rgba(255,255,255,0.66)",
+        "$description": "Secondary text on the atmosphere. Same in every theme."
       }
     },
     "action": {
@@ -715,7 +826,7 @@
   },
   "focusRing": {
     "$type": "shadow",
-    "$value": "0 0 0 2px {color.neutral.25}, 0 0 0 4px {color.neutral.900}",
+    "$value": "0 0 0 2px {semantic.bg.canvas}, 0 0 0 4px {semantic.line.focus}",
     "$description": "2px canvas gap then a 2px ink ring. Applied on :focus-visible to every interactive element."
   },
   "elevation": {
@@ -1112,7 +1223,8 @@
         "item": "40px square, radius md, icon only, tooltip with label"
       },
       "account": "Bottom of the sidebar: avatar + name + ghost icon sign-out button. Hidden on mobile.",
-      "unreadAlert": "With unread notifications, the Notifications count is an 18px pill filled with status.blocked red and white 11px semibold numbers. The bell turns the same red with a soft red glow, and every 7s it gives a 0.8s ring (a damped swing from the top) as its glow briefly brightens. In the collapsed sidebar the number is hidden and a 7px red dot sits on the bell. Reduced motion: no ring, a steady glow. Approved 2026-12-07."
+      "unreadAlert": "With unread notifications, the Notifications count is an 18px pill filled with status.blocked red and white 11px semibold numbers. The bell turns the same red with a soft red glow, and every 7s it gives a 0.8s ring (a damped swing from the top) as its glow briefly brightens. In the collapsed sidebar the number is hidden and a 7px red dot sits on the bell. Reduced motion: no ring, a steady glow. Approved 2026-12-07.",
+      "themeSwitch": "Ghost icon button in the sidebar footer, before Sign out. The icon shows the current choice (Monitor = Match system, Sun = Light, Moon = Dark). It opens a menu above the button with the three options as menuitemradio, each with its icon and a check on the current one. The choice is saved per browser (localStorage 'it-theme'); Match system removes it. A script at the start of <body> applies a saved choice before first paint. In the tablet rail, the footer's avatar, theme and sign-out buttons stack vertically. Phones (no sidebar footer) follow the system setting or the browser's last choice."
     },
     "pageHeader": {
       "anatomy": [
@@ -1695,7 +1807,8 @@
     "color": [
       "Ink is for human and primary actions. Dusk is for AI only, and always comes with a label, a dot or a dashed form so it never relies on colour alone.",
       "Amber means 'a person needs to decide something'. Green and red appear only for status and results.",
-      "Links are ink and underlined. No blue."
+      "Links are ink and underlined. No blue.",
+      "Dark theme: ink and paper swap. Primary actions are light ink on dark paper, dusk stays AI-only, and colour fields (avatars, the atmosphere) keep white text in both themes (semantic.text.onColor)."
     ],
     "aiSignature": [
       "Dashed + violet = AI, not yet confirmed. Solid = confirmed by a person.",
@@ -1752,5 +1865,200 @@
       "Apply consistently",
       "Log it in the decision log"
     ]
+  },
+  "themes": {
+    "$description": "Theme overrides. Light is the base (the tokens above). Each theme lists only the tokens it changes; build-css.mjs emits them under [data-theme=\"<name>\"] and, for dark, under prefers-color-scheme: dark when the person hasn't chosen a theme.",
+    "dark": {
+      "$description": "Dark theme (approved 2026-12-09). Ink and paper swap: primary actions become light ink on dark paper. Dusk stays AI-only, lifted to read on dark. Shadows deepen and gain a hairline edge, since a shadow alone doesn't show on dark.",
+      "semantic": {
+        "bg": {
+          "canvas": {
+            "$value": "{color.night.950}"
+          },
+          "sunken": {
+            "$value": "{color.night.850}"
+          },
+          "sunkenStrong": {
+            "$value": "{color.night.800}"
+          },
+          "surface": {
+            "$value": "{color.night.900}"
+          },
+          "hover": {
+            "$value": "{color.night.750}"
+          },
+          "selected": {
+            "$value": "{color.night.800}"
+          },
+          "selectedAi": {
+            "$value": "{color.nightDusk.950}"
+          },
+          "inverse": {
+            "$value": "{color.night.100}"
+          },
+          "glassLight": {
+            "$value": "rgba(26,25,30,0.82)"
+          },
+          "scrim": {
+            "$value": "rgba(0,0,0,0.55)"
+          }
+        },
+        "text": {
+          "primary": {
+            "$value": "{color.night.100}"
+          },
+          "secondary": {
+            "$value": "{color.night.300}"
+          },
+          "muted": {
+            "$value": "{color.night.400}"
+          },
+          "disabled": {
+            "$value": "{color.night.600}"
+          },
+          "inverse": {
+            "$value": "{color.night.950}"
+          },
+          "inverseMuted": {
+            "$value": "rgba(19,18,22,0.66)"
+          },
+          "ai": {
+            "$value": "{color.nightDusk.300}"
+          },
+          "link": {
+            "$value": "{color.night.100}"
+          }
+        },
+        "action": {
+          "primaryBg": {
+            "$value": "{color.night.100}"
+          },
+          "primaryBgHover": {
+            "$value": "{color.night.50}"
+          },
+          "primaryFg": {
+            "$value": "{color.night.950}"
+          },
+          "secondaryBg": {
+            "$value": "{color.night.750}"
+          },
+          "secondaryBgHover": {
+            "$value": "{color.night.700}"
+          },
+          "secondaryFg": {
+            "$value": "{color.night.100}"
+          },
+          "ghostBgHover": {
+            "$value": "{color.night.750}"
+          },
+          "ghostFg": {
+            "$value": "{color.night.300}"
+          },
+          "aiBg": {
+            "$value": "{color.nightDusk.600}"
+          },
+          "aiBgHover": {
+            "$value": "{color.nightDusk.500}"
+          },
+          "aiFg": {
+            "$value": "{color.neutral.0}"
+          },
+          "dangerFg": {
+            "$value": "{color.nightFeedback.redFg}"
+          }
+        },
+        "line": {
+          "focus": {
+            "$value": "{color.night.100}"
+          },
+          "control": {
+            "$value": "{color.night.500}"
+          },
+          "subtle": {
+            "$value": "rgba(255,255,255,0.08)"
+          }
+        },
+        "ai": {
+          "solid": {
+            "$value": "{color.nightDusk.400}"
+          },
+          "tint": {
+            "$value": "{color.nightDusk.950}"
+          },
+          "tintStrong": {
+            "$value": "{color.nightDusk.900}"
+          },
+          "text": {
+            "$value": "{color.nightDusk.300}"
+          },
+          "onDark": {
+            "$value": "{color.nightDusk.300}"
+          }
+        },
+        "feedback": {
+          "attentionBg": {
+            "$value": "{color.nightFeedback.amberBg}"
+          },
+          "attentionFg": {
+            "$value": "{color.nightFeedback.amberFg}"
+          },
+          "successBg": {
+            "$value": "{color.nightFeedback.greenBg}"
+          },
+          "successFg": {
+            "$value": "{color.nightFeedback.greenFg}"
+          },
+          "dangerBg": {
+            "$value": "{color.nightFeedback.redBg}"
+          },
+          "dangerFg": {
+            "$value": "{color.nightFeedback.redFg}"
+          }
+        },
+        "status": {
+          "ready": {
+            "$value": "{color.night.500}"
+          },
+          "inMotion": {
+            "$value": "{color.night.100}"
+          },
+          "waiting": {
+            "$value": "{color.nightFeedback.amberFg}"
+          },
+          "blocked": {
+            "$value": "{color.nightFeedback.redFg}"
+          },
+          "inReview": {
+            "$value": "{color.nightFeedback.greenFg}"
+          },
+          "pendingApproval": {
+            "$value": "{color.night.100}"
+          },
+          "completed": {
+            "$value": "{color.night.100}"
+          },
+          "cancelled": {
+            "$value": "{color.night.600}"
+          },
+          "overdue": {
+            "$value": "{color.nightFeedback.redFg}"
+          }
+        }
+      },
+      "elevation": {
+        "lift1": {
+          "$value": "0 0 0 1px rgba(255,255,255,.06), 0 1px 2px rgba(0,0,0,.3), 0 6px 20px rgba(0,0,0,.35)"
+        },
+        "lift2": {
+          "$value": "0 0 0 1px rgba(255,255,255,.06), 0 2px 6px rgba(0,0,0,.35), 0 16px 40px rgba(0,0,0,.5)"
+        },
+        "floating": {
+          "$value": "0 0 0 1px rgba(255,255,255,.08), 0 12px 32px rgba(0,0,0,.55)"
+        },
+        "focusCard": {
+          "$value": "0 0 0 1px rgba(255,255,255,.06), 0 20px 60px rgba(0,0,0,.5)"
+        }
+      }
+    }
   }
 }

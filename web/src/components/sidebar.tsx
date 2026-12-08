@@ -6,6 +6,7 @@ import { Target, Folder, Activity, ListChecks, CalendarRange, Users, FileStack, 
 import { Avatar } from "@/components/status";
 import { signOut } from "@/app/(app)/account-actions";
 import { WorkspaceSwitcher } from "@/components/workspace-switcher";
+import { ThemeSwitch } from "@/components/theme-switch";
 
 const NAV: { href: string; label: string; icon: LucideIcon }[] = [
   { href: "/focus", label: "My Focus", icon: Target },
@@ -63,6 +64,7 @@ export function Sidebar({ workspace, workspaces, projects, unread, me }: { works
           <span className="it-nav__label" style={{ flex: 1, minWidth: 0, overflow: "hidden", textOverflow: "ellipsis", whiteSpace: "nowrap" }}>
             {me.name}
           </span>
+          <ThemeSwitch />
           <button className="it-btn it-btn--ghost it-btn--icon it-btn--sm" aria-label="Sign out" title="Sign out">
             <LogOut size={16} strokeWidth={1.5} aria-hidden="true" />
           </button>

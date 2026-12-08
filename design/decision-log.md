@@ -247,6 +247,16 @@ Requested by the product owner: edit a task's title and description, and delete 
 - **Deleting:** a bin in the panel header shows an inline confirmation naming the task: its comments and history go with it, and it can't be undone. Deleting goes through `delete_task()` (migration `0015`). It records "deleted …" in the project's activity, which outlives the task, and tells the owner and collaborators. There is still no direct delete permission on the table.
 - **Not done:** no undo or trash for deleted tasks. Tasks that depended on a deleted task simply lose that dependency.
 
+### Dark theme (9 Dec 2026)
+
+Requested by the product owner: the platform in dark mode as well.
+
+- **Choosing:** a theme button in the sidebar footer offers Match system, Light and Dark. Match system is the default, so people whose computer is set to dark mode get dark straight away. The choice is saved per browser. On phones there's no sidebar footer, so the app follows the phone's setting.
+- **Palette:** a warm "night" ramp that keeps the ledger's paper warmth. Ink and paper swap, so primary buttons are light on dark. Dusk stays AI-only, lifted so it reads on dark. Amber, green and red are lightened to pass 4.5:1 contrast on their tints. Shadows deepen and gain a faint hairline edge, because a shadow alone doesn't show on a dark page.
+- **How it's built:** light stays the base. `themes.dark` in the design system lists only the tokens that change, and the build emits them for an explicit choice and for the system setting. Components already used semantic tokens, so almost nothing in them changed. Avatar initials and the text over the dusk background now use a new `text.onColor` token that stays white in both themes. The timeline's dependency lines moved off a fixed grey.
+- **No flash:** a tiny script at the start of the page body applies a saved choice before anything paints. (A script in the `<head>` stopped React hydrating under cacheComponents, and Next's `beforeInteractive` runs too late to stop the flash.)
+- **Not themed:** emails stay light, because many mail apps don't handle dark styles well. The dusk welcome and sign-in screens look the same in both themes, apart from the card.
+
 
 - Audio transcription, XLSX and PPTX need a speech-to-text provider or parser decision (PRD SRC-01 and SRC-04 MUST items). The Record tab says so honestly.
 - The composer doesn't yet list sources added in an earlier visit.

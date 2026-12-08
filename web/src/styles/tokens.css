@@ -1,8 +1,9 @@
 /* GENERATED FILE: do not edit.
- * Source: design-system/intellitask.design-system.json (v1.13.0)
+ * Source: design-system/intellitask.design-system.json (v1.14.0)
  * Regenerate: node design-system/build-css.mjs
  */
 :root {
+  color-scheme: light;
   --it-color-neutral-0: #FFFFFF;
   --it-color-neutral-25: #F6F5F2;
   --it-color-neutral-50: #EFEDE8;
@@ -33,6 +34,30 @@
   --it-color-avatar-plum: #8E6F9E;
   --it-color-avatar-ochre: #B08A3E;
   --it-color-avatar-teal: #4F8A8B;
+  --it-color-night-50: #FFFFFF;
+  --it-color-night-100: #E9E6E0;
+  --it-color-night-300: #BDBAB4;
+  --it-color-night-400: #8E8C94;
+  --it-color-night-500: #6E6C74;
+  --it-color-night-600: #55535A;
+  --it-color-night-700: #302F36;
+  --it-color-night-750: #26252B;
+  --it-color-night-800: #2B2A30;
+  --it-color-night-850: #232227;
+  --it-color-night-900: #1A191E;
+  --it-color-night-950: #131216;
+  --it-color-night-dusk-300: #C9BCF0;
+  --it-color-night-dusk-400: #9C8AE6;
+  --it-color-night-dusk-500: #7A68C2;
+  --it-color-night-dusk-600: #6B58B5;
+  --it-color-night-dusk-900: #322A50;
+  --it-color-night-dusk-950: #26213A;
+  --it-color-night-feedback-amber-fg: #E6B160;
+  --it-color-night-feedback-amber-bg: #33281A;
+  --it-color-night-feedback-green-fg: #79C29C;
+  --it-color-night-feedback-green-bg: #1A2C23;
+  --it-color-night-feedback-red-fg: #EF8B80;
+  --it-color-night-feedback-red-bg: #36201E;
   --it-semantic-bg-canvas: var(--it-color-neutral-25);
   --it-semantic-bg-sunken: var(--it-color-neutral-50);
   --it-semantic-bg-sunken-strong: var(--it-color-neutral-100);
@@ -52,6 +77,8 @@
   --it-semantic-text-inverse-muted: rgba(255,255,255,0.66);
   --it-semantic-text-ai: var(--it-color-dusk-800);
   --it-semantic-text-link: var(--it-color-neutral-900);
+  --it-semantic-text-on-color: var(--it-color-neutral-0);
+  --it-semantic-text-on-color-muted: rgba(255,255,255,0.66);
   --it-semantic-action-primary-bg: var(--it-color-neutral-900);
   --it-semantic-action-primary-bg-hover: var(--it-color-neutral-800);
   --it-semantic-action-primary-fg: var(--it-color-neutral-0);
@@ -219,7 +246,7 @@
   --it-border-width-hairline: 1px;
   --it-border-width-control: 1.5px;
   --it-border-width-focus: 2px;
-  --it-focus-ring: 0 0 0 2px var(--it-color-neutral-25), 0 0 0 4px var(--it-color-neutral-900);
+  --it-focus-ring: 0 0 0 2px var(--it-semantic-bg-canvas), 0 0 0 4px var(--it-semantic-line-focus);
   --it-elevation-flat: none;
   --it-elevation-lift1: 0 1px 2px rgba(20,16,30,.04), 0 6px 20px rgba(20,16,30,.06);
   --it-elevation-lift2: 0 2px 6px rgba(20,16,30,.05), 0 16px 40px rgba(20,16,30,.10);
@@ -250,6 +277,132 @@
   --it-breakpoints-lg: 1024px;
   --it-breakpoints-xl: 1280px;
   --it-breakpoints-2xl: 1536px;
+}
+
+/* dark theme, chosen by the person (data-theme on <html>) */
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --it-semantic-bg-canvas: var(--it-color-night-950);
+  --it-semantic-bg-sunken: var(--it-color-night-850);
+  --it-semantic-bg-sunken-strong: var(--it-color-night-800);
+  --it-semantic-bg-surface: var(--it-color-night-900);
+  --it-semantic-bg-hover: var(--it-color-night-750);
+  --it-semantic-bg-selected: var(--it-color-night-800);
+  --it-semantic-bg-selected-ai: var(--it-color-night-dusk-950);
+  --it-semantic-bg-inverse: var(--it-color-night-100);
+  --it-semantic-bg-glass-light: rgba(26,25,30,0.82);
+  --it-semantic-bg-scrim: rgba(0,0,0,0.55);
+  --it-semantic-text-primary: var(--it-color-night-100);
+  --it-semantic-text-secondary: var(--it-color-night-300);
+  --it-semantic-text-muted: var(--it-color-night-400);
+  --it-semantic-text-disabled: var(--it-color-night-600);
+  --it-semantic-text-inverse: var(--it-color-night-950);
+  --it-semantic-text-inverse-muted: rgba(19,18,22,0.66);
+  --it-semantic-text-ai: var(--it-color-night-dusk-300);
+  --it-semantic-text-link: var(--it-color-night-100);
+  --it-semantic-action-primary-bg: var(--it-color-night-100);
+  --it-semantic-action-primary-bg-hover: var(--it-color-night-50);
+  --it-semantic-action-primary-fg: var(--it-color-night-950);
+  --it-semantic-action-secondary-bg: var(--it-color-night-750);
+  --it-semantic-action-secondary-bg-hover: var(--it-color-night-700);
+  --it-semantic-action-secondary-fg: var(--it-color-night-100);
+  --it-semantic-action-ghost-bg-hover: var(--it-color-night-750);
+  --it-semantic-action-ghost-fg: var(--it-color-night-300);
+  --it-semantic-action-ai-bg: var(--it-color-night-dusk-600);
+  --it-semantic-action-ai-bg-hover: var(--it-color-night-dusk-500);
+  --it-semantic-action-ai-fg: var(--it-color-neutral-0);
+  --it-semantic-action-danger-fg: var(--it-color-night-feedback-red-fg);
+  --it-semantic-line-focus: var(--it-color-night-100);
+  --it-semantic-line-control: var(--it-color-night-500);
+  --it-semantic-line-subtle: rgba(255,255,255,0.08);
+  --it-semantic-ai-solid: var(--it-color-night-dusk-400);
+  --it-semantic-ai-tint: var(--it-color-night-dusk-950);
+  --it-semantic-ai-tint-strong: var(--it-color-night-dusk-900);
+  --it-semantic-ai-text: var(--it-color-night-dusk-300);
+  --it-semantic-ai-on-dark: var(--it-color-night-dusk-300);
+  --it-semantic-feedback-attention-bg: var(--it-color-night-feedback-amber-bg);
+  --it-semantic-feedback-attention-fg: var(--it-color-night-feedback-amber-fg);
+  --it-semantic-feedback-success-bg: var(--it-color-night-feedback-green-bg);
+  --it-semantic-feedback-success-fg: var(--it-color-night-feedback-green-fg);
+  --it-semantic-feedback-danger-bg: var(--it-color-night-feedback-red-bg);
+  --it-semantic-feedback-danger-fg: var(--it-color-night-feedback-red-fg);
+  --it-semantic-status-ready: var(--it-color-night-500);
+  --it-semantic-status-in-motion: var(--it-color-night-100);
+  --it-semantic-status-waiting: var(--it-color-night-feedback-amber-fg);
+  --it-semantic-status-blocked: var(--it-color-night-feedback-red-fg);
+  --it-semantic-status-in-review: var(--it-color-night-feedback-green-fg);
+  --it-semantic-status-pending-approval: var(--it-color-night-100);
+  --it-semantic-status-completed: var(--it-color-night-100);
+  --it-semantic-status-cancelled: var(--it-color-night-600);
+  --it-semantic-status-overdue: var(--it-color-night-feedback-red-fg);
+  --it-elevation-lift1: 0 0 0 1px rgba(255,255,255,.06), 0 1px 2px rgba(0,0,0,.3), 0 6px 20px rgba(0,0,0,.35);
+  --it-elevation-lift2: 0 0 0 1px rgba(255,255,255,.06), 0 2px 6px rgba(0,0,0,.35), 0 16px 40px rgba(0,0,0,.5);
+  --it-elevation-floating: 0 0 0 1px rgba(255,255,255,.08), 0 12px 32px rgba(0,0,0,.55);
+  --it-elevation-focus-card: 0 0 0 1px rgba(255,255,255,.06), 0 20px 60px rgba(0,0,0,.5);
+}
+
+/* No theme chosen: follow the system setting */
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme]) {
+    color-scheme: dark;
+    --it-semantic-bg-canvas: var(--it-color-night-950);
+    --it-semantic-bg-sunken: var(--it-color-night-850);
+    --it-semantic-bg-sunken-strong: var(--it-color-night-800);
+    --it-semantic-bg-surface: var(--it-color-night-900);
+    --it-semantic-bg-hover: var(--it-color-night-750);
+    --it-semantic-bg-selected: var(--it-color-night-800);
+    --it-semantic-bg-selected-ai: var(--it-color-night-dusk-950);
+    --it-semantic-bg-inverse: var(--it-color-night-100);
+    --it-semantic-bg-glass-light: rgba(26,25,30,0.82);
+    --it-semantic-bg-scrim: rgba(0,0,0,0.55);
+    --it-semantic-text-primary: var(--it-color-night-100);
+    --it-semantic-text-secondary: var(--it-color-night-300);
+    --it-semantic-text-muted: var(--it-color-night-400);
+    --it-semantic-text-disabled: var(--it-color-night-600);
+    --it-semantic-text-inverse: var(--it-color-night-950);
+    --it-semantic-text-inverse-muted: rgba(19,18,22,0.66);
+    --it-semantic-text-ai: var(--it-color-night-dusk-300);
+    --it-semantic-text-link: var(--it-color-night-100);
+    --it-semantic-action-primary-bg: var(--it-color-night-100);
+    --it-semantic-action-primary-bg-hover: var(--it-color-night-50);
+    --it-semantic-action-primary-fg: var(--it-color-night-950);
+    --it-semantic-action-secondary-bg: var(--it-color-night-750);
+    --it-semantic-action-secondary-bg-hover: var(--it-color-night-700);
+    --it-semantic-action-secondary-fg: var(--it-color-night-100);
+    --it-semantic-action-ghost-bg-hover: var(--it-color-night-750);
+    --it-semantic-action-ghost-fg: var(--it-color-night-300);
+    --it-semantic-action-ai-bg: var(--it-color-night-dusk-600);
+    --it-semantic-action-ai-bg-hover: var(--it-color-night-dusk-500);
+    --it-semantic-action-ai-fg: var(--it-color-neutral-0);
+    --it-semantic-action-danger-fg: var(--it-color-night-feedback-red-fg);
+    --it-semantic-line-focus: var(--it-color-night-100);
+    --it-semantic-line-control: var(--it-color-night-500);
+    --it-semantic-line-subtle: rgba(255,255,255,0.08);
+    --it-semantic-ai-solid: var(--it-color-night-dusk-400);
+    --it-semantic-ai-tint: var(--it-color-night-dusk-950);
+    --it-semantic-ai-tint-strong: var(--it-color-night-dusk-900);
+    --it-semantic-ai-text: var(--it-color-night-dusk-300);
+    --it-semantic-ai-on-dark: var(--it-color-night-dusk-300);
+    --it-semantic-feedback-attention-bg: var(--it-color-night-feedback-amber-bg);
+    --it-semantic-feedback-attention-fg: var(--it-color-night-feedback-amber-fg);
+    --it-semantic-feedback-success-bg: var(--it-color-night-feedback-green-bg);
+    --it-semantic-feedback-success-fg: var(--it-color-night-feedback-green-fg);
+    --it-semantic-feedback-danger-bg: var(--it-color-night-feedback-red-bg);
+    --it-semantic-feedback-danger-fg: var(--it-color-night-feedback-red-fg);
+    --it-semantic-status-ready: var(--it-color-night-500);
+    --it-semantic-status-in-motion: var(--it-color-night-100);
+    --it-semantic-status-waiting: var(--it-color-night-feedback-amber-fg);
+    --it-semantic-status-blocked: var(--it-color-night-feedback-red-fg);
+    --it-semantic-status-in-review: var(--it-color-night-feedback-green-fg);
+    --it-semantic-status-pending-approval: var(--it-color-night-100);
+    --it-semantic-status-completed: var(--it-color-night-100);
+    --it-semantic-status-cancelled: var(--it-color-night-600);
+    --it-semantic-status-overdue: var(--it-color-night-feedback-red-fg);
+    --it-elevation-lift1: 0 0 0 1px rgba(255,255,255,.06), 0 1px 2px rgba(0,0,0,.3), 0 6px 20px rgba(0,0,0,.35);
+    --it-elevation-lift2: 0 0 0 1px rgba(255,255,255,.06), 0 2px 6px rgba(0,0,0,.35), 0 16px 40px rgba(0,0,0,.5);
+    --it-elevation-floating: 0 0 0 1px rgba(255,255,255,.08), 0 12px 32px rgba(0,0,0,.55);
+    --it-elevation-focus-card: 0 0 0 1px rgba(255,255,255,.06), 0 20px 60px rgba(0,0,0,.5);
+  }
 }
 
 @media (max-width: 768px) {

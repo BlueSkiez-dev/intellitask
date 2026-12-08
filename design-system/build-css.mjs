@@ -12,7 +12,7 @@ const source = JSON.parse(readFileSync(join(here, "intellitask.design-system.jso
 
 const PREFIX = "it";
 // Spec-only sections: documented in JSON, not emitted as CSS variables.
-const SKIP = new Set(["meta", "components", "principles", "governance", "responsive", "rules"]);
+const SKIP = new Set(["meta", "components", "principles", "governance", "responsive", "rules", "themes"]);
 
 const kebab = (s) => String(s).replace(/_/g, "-").replace(/([a-z0-9])([A-Z])/g, "$1-$2").toLowerCase();
 const varName = (path) => `--${PREFIX}-${path.map(kebab).join("-")}`;
@@ -41,9 +41,10 @@ const format = (value, type) => {
 const lines = [];
 const flat = {};
 
+let target = lines;
 const emit = (path, value) => {
-  lines.push(`  ${varName(path)}: ${value};`);
-  flat[path.join(".")] = value;
+  target.push(`  ${varName(path)}: ${value};`);
+  if (target === lines) flat[path.join(".")] = value;
 };
 
 const walk = (node, path, inheritedType) => {
@@ -76,6 +77,28 @@ for (const [key, group] of Object.entries(source)) {
   walk(group, [key], undefined);
 }
 
+// Theme overrides (themes.<name>): only the tokens a theme changes. Paths mirror the base tokens.
+const themeBlocks = {};
+for (const [name, theme] of Object.entries(source.themes ?? {})) {
+  if (name.startsWith("$")) continue;
+  themeBlocks[name] = target = [];
+  for (const [key, group] of Object.entries(theme)) {
+    if (!key.startsWith("$")) walk(group, [key], undefined);
+  }
+  target = lines;
+}
+const themeCss = Object.entries(themeBlocks)
+  .map(([name, block]) => {
+    const scheme = name === "dark" ? "dark" : "light";
+    let out = `/* ${name} theme, chosen by the person (data-theme on <html>) */\n:root[data-theme="${name}"] {\n  color-scheme: ${scheme};\n${block.join("\n")}\n}\n`;
+    // Dark also follows the system setting when nobody has chosen a theme.
+    if (name === "dark") {
+      out += `\n/* No theme chosen: follow the system setting */\n@media (prefers-color-scheme: dark) {\n  :root:not([data-theme]) {\n    color-scheme: dark;\n${block.map((l) => "  " + l).join("\n")}\n  }\n}\n`;
+    }
+    return out;
+  })
+  .join("\n");
+
 // Responsive type overrides (typography.rules.responsive)
 const below768 = source.typography.rules.responsive.below768;
 const responsive = Object.entries(below768)
@@ -87,9 +110,11 @@ const css = `/* GENERATED FILE: do not edit.
  * Regenerate: node design-system/build-css.mjs
  */
 :root {
+  color-scheme: light;
 ${lines.join("\n")}
 }
 
+${themeCss}
 @media (max-width: ${source.breakpoints.md.$value}) {
   :root {
 ${responsive}
