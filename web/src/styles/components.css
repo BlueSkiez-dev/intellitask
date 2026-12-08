@@ -563,3 +563,9 @@ button.it-ws:hover, button.it-ws[aria-expanded="true"] { background: var(--it-se
 @media (prefers-reduced-motion: reduce) {
   .it-bell--alert { animation: none; filter: drop-shadow(0 0 3px color-mix(in srgb, var(--it-semantic-status-blocked) 60%, transparent)); }
 }
+
+/* Task panel: edit title and description, delete (8 Dec 2026) */
+.it-task-edit { margin: var(--it-space-2) 0 var(--it-space-4); gap: var(--it-space-3); }
+.it-task-desc { margin: 0 0 var(--it-space-4); white-space: pre-wrap; overflow-wrap: anywhere; }
+.it-task-desc-add { margin: 0 0 var(--it-space-4) calc(-1 * var(--it-space-2)); color: var(--it-semantic-text-secondary); }
+.it-task-delete { display: flex; flex-direction: column; align-items: flex-start; gap: var(--it-space-2); margin: var(--it-space-2) 0 var(--it-space-3); padding: var(--it-space-2-5) var(--it-space-3); border-radius: var(--it-radius-sm); background: var(--it-semantic-feedback-danger-bg); color: var(--it-semantic-feedback-danger-fg); font: var(--it-typography-style-body-sm); }

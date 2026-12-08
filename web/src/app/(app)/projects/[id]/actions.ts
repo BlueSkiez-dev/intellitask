@@ -111,6 +111,40 @@ export async function setTaskFields(
   return { ok: !error };
 }
 
+/** Edits a task's title and description. History records both (migration 0015). */
+export async function editTaskText(projectId: string, taskId: string, title: string, description: string): Promise<{ ok: boolean; error?: string }> {
+  const t = title.trim();
+  if (!t) return { ok: false, error: "Give the task a title." };
+  if (t.length > 300) return { ok: false, error: "Keep the title under 300 characters." };
+  if (description.length > 10000) return { ok: false, error: "Keep the description under 10,000 characters." };
+  const supabase = await createClient();
+  const { data, error } = await supabase
+    .from("tasks")
+    .update({ title: t, description: description.trim() || null })
+    .eq("id", taskId)
+    .eq("project_id", projectId)
+    .select("id");
+  if (error || !data?.length) return { ok: false, error: "Couldn't save. You may not have edit access." };
+  revalidatePath(`/projects/${projectId}`);
+  revalidatePath("/focus");
+  revalidatePath("/timeline");
+  revalidatePath("/tasks");
+  return { ok: true };
+}
+
+/** Deletes a task, with its comments and history. A record stays in the project's activity (migration 0015). */
+export async function deleteTask(projectId: string, taskId: string): Promise<{ ok: boolean; error?: string }> {
+  const supabase = await createClient();
+  const { error } = await supabase.rpc("delete_task", { p_task: taskId });
+  if (error) return { ok: false, error: error.message.includes("not_allowed") ? "Only project leads and members can delete tasks." : "Couldn't delete the task." };
+  revalidatePath(`/projects/${projectId}`);
+  revalidatePath("/focus");
+  revalidatePath("/timeline");
+  revalidatePath("/tasks");
+  revalidatePath("/pulse");
+  return { ok: true };
+}
+
 /** Moves a task on the Timeline (PRD TIM-01): updates the task itself, so history follows. */
 export async function setTaskDates(projectId: string, taskId: string, start: string | null, due: string | null): Promise<{ ok: boolean; error?: string }> {
   const s = isoDate(start);

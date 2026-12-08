@@ -50,6 +50,12 @@ export function describeEvent(type: string, p: Record<string, unknown>, nameOf: 
       return `approved ${t} as completed`;
     case "task_completion_changes_requested":
       return `requested changes on ${t}${p.reason ? `: ${p.reason}` : ""}`;
+    case "task_renamed":
+      return `renamed “${p.from}” to “${p.to}”`;
+    case "task_description_changed":
+      return `${p.cleared ? "removed the description of" : "edited the description of"} ${t}`;
+    case "task_deleted":
+      return `deleted “${p.title}”`;
     case "comment_added":
       return `commented on ${t}`;
     case "plan_published":

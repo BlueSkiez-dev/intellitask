@@ -3,8 +3,8 @@
   "$description": "Intellitask design system: the single source of truth for all design and implementation work. Token values use the W3C Design Tokens (DTCG) format; aliases use {path.to.token}. CSS and framework tokens are generated from this file (see build-css.mjs). Do not edit the generated files.",
   "meta": {
     "name": "Intellitask Design System",
-    "version": "1.12.1",
-    "status": "Approved 2026-12-07 (v1.12.1: unread notification alert)",
+    "version": "1.13.0",
+    "status": "Approved 2026-12-08 (v1.13.0: edit and delete tasks)",
     "updated": "2026-11-24",
     "direction": "Quiet ledger, refined (approved 2026-11-24)",
     "themes": [
@@ -1683,6 +1683,7 @@
       "width": "Task detail panel: 480px by default (layout.taskPanelWidth). A 10px handle on its left edge resizes it between 360px and 960px (also capped at 70% of the viewport). The handle shows a 3px grip on hover and focus, and works by dragging or with the arrow keys (32px steps); double-click resets it. The width is remembered per browser. On phones the panel is full width with no handle.",
       "openState": "The open task is part of the page address (?task=), so links from notifications, My Focus, Pulse and the Timeline always open it, and the row scrolls into view.",
       "approvals": "When a task is Pending approval, a sunken card sits under the status line. It shows 'Waiting for approval' and 'N of M approved', who marked it completed, and one row per approver (avatar, name, 'Approved' with a check or a muted 'Waiting'). People still to decide see a primary 'Approve' and a ghost 'Request changes'. Request changes opens a required 'What needs to change?' field and a 'Send back to In Motion' button. The person who asked sees 'To withdraw, change the status.'",
+      "editAndDelete": "For project editors, the panel header has a ghost pencil (Edit title and description) and a ghost bin (Delete task) before the close button. Edit swaps the title for a Title field and a Description textarea (120px minimum), with a primary Save and a ghost Cancel; Ctrl/Cmd+Enter saves and Esc cancels. With no description, a ghost 'Add a description' button with a pencil sits where it would be. Descriptions keep line breaks and link web addresses like comments. The bin opens an inline danger-tinted confirmation under the header naming the task ('Its comments and history go with it. This can't be undone.') with a ghost Cancel and a danger-text 'Delete task' button, never a filled red button. Renames and description edits show a pencil in the activity list.",
       "commentLinks": "Web addresses in comments (http(s):// or www.) become underlined links in the text colour with a control-line underline. They open in a new tab with noopener and noreferrer, and trailing punctuation stays outside the link.",
       "approved": "2026-12-07"
     },

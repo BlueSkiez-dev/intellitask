@@ -237,6 +237,16 @@ Asked for by the product owner:
   - Resize: drag, the cap and reset. Comment links: href, new tab, trailing punctuation.
 - Production build passes.
 
+### Edit and delete tasks (8 Dec 2026)
+
+Requested by the product owner: edit a task's title and description, and delete tasks.
+
+- **Who:** anyone who can edit the project (leads and members, not viewers). That's the same rule as every other task change.
+- **Editing:** a pencil in the task panel header opens the title and description in place. Save, or Ctrl/⌘+Enter; Cancel, or Esc. A task with no description shows "Add a description". Descriptions keep their line breaks, and web addresses in them become links, as in comments.
+- **History:** renames ("renamed it from …") and description edits appear in the task's activity and in Team Pulse.
+- **Deleting:** a bin in the panel header shows an inline confirmation naming the task: its comments and history go with it, and it can't be undone. Deleting goes through `delete_task()` (migration `0015`). It records "deleted …" in the project's activity, which outlives the task, and tells the owner and collaborators. There is still no direct delete permission on the table.
+- **Not done:** no undo or trash for deleted tasks. Tasks that depended on a deleted task simply lose that dependency.
+
 
 - Audio transcription, XLSX and PPTX need a speech-to-text provider or parser decision (PRD SRC-01 and SRC-04 MUST items). The Record tab says so honestly.
 - The composer doesn't yet list sources added in an earlier visit.

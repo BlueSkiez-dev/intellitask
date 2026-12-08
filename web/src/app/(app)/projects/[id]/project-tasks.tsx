@@ -2,13 +2,13 @@
 
 import { useEffect, useOptimistic, useRef, useState, useSyncExternalStore, useTransition } from "react";
 import { useRouter, useSearchParams } from "next/navigation";
-import { X, FileText, ArrowRightLeft, CalendarClock, UserRound, Sparkles, Check, CircleCheck } from "lucide-react";
+import { X, FileText, ArrowRightLeft, CalendarClock, UserRound, Sparkles, Check, CircleCheck, Pencil, Trash2 } from "lucide-react";
 import { StatusRing, Avatar, formatShortDate, STATUS_LABEL, type TaskStatus } from "@/components/status";
 import { StatusMenu } from "@/components/status-menu";
 import { TaskOwner } from "./task-owner";
 import { CommentComposer } from "./comment-composer";
 import { TaskCollaborators, CollaboratorStack } from "./task-collaborators";
-import { setTaskStatus, setTaskFields, getTaskDetail, deleteComment, approveCompletion, requestChanges, type TaskDetail } from "./actions";
+import { setTaskStatus, setTaskFields, getTaskDetail, deleteComment, approveCompletion, requestChanges, editTaskText, deleteTask, type TaskDetail } from "./actions";
 
 type Member = { id: string; name: string };
 type Task = { id: string; title: string; status: TaskStatus; owner_id: string | null; due_date: string | null; start_date: string | null; is_milestone: boolean; workstream_id: string | null; status_reason: string | null; collaborator_ids: string[] };
@@ -42,6 +42,9 @@ export function ProjectTasks(props: {
   const [, start] = useTransition();
   const [reasonFor, setReasonFor] = useState<{ id: string; status: "waiting" | "blocked" } | null>(null);
   const [refreshKey, setRefreshKey] = useState(0);
+  // Deleted tasks disappear at once, before the refreshed list arrives.
+  const [removed, setRemoved] = useState<string[]>([]);
+  const visible = optimistic.filter((t) => !removed.includes(t.id));
 
   // Arriving from a link: bring the task's row into view too.
   useEffect(() => {
@@ -67,13 +70,13 @@ export function ProjectTasks(props: {
   }
 
   const nameOf = (id: string | null) => members.find((m) => m.id === id)?.name ?? null;
-  const selectedTask = optimistic.find((t) => t.id === selected) ?? null;
+  const selectedTask = visible.find((t) => t.id === selected) ?? null;
 
   return (
     <div style={{ display: "flex", alignItems: "flex-start" }}>
       <div style={{ flex: 1, minWidth: 0 }}>
         {workstreams.map((w) => {
-          const wt = optimistic.filter((t) => t.workstream_id === w.id);
+          const wt = visible.filter((t) => t.workstream_id === w.id);
           const done = wt.filter((t) => t.status === "completed").length;
           return (
             <section key={w.id} className="it-ws-section" aria-labelledby={`ws-${w.id}`}>
@@ -146,6 +149,12 @@ export function ProjectTasks(props: {
             setRefreshKey((k) => k + 1);
             router.refresh();
           }}
+          onDeleted={() => {
+            setRemoved((ids) => [...ids, selectedTask.id]);
+            setSelected(null);
+            setReasonFor(null);
+            router.refresh();
+          }}
         />
       )}
     </div>
@@ -165,10 +174,11 @@ function TaskPanel(props: {
   onStatus: (s: TaskStatus) => void;
   onClose: () => void;
   onChanged: () => void;
+  onDeleted: () => void;
   me: string;
   needsApproval: boolean;
 }) {
-  const { me, projectId, task, members, projectMemberIds, canEdit, refreshKey, askReason, onReasonDone, onStatus, onClose, onChanged, needsApproval } = props;
+  const { me, projectId, task, members, projectMemberIds, canEdit, refreshKey, askReason, onReasonDone, onStatus, onClose, onChanged, onDeleted, needsApproval } = props;
   const resize = usePanelWidth();
   const [detail, setDetail] = useState<TaskDetail | null>(null);
   const [reason, setReason] = useState("");
@@ -176,6 +186,12 @@ function TaskPanel(props: {
   const [saving, start] = useTransition();
   const [editingId, setEditingId] = useState<string | null>(null);
   const [confirmId, setConfirmId] = useState<string | null>(null);
+  // Editing the title and description, and deleting the task.
+  const [editing, setEditing] = useState<{ title: string; description: string } | null>(null);
+  const [editError, setEditError] = useState<string | null>(null);
+  const [savedTitle, setSavedTitle] = useState<string | null>(null);
+  const [confirmDelete, setConfirmDelete] = useState(false);
+  const [deleteError, setDeleteError] = useState<string | null>(null);
 
   useEffect(() => {
     let live = true;
@@ -187,6 +203,27 @@ function TaskPanel(props: {
 
   const nameOf = (id: string | null) => members.find((m) => m.id === id)?.name ?? "Someone";
   const d = detail?.task;
+  // Shows a just-saved title until the refreshed list catches up.
+  const title = savedTitle && savedTitle !== task.title ? savedTitle : task.title;
+
+  const startEditing = () => {
+    setEditError(null);
+    setConfirmDelete(false);
+    setEditing({ title, description: d?.description ?? "" });
+  };
+  const saveEdit = () => {
+    if (!editing) return;
+    start(async () => {
+      const res = await editTaskText(projectId, task.id, editing.title, editing.description);
+      if (!res.ok) {
+        setEditError(res.error ?? "Couldn't save.");
+        return;
+      }
+      setSavedTitle(editing.title.trim());
+      setEditing(null);
+      onChanged();
+    });
+  };
 
   return (
     <aside className="it-panel it-panel--task" aria-label="Task details" style={{ "--it-panel-w": `${resize.width}px` } as React.CSSProperties}>
@@ -206,11 +243,103 @@ function TaskPanel(props: {
       />
       <div className="it-row-flex" style={{ justifyContent: "space-between" }}>
         <span className="it-caption">Task</span>
-        <button className="it-btn it-btn--ghost it-btn--icon it-btn--sm" aria-label="Close task" onClick={onClose}>
-          <X size={16} strokeWidth={1.5} aria-hidden="true" />
-        </button>
+        <span className="it-row-flex" style={{ gap: "var(--it-space-1)" }}>
+          {canEdit && !editing && (
+            <>
+              <button className="it-btn it-btn--ghost it-btn--icon it-btn--sm" aria-label="Edit title and description" title="Edit title and description" onClick={startEditing}>
+                <Pencil size={15} strokeWidth={1.5} aria-hidden="true" />
+              </button>
+              <button
+                className="it-btn it-btn--ghost it-btn--icon it-btn--sm"
+                aria-label="Delete task"
+                title="Delete task"
+                aria-expanded={confirmDelete}
+                onClick={() => {
+                  setDeleteError(null);
+                  setConfirmDelete((v) => !v);
+                }}
+              >
+                <Trash2 size={15} strokeWidth={1.5} aria-hidden="true" />
+              </button>
+            </>
+          )}
+          <button className="it-btn it-btn--ghost it-btn--icon it-btn--sm" aria-label="Close task" onClick={onClose}>
+            <X size={16} strokeWidth={1.5} aria-hidden="true" />
+          </button>
+        </span>
       </div>
-      <h2 style={{ font: "600 17px/1.35 var(--it-typography-family-sans)", margin: "var(--it-space-2) 0 var(--it-space-3)" }}>{task.title}</h2>
+
+      {confirmDelete && (
+        <div className="it-task-delete" role="alert">
+          <span>
+            Delete &ldquo;{title}&rdquo;? Its comments and history go with it. This can&apos;t be undone.
+          </span>
+          {deleteError && <span className="it-field__error">{deleteError}</span>}
+          <span className="it-row-flex">
+            <button className="it-btn it-btn--ghost it-btn--sm" onClick={() => setConfirmDelete(false)} disabled={saving}>
+              Cancel
+            </button>
+            <button
+              className="it-btn it-btn--danger it-btn--sm"
+              disabled={saving}
+              aria-busy={saving}
+              onClick={() =>
+                start(async () => {
+                  const res = await deleteTask(projectId, task.id);
+                  if (!res.ok) {
+                    setDeleteError(res.error ?? "Couldn't delete the task.");
+                    return;
+                  }
+                  onDeleted();
+                })
+              }
+            >
+              Delete task
+            </button>
+          </span>
+        </div>
+      )}
+
+      {editing ? (
+        <form
+          className="it-stack it-task-edit"
+          onSubmit={(e) => {
+            e.preventDefault();
+            saveEdit();
+          }}
+          onKeyDown={(e) => {
+            if (e.key === "Escape") setEditing(null);
+            if (e.key === "Enter" && (e.metaKey || e.ctrlKey)) saveEdit();
+          }}
+        >
+          <label className="it-field">
+            <span className="it-field__label">Title</span>
+            <input className="it-input" value={editing.title} maxLength={300} autoFocus onChange={(e) => setEditing({ ...editing, title: e.target.value })} />
+          </label>
+          <label className="it-field">
+            <span className="it-field__label">Description</span>
+            <textarea
+              className="it-input"
+              style={{ minHeight: 120 }}
+              value={editing.description}
+              maxLength={10000}
+              placeholder="What this task involves, and anything people should know"
+              onChange={(e) => setEditing({ ...editing, description: e.target.value })}
+            />
+          </label>
+          {editError && <span className="it-field__error">{editError}</span>}
+          <div className="it-row-flex">
+            <button className="it-btn it-btn--primary it-btn--sm" type="submit" disabled={saving || !editing.title.trim()} aria-busy={saving}>
+              Save
+            </button>
+            <button className="it-btn it-btn--ghost it-btn--sm" type="button" onClick={() => setEditing(null)}>
+              Cancel
+            </button>
+          </div>
+        </form>
+      ) : (
+        <h2 style={{ font: "600 17px/1.35 var(--it-typography-family-sans)", margin: "var(--it-space-2) 0 var(--it-space-3)" }}>{title}</h2>
+      )}
 
       <div className="it-row-flex" style={{ flexWrap: "wrap", marginBottom: "var(--it-space-4)" }}>
         <span className="it-row-flex" style={{ gap: "var(--it-space-1-5)" }}>
@@ -373,7 +502,13 @@ function TaskPanel(props: {
         )}
       </dl>
 
-      {d?.description && <p className="it-body-sm" style={{ margin: "0 0 var(--it-space-4)" }}>{d.description}</p>}
+      {!editing && d?.description && <p className="it-body-sm it-task-desc">{linkify(d.description, "desc")}</p>}
+      {!editing && d && !d.description && canEdit && (
+        <button className="it-btn it-btn--ghost it-btn--sm it-task-desc-add" onClick={startEditing}>
+          <Pencil {...icon} />
+          Add a description
+        </button>
+      )}
 
       {d?.source_quote && (
         <div className="it-panel__quote" style={{ marginBottom: "var(--it-space-5)" }}>
@@ -476,6 +611,7 @@ function eventIcon(type: string) {
   if (type === "task_due_changed" || type === "task_start_changed" || type === "task_milestone_changed") return <CalendarClock {...icon} />;
   if (type === "task_status_changed" || type === "task_completion_changes_requested") return <ArrowRightLeft {...icon} />;
   if (type === "task_completion_approved") return <CircleCheck {...icon} />;
+  if (type === "task_renamed" || type === "task_description_changed") return <Pencil {...icon} />;
   return <Sparkles {...icon} />;
 }
 
@@ -662,6 +798,10 @@ function describeEvent(type: string, p: Record<string, unknown>, nameOf: (id: st
       return p.to ? `set the start date to ${formatShortDate(p.to as string)}` : "cleared the start date";
     case "task_milestone_changed":
       return p.to ? "marked it as a milestone" : "unmarked it as a milestone";
+    case "task_renamed":
+      return `renamed it from “${p.from}”`;
+    case "task_description_changed":
+      return p.cleared ? "removed the description" : "edited the description";
     default:
       return type.replace(/_/g, " ");
   }
